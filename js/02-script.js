@@ -100,7 +100,9 @@ const T={
 /* state */
 const ALL={l:['context','building','system','product','component'],g:['m','e']};
 const S={sideMin:(()=>{try{return localStorage.getItem('chvac-okside')==='1';}catch(e){return false;}})(),mode:'3d',ta:'all',u:new Set(),uOpen:false,tf:'all',tab:'demand',lang:'nl',b:'r',f:null,h:null,q:'',l:new Set(),g:new Set()};
-try{const s=JSON.parse(localStorage.getItem('chvac-v')||'null'); if(s){if(s.lang==='en'||s.lang==='nl')S.lang=s.lang; S.br=!!s.br;}}catch(e){}
+// Taalkeuze tijdelijk uit (08-12-2026, op verzoek van Sasja): alles in het Nederlands. Weer aan: TAALKEUZE=true (de Engelse teksten staan er nog).
+window.TAALKEUZE=false;
+try{const s=JSON.parse(localStorage.getItem('chvac-v')||'null'); if(s){if(window.TAALKEUZE&&(s.lang==='en'||s.lang==='nl'))S.lang=s.lang; S.br=!!s.br;}}catch(e){}
 const save=()=>{try{localStorage.setItem('chvac-v',JSON.stringify({lang:S.lang,br:!!S.br}));}catch(e){}};
 const L=()=>T[S.lang];
 const tx=(it,k)=>S.lang==='nl'?(it[k+'2']||it[k]):it[k];
@@ -228,7 +230,9 @@ function side(){
   const uSel=`<div class="usel${S.uOpen?' open':''}" data-u><button type="button" class="usb" data-uopen aria-haspopup="listbox" aria-expanded="${!!S.uOpen}" aria-label="${t.users}"><span>${uLbl}</span></button>${S.uOpen?`<div class="ulist" role="listbox" aria-multiselectable="true">${Object.entries(t.U).map(([k,l])=>`<label class="uopt"><input type="checkbox" data-uk="${k}"${S.u.has(k)?' checked':''}><span>${l}</span></label>`).join('')}${uK.length?`<button type="button" class="uclr" data-uclr>${t.allU}</button>`:''}</div>`:''}</div>`;
   const clr=g=>(g==='l'?nLs:S[g].size)?`<button type="button" class="sclr" data-clr="${g}">${t.clearF}</button>`:'';
   el.classList.toggle('so',!!S.so);
-  el.innerHTML=`<div class="sideh"><h2><button type="button" class="stog" aria-expanded="${!!S.so}">${t.fTitle}${nAct?`<span class="sn">${nAct}</span>`:''}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h2><button type="button" class="sfold" data-okfold aria-label="${t.foldF}" title="${t.foldF}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
+  // Wissel 3D-gebouw / Tabel bovenaan de filterkolom (08-12-2026, op verzoek van Sasja)
+  const vsw=`<div class="sview" role="group" aria-label="${t.view}"><button type="button" data-view="3d" aria-pressed="${!tbl}" class="${tbl?'':'on'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg>${t.v3d}</button><button type="button" data-view="table" aria-pressed="${tbl}" class="${tbl?'on':''}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>${t.vtab}</button></div>`;
+  el.innerHTML=vsw+`<div class="sideh"><h2><button type="button" class="stog" aria-expanded="${!!S.so}">${t.fTitle}${nAct?`<span class="sn">${nAct}</span>`:''}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h2><button type="button" class="sfold" data-okfold aria-label="${t.foldF}" title="${t.foldF}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
     ${gOnly?`<section><p class="snote">${t.gNote}</p></section>`:`
     <section><div class="sh"><h3>${t.users}</h3></div>${uSel}</section>
     <section><div class="sh"><h3>${t.building}</h3></div><div class="pills">${bOpts.map(([k,l])=>pill(tbl?'ta':'b',k,l,tbl?S.ta===k:S.b===k)).join('')}</div></section>
@@ -246,6 +250,8 @@ function tpassP(it,pid){ return tbase(it,pid)&&(pid==='guidelines'||(passLp(it,p
 function tpass(it){ return tpassP(it,pgOf(it.s)); }
 function drawTable(){
   const t=L(); TREG.length=0; const vis=DATA.filter(tpass);
+  // De knop Mijn selectie staat (via 06-zijnavigatie) in deze balk: eerst veilig terugzetten, anders verdwijnt hij met de balk.
+  { const cb=$('cartBtn'); if(cb&&$('ptabs').contains(cb)) $('head').appendChild(cb); }
   $('ptabs').innerHTML=TPAGES.map(p=>{const n=group(vis.filter(it=>p.rows.some(r=>p.cols.some(c=>p.pick(it,r,c))))).length; return `<button type="button" class="ptab${S.tab===p.id?' on':''}" data-tab="${p.id}">${t.pg[p.id]}<span class="nc">${n}</span></button>`;}).join('');
   const p=TPAGES.find(x=>x.id===S.tab), head=p.rows[0]!=='all', lab=c=>t[p.colKey][c];
   let h=`<div class="tw"><table class="mx${p.cols.length<4?' single':''}"><thead><tr>${head?`<th class="rh"${p.rowHead==='rStrat'?' data-rs="1"':''}>${t[p.rowHead]}</th>`:''}${p.cols.map(c=>`<th>${lab(c)}</th>`).join('')}</tr></thead><tbody>`;
@@ -441,7 +447,7 @@ if($('brBtn')){ if(!BR) $('brBtn').remove(); else { brBtnUpd(); $('brBtn').addEv
 // filter Gebruiker (keuzelijst)
 document.addEventListener('change',e=>{ const u=e.target.closest&&e.target.closest('input[data-uk]'); if(!u) return; const k=u.dataset.uk; S.u.has(k)?S.u.delete(k):S.u.add(k); S.pin=null; S.pinG=null; update(); document.querySelector(`input[data-uk="${k}"]`)?.focus(); });
 $('q').addEventListener('input',e=>{S.qa=null; S.q=e.target.value.trim(); $('qx').hidden=!S.q; if(S.mode==='table') drawTable(); else if(S.q&&!S.b){S.b='r'; draw();} else if(S.b) update();});
-$('qx').addEventListener('click',()=>{$('q').value='';S.q='';S.qa=null;$('qx').hidden=true;if(S.b||S.mode==='table')update();$('q').focus();});
+$('qx').addEventListener('click',()=>{const q=$('q'); if(q) q.value='';S.q='';S.qa=null;$('qx').hidden=true;if(S.b||S.mode==='table')update();$('q')?.focus();});
 
 const dlg=$('dlg');
 let DLG=null;
@@ -449,7 +455,7 @@ function dlgAp(){ const t=L(), on=CART.has(DLG.t), b=$('dlg-ap'); b.className='d
 /* ---------- my selection (cart) ---------- */
 const CREG=[];
 const pgOf=s=>RS.includes(s)?'systems':/^d_/.test(s)?'demand':'guidelines';
-function cartBtn(){ const t=L(), n=CART.size; $('cartL').textContent=t.cart; $('cartN').textContent=n; $('cartBtn').classList.toggle('has',n>0); $('cartBtn').setAttribute('aria-label',`${t.cart}: ${n} ${t.designSub}`); }
+function cartBtn(){ const t=L(), n=CART.size; if(!$('cartBtn')) return; $('cartL').textContent=t.cart; $('cartN').textContent=n; $('cartBtn').classList.toggle('has',n>0); $('cartBtn').setAttribute('aria-label',`${t.cart}: ${n} ${t.designSub}`); }
 function cartRows(){ return [...CART].map(x=>{const a=DATA.filter(d=>d.t===x); return a.length?{t:x,g:group(a)[0],a}:null;}).filter(Boolean); }
 function renderCart(){
   const t=L(), rows=cartRows(); CREG.length=0;
@@ -582,7 +588,10 @@ try{THUMB.r=S3.thumb('r',960,600);THUMB.c=S3.thumb('c',960,600);}catch(e){}
 try{COVER=S3.thumbFx('r',960,600,['sedum','shade','trees','pipeins'],'heating');}catch(e){}
 // Startscherm: hetzelfde huis stap voor stap met meer interventies (voor de simulatie)
 let COVERS=[]; try{const K=['sedum','shade','trees','pipeins']; COVERS=K.map((k,i)=>S3.thumbFx('r',960,600,K.slice(0,i+1),'heating').u); COVERS.unshift(S3.thumbFx('r',960,600,[],'heating').u);}catch(e){}
-window.OK={itemName:k=>{ const a=DATA.filter(d=>d.t===k); return a.length?tx(group(a)[0].src,'t'):k; },openItem:k=>{ const a=DATA.filter(d=>d.t===k); if(a.length) openDlg(group(a)[0]); },openFor:(label,kw)=>{ S.mode='3d'; if(!S.b) S.b='r'; S.qa=kw; S.q=label; $('q').value=label; $('qx').hidden=false; S.h=null; S.pin=null; S.pinG=null; draw(); },cover:()=>COVER,covers:()=>COVERS,thumb:k=>THUMB[k]||'',side:()=>!!S.sideMin,setSide:v=>{ if(!!S.sideMin!==!!v){ S.sideMin=!!v; okSide(); } },lang:()=>S.lang,setLang:l=>{ if(S.lang!==l){ S.lang=l; save(); draw(); } },h1:()=>L().h1,name:()=>L().name,home:()=>$('home').click(),refresh:()=>{ const st=$('stage'); if(st){ if(S.b&&S3.hostEl&&S3.hostEl()!==st){ S3.mount(st,S.b,frame); S3.setEffects(S.b,fxKeys(S.b),false); update(); } S3.resize(); frame(); } }};
+// Koppeling vanuit Huidige installaties (08-12-2026): hoeveel circulaire interventies passen bij een onderdeel
+// (gebouwtype b, functie f, onderdeel c), en Interventies openen met dat onderdeel al gekozen in het 3D-gebouw.
+const slotItems=(b,f,c)=>group(DATA.filter(it=>it.f===f&&it.a.includes(b)&&it.c===c&&RS.includes(it.s)));
+window.OK={cart:()=>[...CART],slotCount:(b,f,c)=>slotItems(b,f,c).length,openSlot:(b,f,c)=>{ S.mode='3d'; S.b=b; S.f=f; S.h=c; S.q=''; S.qa=null; const q=$('q'); if(q) q.value=''; if($('qx')) $('qx').hidden=true; S.pin=null; S.pinG=null; S.l.clear(); draw(); },itemName:k=>{ const a=DATA.filter(d=>d.t===k); return a.length?tx(group(a)[0].src,'t'):k; },openItem:k=>{ const a=DATA.filter(d=>d.t===k); if(a.length) openDlg(group(a)[0]); },openFor:(label,kw)=>{ S.mode='3d'; if(!S.b) S.b='r'; S.qa=kw; S.q=label; $('q').value=label; $('qx').hidden=false; S.h=null; S.pin=null; S.pinG=null; draw(); },cover:()=>COVER,covers:()=>COVERS,thumb:k=>THUMB[k]||'',side:()=>!!S.sideMin,setSide:v=>{ if(!!S.sideMin!==!!v){ S.sideMin=!!v; okSide(); } },lang:()=>S.lang,setLang:l=>{ if(S.lang!==l){ S.lang=l; save(); draw(); } },h1:()=>L().h1,name:()=>L().name,home:()=>$('home').click(),refresh:()=>{ const st=$('stage'); if(st){ if(S.b&&S3.hostEl&&S3.hostEl()!==st){ S3.mount(st,S.b,frame); S3.setEffects(S.b,fxKeys(S.b),false); update(); } S3.resize(); frame(); } }};
 draw();
 addEventListener('resize',()=>{S3.resize();frame();});
 const setH=()=>document.documentElement.style.setProperty('--head-h',($('head').offsetHeight+8)+'px');

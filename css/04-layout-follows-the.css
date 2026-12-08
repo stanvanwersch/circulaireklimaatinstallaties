@@ -1060,3 +1060,57 @@ svg.ar{flex:none}
 .birest h4{margin:0 0 8px;font:600 13px/1.3 var(--sans);color:var(--text)}
 .bsh.bso{cursor:default}.bsh.bso:hover{background:none}
 div.bsi{cursor:default}
+/* Vergelijken: functienamen (Verwarmen, Ventileren) niet afkappen; knoppen zo breed als de tekst, zo nodig naar een volgende regel */
+.fnp{flex-wrap:wrap}
+.fnp{gap:5px}
+.fnb{flex:1 0 auto;min-width:max-content;padding:0 6px;gap:5px}
+.fnb span{overflow:visible;text-overflow:clip}
+/* Huidige installaties zonder linkerbalk (08-12-2026): naam gebouw en Nieuw project bovenaan */
+.bilay.bnos{grid-template-columns:minmax(0,1fr)}
+.bilay.bnos .main{grid-column:1/-1}
+.bnm{height:31px;box-sizing:border-box;width:190px;padding:0 11px;border:1px solid var(--border);border-radius:4px;background:var(--white);font:500 12.5px/1 var(--sans);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.bnm::placeholder{color:var(--text3);font-weight:400}
+.bnm:focus{outline:none;border-color:var(--accent)}
+.bnpw{position:relative;display:inline-flex}
+.bnpw .npask{position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:320px;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px;background:var(--white);border:1px solid var(--border);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.bnpw .npx{display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45;color:var(--text2)}
+.bnpw .npx b{color:var(--text);font-size:13.5px}
+.bnpw .npa{display:flex;justify-content:flex-end;gap:8px}
+.bnp svg{width:14px;height:14px}
+.bnpw .npask{height:auto;min-height:0;max-height:none}.bnpw .npx{flex:none}
+/* Milieu-indicatie: invoer links, indicatie rechts (08-12-2026) */
+.layout.mir{grid-template-columns:minmax(0,1fr) 300px}
+.layout.mir.sc{grid-template-columns:minmax(0,1fr) 0px}
+.layout.mir>.side{grid-column:2;grid-row:1}
+.layout.mir>.main{grid-column:1;grid-row:1}
+@media (max-width:1000px){.layout.mir,.layout.mir.sc{grid-template-columns:minmax(0,1fr)}.layout.mir>.side{grid-column:1;grid-row:2}}
+/* Huidige installaties: link naar passende circulaire interventies per onderdeel (08-12-2026) */
+.biov th.okh{white-space:nowrap}
+.biov td.okc{white-space:nowrap}
+.okl{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:3px 0;font:600 12.5px/1.2 var(--sans);color:var(--accent);cursor:pointer}
+.okl svg{width:12px;height:12px;flex:none}
+.okl:hover span{text-decoration:underline;text-underline-offset:3px}
+.okl.big{margin-top:4px;padding:8px 12px;border-radius:6px;background:var(--accent);color:#fff}
+.okl.big:hover span{text-decoration:none}.okl.big:hover{filter:brightness(1.06)}
+.okbox{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 16px;padding:12px 14px;border-radius:8px;background:#fdf0e8}
+.okbox b{font-size:13.5px;color:var(--text)}
+.okbox span{font-size:12.5px;line-height:1.45;color:var(--text2)}
+.okbox .okl.big span{color:#fff}
+/* Vergelijken: interventies in een concept (08-12-2026) */
+.okcon .sh{display:flex;align-items:center;gap:8px}
+.okcnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700}
+.okits{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.okit{display:flex;align-items:flex-start;gap:6px;padding:8px 8px 8px 10px;border:1px solid var(--border);border-left-width:1px;border-radius:6px;background:var(--white)}
+.okit .okn{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;font:500 12.5px/1.4 var(--sans);color:var(--text);cursor:pointer}
+.okit .okn:hover{color:var(--accent)}
+.okit .px{flex:none;width:22px;height:22px}
+.okcon .iacts{display:flex;flex-wrap:wrap;gap:4px 14px}
+.okpick{margin:8px 0 4px;max-height:260px;overflow:auto}
+.okpick .opt .ol{white-space:normal;line-height:1.35}
+/* Milieu-indicatie: interventies in het concept (08-12-2026) */
+.miok{margin:10px 0 0;display:flex;flex-direction:column}
+.miok>span{font-size:11.5px;font-weight:600;color:var(--text3);margin:0 0 2px}
+.miok .kp{padding:3px 0}
+.miok .kp .dot{margin-left:0}
+.miok0{margin:8px 0 0;font-size:12.5px;color:var(--text3)}
+.miok0 .lnk{font-size:12.5px}

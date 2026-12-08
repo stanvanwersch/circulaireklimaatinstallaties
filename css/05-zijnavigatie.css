@@ -355,8 +355,8 @@ body.has-rail.has-tb{padding:0 28px 28px}
 .ckiv[data-fh]{cursor:help}
 /* Startscherm: simulatievlak rechts, loopt door tot de rand van het scherm */
 .cover{overflow-x:hidden}
-.cv-sim{position:relative;align-self:end;height:380px;margin-right:calc(-1 * (max(0px,(100vw - 1180px) / 2) + 24px))}
-.cv-sim .sw{position:absolute;inset:0;background:#fff;border:1px solid var(--border);border-right:0;border-radius:16px 0 0 16px;box-shadow:0 24px 50px -24px rgba(60,30,10,.28);overflow:hidden;display:flex;flex-direction:column}
+.cv-sim{position:relative;align-self:end;height:380px}
+.cv-sim .sw{position:absolute;inset:0;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 50px -24px rgba(60,30,10,.28);overflow:hidden;display:flex;flex-direction:column}
 .cv-sim .sbar{display:flex;gap:6px;padding:12px 12px 0}
 .cv-sim .sbar{gap:8px}
 .cv-sim .st{flex:1;display:grid;place-items:center;height:50px;border-radius:10px;opacity:.62;transition:opacity .35s}
@@ -396,4 +396,13 @@ body.has-rail.has-tb{padding:0 28px 28px}
 @keyframes simBar{to{width:var(--w)}}
 @keyframes simClk{50%{transform:scale(.8);transform-origin:5px 3px}}
 @media (prefers-reduced-motion:reduce){.cv-sim *{animation:none!important;transition:none!important}.cv-sim .sim3 img:last-of-type{opacity:1}.cv-sim .sr,.cv-sim .sok .cvm{opacity:1}.cv-sim .scur{display:none}.cv-sim .sm u{width:var(--w)}}
-@media (max-width:900px){.cv-sim{height:380px;margin-right:-24px}}
+@media (max-width:900px){.cv-sim{height:380px}}
+/* Interventies: wissel 3D-gebouw / Tabel bovenaan de filterkolom (08-12-2026); de losse knoppen bij het gebouw en de tabel vervallen */
+#app .sview{display:flex;gap:3px;padding:3px;margin:0 0 16px;background:#f1ede6;border-radius:8px}
+#app .sview button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;border:0;border-radius:6px;background:none;font:500 13.5px/1 var(--sans);color:var(--text2);cursor:pointer;transition:background .2s,color .2s}
+#app .sview button:hover{color:var(--text)}
+#app .sview button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#app .sview button.on svg{color:var(--accent)}
+#app .tb-tt,#app .tb-t3{display:none!important}
+/* Interventies is de kern: ook in de simulatie de grootste tegel, in de accentkleur (08-12-2026) */
+.cv-sim .st.k-ok{flex:1.5;background:#eb5e28}

@@ -175,15 +175,22 @@ const ILL={
 const ill=k=>`<svg width="64" height="50" viewBox="0 0 64 50" fill="none" stroke="#1f1d1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILL[k]}</svg>`;
 window.CKI_ILL=ill; // ook voor de simulatie op het startscherm
 const cmin=false; // tabs zijn niet meer in- of uitklapbaar
-const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px;align-items:stretch;position:relative;z-index:20}
+const CARDCSS=`.sc-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,3fr) minmax(0,.75fr);gap:14px;margin:0 0 16px;align-items:stretch;position:relative;z-index:20}
 .sc-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:10px;padding:6px 14px 6px 10px;cursor:pointer;text-align:left;font-family:Poppins,sans-serif;color:#252422;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
-.sc-card.k-inv{background:#fbe3d2}.sc-card.k-ok{background:#f7c9a9}.sc-card.k-ev{background:#ef9a78}.sc-card.k-mki{background:#ec8566}.sc-card.k-ul{background:#f6f3ec}
+.sc-grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:12px;background:#f6f3ec}
+.sc-grp .sc-card{min-height:44px;padding:4px 10px 4px 6px;gap:6px}
+.sc-grp .sc-card svg{width:36px;height:28px}
+.sc-grp .sc-card b{font-size:12px}
+.sc-card.k-ok{min-height:60px}
+.sc-card.k-ok b{font-size:15px}
+.sc-row.ic .sc-grp .sc-card{justify-content:center;padding:4px}
+.sc-card.k-inv{background:#fbe3d2}.sc-card.k-ok{background:#eb5e28;color:#fff}.sc-card.k-ev{background:#ef9a78}.sc-card.k-mki{background:#ec8566}.sc-card.k-ul{background:#f6f3ec}
 .sc-card svg{flex:none;width:44px;height:34px}
 .sc-card svg .n{fill:#fff}.sc-card svg .d{fill:#1f1d1a}
 .sc-card b{font:600 13px/1.2 Poppins,sans-serif;min-width:0}
 .sc-row.ic .sc-card{justify-content:center;padding:6px}.sc-row.ic .sc-card>b{display:none}
 .sc-card:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(28,26,23,.12)}
-.sc-row .sc-card:not(.on){opacity:.62}
+.sc-row .sc-card:not(.on){opacity:.62}.sc-row .sc-card.k-ok:not(.on){opacity:.7}
 .sc-row .sc-card:not(.on):hover,.sc-row .sc-card:not(.on):focus-visible{opacity:1}
 .sc-d{position:absolute;left:0;top:calc(100% + 8px);width:max(100%,240px);box-sizing:border-box;background:#fff;color:#4f4b45;border:1px solid #e4dfd6;border-radius:8px;box-shadow:0 8px 22px rgba(28,26,23,.14);padding:10px 12px;font:400 12.5px/1.45 Poppins,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility 0s .15s;pointer-events:none;z-index:30}
 .sc-d b{display:block;font:600 13px/1.3 Poppins,sans-serif;color:#252422;margin-bottom:3px}
@@ -201,9 +208,12 @@ const CARDCSS=`.sc-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)
 .layout.sc>.main>.mhead>#sideB>span,.layout.sc>.main>.mhead>.oksb>span{flex:1;text-align:left}
 .layout.sc>.main>.mhead>#sideB:hover::after,.layout.sc>.main>.mhead>.oksb:hover::after{border-color:#eb5e28}
 @media (max-width:1000px){.layout.sc>.main{grid-template-columns:150px minmax(0,1fr)}.layout.sc>.main>.mhead{align-self:start!important}.layout.sc>.main>.mhead>#sideB,.layout.sc>.main>.mhead>.oksb{height:52px!important;align-self:auto}}
-@media (max-width:900px){.sc-row{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-d{display:none}}`;
+@media (max-width:900px){.sc-row{grid-template-columns:minmax(0,1fr) auto}.sc-grp{grid-column:1/-1;grid-row:2}.sc-d{display:none}}`;
 function cardsHTML(){ const l=lang(), u=N.ui[l];
-  return `<div class="sc-row" role="navigation" aria-label="${esc(u.nav)}">${N.items.map(it=>`<button type="button" class="sc-card k-${it.k}${cur===it.k?' on':''}" data-r="${it.k}" aria-current="${cur===it.k?'page':'false'}">${ill(it.k)}<b>${esc(it[l][0])}</b><span class="sc-d" role="tooltip"><b>${esc(it[l][0])}</b>${esc(it.kort?it.kort[l]:it[l][1])}</span></button>`).join('')}<button type="button" class="sc-card k-ul" data-ul="1">${ill('ul')}<b>${esc(u.uitleg)}</b><span class="sc-d" role="tooltip"><b>${esc(u.uitleg)}</b>${esc(u.uitlegS)}</span></button></div>`; }
+  // Interventies is de kern: een grote kaart in de accentkleur; de andere stappen kleiner als groep ernaast (08-12-2026).
+  const card=it=>`<button type="button" class="sc-card k-${it.k}${cur===it.k?' on':''}" data-r="${it.k}" aria-current="${cur===it.k?'page':'false'}">${ill(it.k)}<b>${esc(it[l][0])}</b><span class="sc-d" role="tooltip"><b>${esc(it[l][0])}</b>${esc(it.kort?it.kort[l]:it[l][1])}</span></button>`;
+  const core=N.items.filter(it=>it.k==='ok'), rest=N.items.filter(it=>it.k!=='ok');
+  return `<div class="sc-row" role="navigation" aria-label="${esc(u.nav)}">${core.map(card).join('')}<div class="sc-grp">${rest.map(card).join('')}</div><button type="button" class="sc-card k-ul" data-ul="1">${ill('ul')}<b>${esc(u.uitleg)}</b><span class="sc-d" role="tooltip"><b>${esc(u.uitleg)}</b>${esc(u.uitlegS)}</span></button></div>`; }
 function putCards(host){ if(!host) return; const sig=cur+'|'+lang()+'|'+cmin, old=host.querySelector(':scope > .sc-row'); if(old&&old.dataset.sig===sig) return; if(old) old.remove(); host.insertAdjacentHTML('afterbegin',cardsHTML()); const row=host.firstElementChild; row.dataset.sig=sig; fitCards(row); }
 // past de tekst niet meer in een tab, dan alleen de iconen (gecentreerd); de naam staat nog in de uitleg bij aanwijzen
 function fitAll(){ document.querySelectorAll('.sc-row').forEach(fitCards); const R=EVR(); if(R) R.querySelectorAll('.sc-row').forEach(fitCards); }
@@ -249,10 +259,11 @@ function renderTB(){
     <h1 class="tb-title" id="tb-title"></h1>
     <span class="rl-sp"></span>
     <div class="rl-ut">
+      <button type="button" class="rl-u tb-ul tb-vw" data-r="verant" title="${esc(u.verant)}" aria-haspopup="dialog">${ic('verant',19)}<span>${esc(u.verant)}</span></button>
       <button type="button" class="rl-u tb-ul tb-fb" data-r="fb" title="${esc(u.beta)}" aria-haspopup="dialog">${ic('chat',19)}<span>${esc(u.beta)}</span></button>
-      <span class="tb-sep" aria-hidden="true"></span>
+      ${window.TAALKEUZE===false?'':`<span class="tb-sep" aria-hidden="true"></span>
       <span class="tb-lw"><button type="button" class="tb-lang" data-ltog aria-haspopup="true" aria-expanded="false" title="${esc(u.lang)}">${l==='en'?'English':'Nederlands'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <span class="tb-lm" role="menu" hidden>${[['nl','Nederlands'],['en','English']].map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" ${k===l?'data-lclose':'data-r="lang"'}>${n}</button>`).join('')}</span></span>
+        <span class="tb-lm" role="menu" hidden>${[['nl','Nederlands'],['en','English']].map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" ${k===l?'data-lclose':'data-r="lang"'}>${n}</button>`).join('')}</span></span>`}
     </div>`;
   setTitle(); placeOkTools(); placeCards();
 }
@@ -346,14 +357,16 @@ if(TB()){
 let hintShown=false;
 function showHint(){
   if(hintShown||document.body.classList.contains('cv-open')) return; hintShown=true;
-  const it=rail.querySelector('.rl-it[data-r="uitleg"]')||document.querySelector('#app .sc-card[data-ul]'); if(!it) return;
+  // de tabrij wordt opnieuw opgebouwd: zoek steeds de zichtbare kaart Uitleg (ook in het Evaluatiekader), anders staat de hint linksboven
+  const find=()=>{ const R=EVR(), all=[rail.querySelector('.rl-it[data-r="uitleg"]'),...document.querySelectorAll('.sc-card[data-ul]'),...(R?R.querySelectorAll('.sc-card[data-ul]'):[])].filter(Boolean); return all.find(x=>x.getClientRects().length&&x.getBoundingClientRect().width>0); };
+  let it=find(); if(!it) { hintShown=false; return; }
   const h=document.createElement('div'); h.className='rl-hint'; h.setAttribute('role','status');
   h.innerHTML=`<span class="ic">${ic('uitleg',18)}</span><span>${N.ui[lang()].hint}</span>`;
   document.body.appendChild(h);
-  const place=()=>{ const r=it.getBoundingClientRect(), narrow=TB()||innerWidth<=900;
+  const place=()=>{ if(!it.isConnected||!it.getClientRects().length) it=find()||it; const r=it.getBoundingClientRect(), narrow=TB()||innerWidth<=900;
     if(narrow){ h.classList.add('dn'); const x=Math.max(8,Math.min(innerWidth-h.offsetWidth-12,r.left)); h.style.left=x+'px'; h.style.top=(r.bottom+12)+'px'; h.style.setProperty('--ax',Math.round(Math.max(14,Math.min(h.offsetWidth-26,r.left+r.width/2-x-6)))+'px'); }
     else { h.classList.remove('dn'); h.style.left=(r.right+14)+'px'; h.style.top=(r.top+r.height/2-h.offsetHeight/2)+'px'; } };
-  place(); requestAnimationFrame(()=>h.classList.add('on'));
+  place(); setTimeout(place,400); requestAnimationFrame(()=>h.classList.add('on'));
   const off=e=>{ document.removeEventListener('pointerdown',off,true); removeEventListener('resize',place);
     const onHint=e&&e.target&&e.target.closest&&e.target.closest('.rl-hint');
     h.classList.remove('on'); setTimeout(()=>h.remove(),200);
