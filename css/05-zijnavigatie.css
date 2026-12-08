@@ -420,3 +420,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 
 /* 08-12-2026: geen strepen tussen de alinea's van Verantwoording */
 .vw-s+.vw-s{border-top:0!important;padding-top:0!important;margin-top:12px!important}
+/* 08-12-2026: geen schuifanimatie bij in- en uitklappen; de tabs blijven stil staan */
+#app .layout,#app .layout.sc{transition:none!important}
+#app .layout .side,#app .layout.sc .side{transition:none!important}
+#app .layout.sc>.main>.mhead>.oksb,#app .layout.sc .oksb{transition:none!important}

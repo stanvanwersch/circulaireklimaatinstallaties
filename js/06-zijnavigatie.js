@@ -195,7 +195,7 @@ const CARDCSS=`.sc-row{display:grid;grid-template-columns:minmax(0,1.35fr) minma
 .sc-d b{display:block;font:600 13px/1.3 Poppins,sans-serif;color:#252422;margin-bottom:3px}
 .sc-card:hover .sc-d,.sc-card:focus-visible .sc-d{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
 .sc-card:last-child .sc-d{left:auto;right:0}
-.layout.sc>.main{display:grid!important;grid-template-columns:calc((100% - 50px) / 6) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:10px;align-content:start}
+.layout.sc>.main{display:grid!important;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:28px;align-content:start}
 .layout.sc>.main>.sc-row{grid-column:2;grid-row:1}
 .layout.sc>.main>.mhead{grid-column:1;grid-row:1;align-self:stretch;min-width:0;display:flex!important;margin:0 0 16px!important;padding:0!important;align-items:center}
 .layout.sc>.main>:not(.sc-row):not(.mhead){grid-column:1/-1}

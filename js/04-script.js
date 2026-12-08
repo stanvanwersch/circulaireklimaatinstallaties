@@ -790,7 +790,7 @@ function renderMI(){
     .map(([h,its])=>`<div class="msg"><h3>${h}</h3>${its.map(e=>{ const r=miOf(e); return `<button type="button" class="msi ${r.st}" data-miopen="${e.id}"><span>${esc(optLbl(e.el))}${partOf(e).k==='p'?'':`<small>${esc(m.ph[partOf(e).k]||'')}</small>`}</span><em>${esc(stat(e))}</em>${I.chev}</button>`; }).join('')}</div>`).join('');
   const aside=`<aside class="side miside2" style="--cc:${C(ci)}"><div class="sideh"><h2>${m.sideH}</h2><button type="button" class="sfold" data-misd="1" title="${esc(t.foldS)}" aria-label="${esc(t.foldS)}" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
     ${oe?`<button type="button" class="lnk mback" data-miclose="1">${I.chev}${m.allEl}</button><div class="mipan">${panel(oe)}</div>`:`<p class="ihint">${m.sideP}</p><div class="mcon"><i></i>${esc(cTitle(ci))}</div>${inst.length?sideList:`<p class="ihint">${m.empty}</p>`}`}</aside>`;
-  pg.innerHTML=`<div class="layout milay mi3${S.miMin?' sc':''}">${aside}<div class="main"><div class="mhead"><button type="button" class="cartb" data-misd="0" aria-expanded="false"><span>${m.sideH}</span></button></div>
+  pg.innerHTML=`<div class="layout milay mi3${S.miMin?' sc':''}">${aside}<div class="main"><div class="mhead"><button type="button" class="cartb oksb" data-misd="0" aria-expanded="false"><span>${m.sideH}</span></button></div>
     <div class="mistage">
       <div class="mtop"><span class="mtl">${esc(m.cmpH(p.horizon))}</span><button type="button" class="tbb" data-minote="1" aria-haspopup="dialog">${I.bulb}<span>${m.howT2}</span></button></div>
       ${cards}

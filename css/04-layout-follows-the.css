@@ -1193,7 +1193,7 @@ div.bsi{cursor:default}
 .side.miside2{display:flex;flex-direction:column;align-items:stretch}
 .side.miside2>.mback{align-self:flex-start}
 .mi3 .mhead{display:none}
-.mi3.sc .mhead{display:flex;margin:0 0 10px}
+.mi3.sc .mhead{display:flex}
 .miside2 .ihint{margin:0 0 12px}
 .miside2 .mcon{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:0 0 6px}
 .miside2 .mcon i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
@@ -1262,3 +1262,7 @@ div.bsi{cursor:default}
 .side.miside2{overflow-x:hidden}
 .side.miside2 .nzsel,.side.miside2 .nq{max-width:100%}
 .bipage{padding-top:0}
+/* 08-12-2026: geen schuifanimatie bij in- en uitklappen; de tabs blijven stil staan */
+.layout,.layout.sc{transition:none!important}
+.layout .side,.layout.sc .side{transition:none!important}
+.layout.sc>.main>.mhead>#sideB,.layout.sc>.main>.mhead>.oksb,.layout.sc #sideB{transition:none!important}
