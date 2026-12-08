@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 128 128">
-  <!-- Tabbladlogo: beeldmerk met koraal accent (op verzoek van Stan), met ruimte eromheen zodat het iets kleiner oogt.
-       Donkere browsermodus: eerste blok perzik, tweede koraal-fel (variant 'Donker' uit de stijlgids). -->
-  <style>
-    .b1{fill:#1A1A1A}.b2{fill:#C9452A}
-    @media (prefers-color-scheme:dark){.b1{fill:#F7C9A9}.b2{fill:#E5603F}}
-  </style>
-  <path class="b1" d="M 15 0 H 67.5 A 15 15 0 0 1 82.5 15 V 34 H 55 A 20 20 0 0 0 35 54 V 58.5 A 10 10 0 0 1 25 68.5 H 15 A 15 15 0 0 1 0 53.5 V 15 A 15 15 0 0 1 15 0 Z"/>
-  <path class="b2" d="M 55 44 H 85 A 15 15 0 0 1 100 59 V 85 A 15 15 0 0 1 85 100 H 30.5 A 15 15 0 0 1 15.5 85 V 78.5 H 25 A 20 20 0 0 0 45 58.5 V 54 A 10 10 0 0 1 55 44 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tabbladicoon CKI Studio (eigen domein sinds 08-12-2026): oranje vlak in de CKI-kleur,
+       wit huisje met een rondgaande pijl (circulaire klimaatinstallaties). -->
+  <rect width="64" height="64" rx="14" fill="#eb5e28"/>
+  <path d="M12 31L32 14l20 17v20a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M39.5 39a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40.5 29.5v5.5h-5.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
