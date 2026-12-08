@@ -129,8 +129,8 @@ body.has-rail #infoBtn,body.has-rail #lang,body.has-rail #beta,body.has-rail .mh
 @media (prefers-reduced-motion:reduce){.rl-hint{transition:none}}
 
 /* Verantwoording */
-.uld.vw{width:min(720px,92vw);height:auto;max-height:86vh}
-.uld.vw .uld-c{padding:22px 30px 26px}
+
+
 .vw-s+.vw-s{border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
 .vw-s h3{font-size:15px!important;margin:0 0 6px!important}
 .vw-s p{margin:0 0 10px!important}

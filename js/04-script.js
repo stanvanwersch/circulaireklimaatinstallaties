@@ -51,14 +51,14 @@ const T={
   aspScores:'Scores per concept',note:'Toelichting',notePh:'Waarom deze scores? Aannames, bronnen, twijfels…',
   invT:'Bestaande installaties',invS:'Wat is er aanwezig en hoelang kan het nog mee?',
   pas:'Passieve maatregelen',fnG:'Functie',other2:'Overige onderdelen',lifeT:'Levensduur invullen',
-  fnL:{h:'Verwarmen',c:'Koelen',v:'Ventileren'},bv3d:'Toon 3D-gebouw',sumH:'Gekozen onderdelen',sumNone:'Nog niets ingevuld. Kies bovenaan wat je invult en klik op een plusje.',allF:'Alle onderdelen',selT:'Selecteer gebouwtype',selF:'Selecteer functie',allFn:'Alle functies',okH:'Circulaire interventies',okN:n=>n===1?'1 interventie':n+' interventies',okGoT:'Bekijk de circulaire interventies voor dit onderdeel',okBoxH:'Circulaire interventies',okBoxP:'Bekijk welke interventies bij dit onderdeel passen, met het oog op de resterende levensduur.',okC:'Interventies in dit concept',okCS:'Kies uit Mijn selectie welke circulaire interventies bij dit concept horen. Vul daarna hieronder de installaties in en beoordeel het concept in het radardiagram.',okAdd:'Uit Mijn selectie',okGo:'Interventies zoeken',okNone:'Mijn selectie is nog leeg. Zet bij Interventies met de + interventies in je selectie.',okRm:'Uit dit concept halen',okOpenT:'Meer over deze interventie',okInC:n=>n===1?'1 interventie':n+' interventies',miOk0:'Aan dit concept zijn nog geen interventies gekoppeld.',miOkGo:'Kies ze bij Vergelijken',addB:'Toevoegen',bvtab:'Toon overzicht',btI:'Kies het type gebouw. Het 3D-gebouw past zich daarop aan: een woning of een kantoor.',bfI:'Geef bovenaan het gebouw een naam en kies het type gebouw. Standaard zie je alle functies: passieve maatregelen, verwarmen, koelen en ventileren. Wil je er minder zien, kies dan bij Alle functies alleen wat je invult. Met Nieuw project begin je opnieuw.',bview:'Weergave',partH:'Onderdeel',instH:'Installatie',missT:'nog niet ingevuld',
+  fnL:{h:'Verwarmen',c:'Koelen',v:'Ventileren'},bv3d:'Toon 3D-gebouw',allF:'Alle onderdelen',selT:'Selecteer gebouwtype',selF:'Selecteer functie',allFn:'Alle functies',okH:'Circulaire interventies',okN:n=>n===1?'1 interventie':n+' interventies',okGoT:'Bekijk de circulaire interventies voor dit onderdeel',okBoxH:'Circulaire interventies',okBoxP:'Bekijk welke interventies bij dit onderdeel passen, met het oog op de resterende levensduur.',okC:'Interventies in dit concept',okCS:'Kies uit Mijn selectie welke circulaire interventies bij dit concept horen. Vul daarna hieronder de installaties in en beoordeel het concept in het radardiagram.',okAdd:'Uit Mijn selectie',okGo:'Interventies zoeken',okNone:'Mijn selectie is nog leeg. Zet bij Interventies met de + interventies in je selectie.',okRm:'Uit dit concept halen',okOpenT:'Meer over deze interventie',okInC:n=>n===1?'1 interventie':n+' interventies',miOk0:'Aan dit concept zijn nog geen interventies gekoppeld.',miOkGo:'Kies ze bij Vergelijken',addB:'Toevoegen',bvtab:'Toon overzicht',btI:'Kies het type gebouw. Het 3D-gebouw past zich daarop aan: een woning of een kantoor.',bfI:'Geef bovenaan het gebouw een naam en kies het type gebouw. Standaard zie je alle functies: passieve maatregelen, verwarmen, koelen en ventileren. Wil je er minder zien, kies dan bij Alle functies alleen wat je invult. Met Nieuw project begin je opnieuw.',bview:'Weergave',partH:'Onderdeel',instH:'Installatie',missT:'nog niet ingevuld',
   slotL:{T:'Type systeem',O:'Opwekking type',D:'Distributie',A:'Afgifte type',R:'Regeling'},
   oth:'Overig…',othPh:'Eigen invulling',othAdd:'Toevoegen',ddDone:'Klaar',chipT:'Klik om de levensduur in te vullen',
   addT:'toevoegen',popS:'Vink een of meer opties aan, of vul zelf iets in bij ‘Overig’.',lifeQ:'levensduur',
   biName:'Bestaande installaties',biH1:'Breng de <em>bestaande installaties</em> in kaart',
   biS:'Breng in het geval van renovatie eerst in kaart wat er in het huidige gebouw aan installaties aanwezig is en hoelang onderdelen naar schatting nog mee kunnen. Klik op het plusje om onderdelen toe te voegen en klik op een onderdeel om de resterende levensduur in te vullen. Bij ‘Vergelijken’ wordt hiermee per concept berekend hoe vaak onderdelen geplaatst of vervangen moeten worden. Ga in het geval van nieuwbouw meteen door naar <button type="button" class="lnk inl" data-tool2="ok">ontwerpen</button>.',
   lifeL:'Levensduur',remL:'Resterende levensduur',remQ:'restlevensduur',remS:n=>'nog '+n+' jaar',chipR:'Klik om de resterende levensduur in te vullen',
-  noInt:'Geen ingreep',defC:'Concepten definiëren',projH:'Project',conH:'Concept',instsH:'Installaties',instN:n=>n?n+' ingevuld':'nog niets ingevuld',okH2:'Interventies',okNo2:'Nog geen interventies gekozen',icL:'Installaties per concept',icS:h=>'Vul per concept de installatie en de levensduur van onderdelen in. Aantallen gelden voor het tijdsframe van '+h+' jaar.',
+  noInt:'Geen ingreep',projH:'Project',conH:'Concept',instsH:'Installaties',instN:n=>n?n+' ingevuld':'nog niets ingevuld',okH2:'Interventies',okNo2:'Nog geen interventies gekozen',icL:'Installaties per concept',icS:h=>'Vul per concept de installatie en de levensduur van onderdelen in. Aantallen gelden voor het tijdsframe van '+h+' jaar.',
   copyBI:'+ Bestaande installaties overnemen',biNone:'Nog geen bestaande installaties ingevuld.',toBI:'Bestaande installaties invullen',toOK2:'Verder naar Ontwerpen',toEV:'Naar Vergelijken',
   bname:'Naam gebouw',bnamePh:'Bijv. Kantoor Stationsplein',btype:'Type gebouw',BT:{app:'Meergezinswoning',rij:'Eensgezinswoning',kan:'Kantoor'},bside:'Gebouw',bfold:'Gebouw inklappen',
   popSb:'Vink een of meer opties aan en vul direct de resterende levensduur in.',biHave:'In het gebouw',biNone:'Nog niets toegevoegd.',biAdd:'Installatie toevoegen',biAddP:'Maatregel toevoegen',biPickP:'Kies de maatregel.',biPick:'Kies het type. Zit er al een van hetzelfde type in het gebouw, dan komt er een bij.',biN:n=>n+' aanwezig',biRem:'Resterende levensduur',popSc:'Vink een of meer opties aan en vul direct de levensduur in.',
@@ -125,14 +125,14 @@ const T={
   aspScores:'Scores per concept',note:'Note',notePh:'Why these scores? Assumptions, sources, doubts…',
   invT:'Existing installations',invS:'What is in the building and how long can it last?',
   pas:'Passive measures',fnG:'Function',other2:'Other elements',lifeT:'Enter lifespan',
-  fnL:{h:'Heating',c:'Cooling',v:'Ventilation'},bv3d:'Show 3D building',sumH:'Selected elements',sumNone:'Nothing filled in yet. Choose above what you fill in and click a plus.',allF:'All elements',selT:'Select building type',selF:'Select function',allFn:'All functions',okH:'Circular interventions',okN:n=>n===1?'1 intervention':n+' interventions',okGoT:'See the circular interventions for this element',okBoxH:'Circular interventions',okBoxP:'See which interventions fit this element, with its remaining lifespan in mind.',okC:'Interventions in this concept',okCS:'Choose from My selection which circular interventions belong to this concept. Then fill in the installations below and assess the concept in the radar chart.',okAdd:'From My selection',okGo:'Find interventions',okNone:'My selection is still empty. Use the + under Interventions to add interventions.',okRm:'Remove from this concept',okOpenT:'More about this intervention',okInC:n=>n===1?'1 intervention':n+' interventions',miOk0:'No interventions are linked to this concept yet.',miOkGo:'Choose them under Compare',addB:'Add',bvtab:'Show overview',btI:'Choose the type of building. The 3D building adapts to it: a house or an office.',bfI:'Name the building at the top and choose the type of building. By default you see all functions: passive measures, heating, cooling and ventilation. To see fewer, choose only what you fill in under All functions. New project starts over.',bview:'View',partH:'Element',instH:'Installation',missT:'not filled in yet',
+  fnL:{h:'Heating',c:'Cooling',v:'Ventilation'},bv3d:'Show 3D building',allF:'All elements',selT:'Select building type',selF:'Select function',allFn:'All functions',okH:'Circular interventions',okN:n=>n===1?'1 intervention':n+' interventions',okGoT:'See the circular interventions for this element',okBoxH:'Circular interventions',okBoxP:'See which interventions fit this element, with its remaining lifespan in mind.',okC:'Interventions in this concept',okCS:'Choose from My selection which circular interventions belong to this concept. Then fill in the installations below and assess the concept in the radar chart.',okAdd:'From My selection',okGo:'Find interventions',okNone:'My selection is still empty. Use the + under Interventions to add interventions.',okRm:'Remove from this concept',okOpenT:'More about this intervention',okInC:n=>n===1?'1 intervention':n+' interventions',miOk0:'No interventions are linked to this concept yet.',miOkGo:'Choose them under Compare',addB:'Add',bvtab:'Show overview',btI:'Choose the type of building. The 3D building adapts to it: a house or an office.',bfI:'Name the building at the top and choose the type of building. By default you see all functions: passive measures, heating, cooling and ventilation. To see fewer, choose only what you fill in under All functions. New project starts over.',bview:'View',partH:'Element',instH:'Installation',missT:'not filled in yet',
   slotL:{T:'System type',O:'Generation type',D:'Distribution',A:'Terminal unit type',R:'Control'},
   oth:'Other…',othPh:'Your own entry',othAdd:'Add',ddDone:'Done',chipT:'Click to enter the lifespan',
   addT:'add',popS:'Tick one or more options, or enter your own under ‘Other’.',lifeQ:'lifespan',
   biName:'Existing installations',biH1:'Map the <em>existing installations</em>',
   biS:'In the case of renovation, first map which installations are present in the current building and how long elements are expected to last. Click the plus to add elements and click an element to enter its remaining lifespan. Under ‘Compare’ this is used to calculate per concept how often elements have to be installed or replaced. In the case of new construction, continue straight to <button type="button" class="lnk inl" data-tool2="ok">design</button>.',
   lifeL:'Lifespan',remL:'Remaining lifespan',remQ:'remaining lifespan',remS:n=>n+' years left',chipR:'Click to enter the remaining lifespan',
-  noInt:'No intervention',defC:'Define concepts',projH:'Project',conH:'Concept',instsH:'Installations',instN:n=>n?n+' filled in':'nothing filled in yet',okH2:'Interventions',okNo2:'No interventions chosen yet',icL:'Installations per concept',icS:h=>'Enter the installation of each concept and the lifespan of its elements. Counts apply to the time frame of '+h+' years.',
+  noInt:'No intervention',projH:'Project',conH:'Concept',instsH:'Installations',instN:n=>n?n+' filled in':'nothing filled in yet',okH2:'Interventions',okNo2:'No interventions chosen yet',icL:'Installations per concept',icS:h=>'Enter the installation of each concept and the lifespan of its elements. Counts apply to the time frame of '+h+' years.',
   copyBI:'+ Copy existing installations',biNone:'No existing installations entered yet.',toBI:'Enter existing installations',toOK2:'Continue to Design',toEV:'To Compare',
   bname:'Building name',bnamePh:'E.g. Station Square office',btype:'Building type',BT:{app:'Multi-family home',rij:'Single-family home',kan:'Office'},bside:'Building',bfold:'Collapse building',
   popSb:'Tick one or more options and enter the remaining lifespan right away.',biHave:'In the building',biNone:'Nothing added yet.',biAdd:'Add installation',biAddP:'Add measure',biPickP:'Choose the measure.',biPick:'Choose the type. If the building already has one of the same type, another one is added.',biN:n=>n+' existing',biRem:'Remaining lifespan',popSc:'Tick one or more options and enter the lifespan right away.',
@@ -252,7 +252,7 @@ function example(){
 function blank(){ const t=L(); return {example:false,name:'',horizon:30,inv:[],notes:{},concepts:[
   {id:nid(),name:t.refName,desc:'',inst:[],vis:true,s:Array(N).fill(null)},{id:nid(),name:t.altName(1),desc:'',inst:[],vis:true,s:Array(N).fill(null)}]}; }
 const newConcept=(name,desc,extra)=>Object.assign({id:nid(),name,desc,inst:[],vis:true,s:Array(N).fill(null)},extra||{});
-const S={icf:'h',projOpen:false,okx:false,mic:0,pick:null,miq:'',zoom:null,miWarnOpen:false,mode:'ev',ic:0,ddc:null,fn:'h',dd:null,oth:null,editC:false,invOpen:new Set(),aspOpen:false,sideMin:false,lang:'nl',min:false,view:'radar',cats:new Set(),sel:null,hl:null,P:example()};
+const S={icf:'h',projOpen:false,okx:false,mic:0,pick:null,miq:'',zoom:null,mode:'ev',ic:0,ddc:null,fn:'h',dd:null,oth:null,editC:false,invOpen:new Set(),aspOpen:false,sideMin:false,lang:'nl',min:false,view:'radar',cats:new Set(),sel:null,hl:null,P:example()};
 const KEY='chvac-eval-v1';
 const valid=p=>p&&Array.isArray(p.concepts)&&p.concepts.length&&p.concepts.every(c=>Array.isArray(c.s)&&c.s.length===N)&&Array.isArray(p.inv);
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){ if(valid(r.P)) S.P=r.P; if(r.lang==='en'&&window.TAALKEUZE!==false)S.lang='en'; if(Array.isArray(r.cats)) r.cats.filter(k=>CATS.includes(k)).forEach(k=>S.cats.add(k)); if(r.view==='table')S.view='table'; if(r.sideMin)S.sideMin=true; if(r.miMin)S.miMin=true; if(r.biMin)S.biMin=true; if(r.ejMin)S.ejMin=true; if(FN.includes(r.fn))S.fn=r.fn; }}catch(e){}
@@ -421,8 +421,6 @@ function fieldHTML(slot,label,sub,ctx){
   return `<div class="ms" data-ms="${slot}"><div class="msh ${sub?'sub':''}"><span class="msl">${label}</span><button type="button" class="addb" data-dd="${slot}" data-ctx="${ctx}" aria-haspopup="dialog" title="${esc(label+' '+t.addT)}" aria-label="${esc(label+' '+t.addT)}">${I.plus}</button></div>${rows?`<ul class="ilist">${rows}</ul>`:''}</div>`;
 }
 const fnCount=(f,ctx)=>listOf(ctx).filter(e=>e.slot&&e.slot.startsWith(f+'-')).length;
-const fnPillsHTML=ctx=>{const t=L(); return `<div class="fnp" role="group" aria-label="${esc(t.fnG)}">`+FN.map(f=>`<button type="button" class="fnb ${S.fn===f?'on':''}" data-fn="${f}" aria-pressed="${S.fn===f}"><span>${t.fnL[f]}</span><b>${fnCount(f,ctx)||''}</b></button>`).join('')+`</div>`;};
-const partsHTML=ctx=>slotsFor(S.fn).map(id=>fieldHTML(id,L().slotL[id.split('-')[1]],false,ctx)).join('');
 const BIF=['p','h','c','v'];
 // Gekozen onderdelen bij Huidige installaties: een of meer van passieve maatregelen, verwarmen, koelen, ventileren.
 function bifs(){ if(!Array.isArray(S.biFs)||!S.biFs.length) S.biFs=['p','h','c','v']; return BIF.filter(f=>S.biFs.includes(f)); }
@@ -438,12 +436,6 @@ function bifDrop(){ const t=L(), fs=bifs(), nm=f=>f==='p'?t.pas:t.fnL[f], o=S.bi
 // Keuzelijst gebouwtype: precies een keuze.
 function btDrop(){ const t=L(), p=P(), o=S.bifOpen==='bt';
   return `<div class="bdrop${o?' open':''}"><button type="button" class="bdb" data-bifo="bt" aria-expanded="${o}" aria-label="${esc(t.selT)}"><span>${esc(t.BT[p.btype]||t.selT)}</span>${I.chevd||''}</button>${o?`<div class="bdl" role="radiogroup" aria-label="${esc(t.btype)}">${Object.keys(t.BT).map(k=>`<label class="bdo"><input type="radio" name="bt" data-btsel="1" value="${k}"${p.btype===k?' checked':''}>${t.BT[k]}</label>`).join('')}</div>`:''}</div>`; }
-// Linkerblad: overzicht van de gekozen (ingevulde) onderdelen, per groep; klik en het paneel schuift uit.
-function biSum(){ const t=L(), list=listOf('bi').filter(e=>e.slot), rest=P().inv.filter(e=>!e.slot&&String(e.el||'').trim()), n=list.length+rest.length;
-  if(!n) return `<p class="bsn">${t.sumNone}</p>`;
-  return `<div class="bsl">`+BIF.map(f=>{ const it=list.filter(e=>f==='p'?e.slot==='p':e.slot.startsWith(f+'-')); if(!it.length) return '';
-    const op=(S.bsOpen||{})[f]??bifs().includes(f);
-    return `<div class="bsg${op?' open':''}"><button type="button" class="bsh" data-bsx="${f}" aria-expanded="${op}"><span class="gd f-${f==='p'?'pas':B3F[f]}"></span><span class="bst">${f==='p'?t.pas:t.fnL[f]}</span><span class="bsc">${it.length}</span>${I.chevd||''}</button>${!op?'':it.map(e=>{ const st=statOf(e,'bi'); return `<button type="button" class="bsi" data-dd="${e.slot}" data-ctx="bi"><span>${esc(optLbl(e.el))}</span><small>${esc(e.slot==='p'?st.s:t.slotL[e.slot.split('-')[1]]+', '+st.s)}</small></button>`; }).join('')}</div>`; }).join('')+(rest.length?`<div class="bsg open"><div class="bsh bso"><span class="bst">${t.other2}</span><span class="bsc">${rest.length}</span></div>${rest.map(e=>{ const sh=shortRep(e); return `<div class="bsi"><span>${esc(e.el)}</span><small>${esc(sh.t)}</small></div>`; }).join('')}</div>`:'')+`</div>`; }
 // Proef: tabelweergave van Huidige installaties. Een overzicht van wat er is (functie, onderdeel, installatie, resterende
 // levensduur); onderdelen zonder installatie staan er licht bij als 'nog niet ingevuld'. Klik op een regel en het paneel schuift uit.
 function biTable(){ const t=L(), list=listOf('bi'), cur=S.dd&&S.ddc==='bi'?S.dd:null;
@@ -575,11 +567,6 @@ function reInv(){ if(S.mode==='bi') renderBI(); else if(S.mode==='mi') renderMI(
 function setMode(m){ S.mode=['bi','mi'].includes(m)?m:'ev'; S.dd=null; S.oth=null; $('modal').hidden=true;
   $('evmain').hidden=S.mode!=='ev'; $('bipage').hidden=S.mode!=='bi'; $('mipage').hidden=S.mode!=='mi';
   if(S.mode==='bi') renderBI(); else if(S.mode==='mi') renderMI(); else renderAll(); }
-// Shown once per visit when opening 'Milieu-indicatie': the MKI is one aspect, the radar diagram holds the others.
-function miNote(){ const t=L(), m=t.mi;
-  $('modal').innerHTML=`<div class="mbox ipop" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="ph"><div><div class="eb">${m.noteEb}</div><h2 id="mT">${m.noteT}</h2></div><button type="button" class="px" data-mclose="1" aria-label="${t.close}">${I.x}</button></div>
-    <div class="mb">${m.noteB}</div><div class="pact ipact"><button type="button" class="cbtn" data-tool2="ev">${I.radar} ${m.noteEv}</button><button type="button" class="cbtn pri" data-mclose="1">${m.noteOk}</button></div></div>`;
-  $('modal').hidden=false; RT.querySelector('#modal .cbtn.pri')?.focus(); }
 
 /* ---------- Milieu-indicatie: NMD cards per concept element ----------
    Cards come from data/nmd-kaarten.js (generated by nmd-bijwerken.ps1 from the NMD cluster visualisation):
@@ -599,10 +586,6 @@ function placeN(e){ const hz=+P().horizon||0, life=num(e.life), x=e.slot?findIn(
   if(!(life>0)) return null; return Math.max(1,Math.ceil(hz/life)); }
 // Does a card belong to this element's part (function element + ODAR phase)?
 function fits(c,e){ const {f,k}=partOf(e); if(k==='p') return false; if(k==='R') return c.el==='58'||c.ph==='R'; if(k==='T') return c.el==='57'&&c.ph==='O'; return c.el===FN_EL[f]&&c.ph===k; }
-// Ranking: matching part first, then words of the element name found in the card title.
-function fitScore(c,e){ let s=fits(c,e)?4:0; const hay=(c.t+' '+(NMD.parts[c.pt]||'')).toLowerCase();
-  String(e.el).toLowerCase().split(/[^a-z0-9à-ÿ]+/).filter(w=>w.length>3).forEach(w=>{ if(hay.includes(w)) s+=3; else if(w.length>6&&hay.includes(w.slice(0,6))) s+=1; });
-  return s; }
 // Suggested number of placements of a card within the time frame:
 // (time frame − remaining lifespan of the same existing installation, if any) / lifespan of the NMD card, rounded up.
 function sugInfo(e,card){ const hz=+P().horizon||0, x=e.slot?findIn(P().inv,e.slot,e.el):null, r0=x?num(x.rem):NaN, rem=r0>0?r0:0, Lc=num(card&&card.L);
@@ -1036,7 +1019,7 @@ RT.addEventListener('click',e=>{
   if(d.tool2){ $('modal').hidden=true; if(window.UH&&UH.show) UH.show(d.tool2); return; }
   // 'Nieuw project': ask first in a banner, then clear all tabs
   if(d.newp){
-    if(d.newp==='go'){ S.newAsk=false; S.P=blank(); Object.assign(S,{sel:null,hl:null,ic:0,mic:0,pick:null,miq:'',zoom:null,dd:null,ddc:null,oth:null,editC:false,miWarnOpen:false}); S.invOpen.clear(); pending=null; $('confirm').innerHTML='';
+    if(d.newp==='go'){ S.newAsk=false; S.P=blank(); Object.assign(S,{sel:null,hl:null,ic:0,mic:0,pick:null,miq:'',zoom:null,dd:null,ddc:null,oth:null,editC:false}); S.invOpen.clear(); pending=null; $('confirm').innerHTML='';
       save(); renderAll(); renderBI(); renderMI(); if(window.OK&&OK.clearCart) OK.clearCart();
       scrollTo(0,0); RT.getElementById('bname')?.focus(); return; }
     S.newAsk=d.newp==='1'&&!S.newAsk; renderBI(); RT.querySelector(S.newAsk?'[data-newp="0"]':'[data-newp="1"]')?.focus(); return; }
@@ -1044,10 +1027,9 @@ RT.addEventListener('click',e=>{
   // Milieu-indicatie
   if(d.mic!==undefined){ S.mic=+d.mic; renderMI(); RT.querySelector(`[data-mic="${S.mic}"]`)?.focus(); return; }
   if(d.miopen){ const id=d.miopen, ex=(p.concepts[S.mic].inst||[]).find(x=>x.id===id);
-    if(S.miOpen===id&&!S.miPopMin){ S.miOpen=null; S.pick=null; } else { S.miOpen=id; S.miPopMin=false; S.pick=ex&&!(ex.nmd&&(ex.nmd.k||ex.nmd.none))?{ci:S.mic,id}:null; S.miq=''; S.zoom=null; }
+    if(S.miOpen===id){ S.miOpen=null; S.pick=null; } else { S.miOpen=id; S.pick=ex&&!(ex.nmd&&(ex.nmd.k||ex.nmd.none))?{ci:S.mic,id}:null; S.miq=''; S.zoom=null; }
     if(S.miOpen) S.miMin=false; renderMI(); const sd=RT.querySelector('.miside2'); if(sd&&sd.getBoundingClientRect().top<0) sd.scrollIntoView({block:'start',behavior:'smooth'}); return; }
   if(d.miclose){ const id=S.miOpen; S.miOpen=null; S.pick=null; renderMI(); RT.querySelector(`[data-miopen="${CSS.escape(id||'')}"]`)?.focus(); return; }
-  if(d.mimin){ S.miPopMin=!S.miPopMin; renderMI(); return; }
   if(d.mipick){ S.miOpen=d.mipick; const same=S.pick&&S.pick.id===d.mipick; S.pick=same?null:{ci:S.mic,id:d.mipick}; S.miq=''; S.zoom=null; renderMI();
     if(!same){ RT.getElementById('mec-'+d.mipick)?.scrollIntoView({block:'nearest',behavior:'smooth'}); RT.querySelector('.npick [data-mizoomsel]')?.focus(); } else RT.querySelector(`[data-mipick="${CSS.escape(d.mipick)}"]`)?.focus(); return; }
   if(d.mizoom){ S.zoom=d.mizoom; renderMI(); RT.querySelector(`[data-mizoom="${d.mizoom}"]`)?.focus(); return; }
@@ -1057,19 +1039,14 @@ RT.addEventListener('click',e=>{
     let msg=''; if(!(num(e.life)>0)&&card.L>0){ e.life=card.L; msg=L().mi.lifeSet(card.L); }
     const id=e.id; S.pick=null; touch(); renderMI(); if(msg) toast(msg);
     (RT.querySelector(`[data-miq="${CSS.escape(id)}"]`)||RT.querySelector(`[data-mipick="${CSS.escape(id)}"]`))?.focus(); return; }
-  if(d.mijump){ const e=(p.concepts[S.mic].inst||[]).find(x=>x.id===d.mijump); if(!e) return;
-    S.miOpen=e.id; S.miPopMin=false; if(!(e.nmd&&e.nmd.k)){ S.pick={ci:S.mic,id:e.id}; S.miq=''; S.zoom=null; } renderMI();
-    RT.getElementById('mec-'+e.id)?.scrollIntoView({block:'center',behavior:'smooth'}); (RT.querySelector(`[data-miq="${CSS.escape(e.id)}"]`)||RT.querySelector('.npick .nz.on'))?.focus(); return; }
   if(d.mkiinfo){ S.mkiOpen=!S.mkiOpen; renderMI(); RT.querySelector('[data-mkiinfo]')?.focus(); return; }
   if(d.mids){ const ex=(p.concepts[S.mic].inst||[]).find(x=>x.id===d.mids); if(ex&&ex.nmd){ delete ex.nmd.dm; touch(); renderMI(); RT.querySelector(`[data-mid="${CSS.escape(d.mids)}"]`)?.focus(); } return; }
   if(d.mirs){ const ex=(p.concepts[S.mic].inst||[]).find(x=>x.id===d.mirs); if(ex&&ex.nmd){ delete ex.nmd.r; touch(); renderMI(); RT.querySelector(`[data-mir="${CSS.escape(d.mirs)}"]`)?.focus(); } return; }
   if(d.mifold){ const e=(p.concepts[S.mic].inst||[]).find(x=>x.id===d.mifold); if(e&&e.nmd){ e.nmd.fold=!e.nmd.fold; touch(); renderMI(); RT.querySelector(`[data-mifold="${CSS.escape(d.mifold)}"]`)?.focus(); } return; }
   if(d.mirm){ const e=(p.concepts[S.mic].inst||[]).find(x=>x.id===d.mirm); if(e){ delete e.nmd; touch(); renderMI(); } return; }
   if(d.minone){ const e=(p.concepts[S.mic].inst||[]).find(x=>x.id===d.minone); if(e){ if(e.nmd&&e.nmd.none) delete e.nmd; else e.nmd={none:true}; touch(); renderMI(); } return; }
-  if(d.miwarn){ S.miWarnOpen=!S.miWarnOpen; renderMI(); RT.querySelector('[data-miwarn]')?.focus(); return; }
   if(d.bview){ S.biView=d.bview==='tab'?'tab':'3d'; renderBI(); return; }
   if(d.bif){ bifToggle(d.bif); return; }
-  if(d.bsx){ const f=d.bsx, op=(S.bsOpen||{})[f]??bifs().includes(f); S.bsOpen={...(S.bsOpen||{}),[f]:!op}; renderBI(); return; }
   if(d.bifo){ S.bifOpen=S.bifOpen===d.bifo?false:d.bifo; renderBI(); return; }
   if(d.fn){ S.fn=d.fn; S.dd=null; S.oth=null; save(); reInv(); return; }
   if(d.dd){ const same=S.dd===d.dd&&S.ddc===d.ctx&&d.ctx==='bi'&&!S.ddMin; S.dd=d.dd; S.ddc=d.ctx; S.oth=null; S.biAdd=false; S.ddMin=false; if(same){ closeDD(); return; } if(d.ctx==='bi'){ renderBI(); RT.getElementById('bipop')?.scrollTo(0,0); RT.querySelector('#bipop .bil input, #bipop .opt')?.focus(); } else { renderDD(); RT.querySelector('#modal .opt')?.focus(); } return; }

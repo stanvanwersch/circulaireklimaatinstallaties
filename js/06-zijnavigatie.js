@@ -91,12 +91,6 @@ function uitleg(){
     <div class="uld-b"><nav class="uld-nav" role="tablist">${tabs.map(([k,n,icn])=>`<button type="button" role="tab" class="uld-t${utab===k?' on':''}" data-utab="${k}" aria-selected="${utab===k}"><span class="ic">${ic(icn,18)}</span>${esc(n)}</button>`).join('')}</nav>
     <div class="uld-c">${body}</div></div>`;
 }
-// Verantwoording: venster met herkomst van de inhoud en disclaimer
-const vdlg=document.createElement('dialog'); vdlg.id='vw-dlg'; vdlg.className='uld vw'; document.body.appendChild(vdlg);
-function verant(){ const l=lang(), u=N.ui[l];
-  vdlg.setAttribute('aria-label',u.verant);
-  vdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.verant)}</h2><button type="button" class="uld-x" data-vclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="uld-c">${N.verant[l].map(([h,p])=>`<section class="vw-s"><h3>${esc(h)}</h3><p>${p}</p></section>`).join('')}</div>`; }
 // Feedback: venster met het feedbackformulier (Jotform); het formulier laadt pas als je het opent
 const fdlg=document.createElement('dialog'); fdlg.id='fb-dlg'; fdlg.className='uld fbd'; document.body.appendChild(fdlg);
 function openFb(){ const u=N.ui[lang()];
@@ -104,7 +98,6 @@ function openFb(){ const u=N.ui[lang()];
   if(!fdlg.querySelector('iframe')) fdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.beta)}</h2><button type="button" class="uld-x" data-fclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="fb-intro">${esc(u.fbIntro)}</p><iframe src="${N.fbForm}" title="${esc(u.beta)}" allow="fullscreen" loading="lazy"></iframe>`;
   else { fdlg.querySelector('h2').textContent=u.beta; fdlg.querySelector('.fb-intro').textContent=u.fbIntro; }
   if(fdlg.showModal) fdlg.showModal(); else fdlg.setAttribute('open',''); }
-function openVerant(){ verant(); if(vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open',''); vdlg.querySelector('.uld-c').scrollTop=0; }
 function page(k){
   const s=$('sec-'+k), l=lang(), p=N.pages[k][l], u=N.ui[l];
   s.innerHTML=`<div class="np"><span class="np-tag">${esc(u.soon)}</span><h1>${p.h}</h1><p>${esc(p.p)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
@@ -117,7 +110,7 @@ let go=function(k){
   else { document.querySelector('.uhead').hidden=false; UH.show(T2EV[k]||k); }
   render();
 }
-const refreshPages=()=>{ PAGES.forEach(x=>{ if(!$('sec-'+x).hidden) page(x); }); if(dlg.open) uitleg(); if(vdlg.open) verant(); };
+const refreshPages=()=>{ PAGES.forEach(x=>{ if(!$('sec-'+x).hidden) page(x); }); if(dlg.open) uitleg(); };
 
 rail.addEventListener('click',e=>{
   const b=e.target.closest('[data-r]'); if(!b) return; const r=b.dataset.r;
@@ -138,7 +131,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#fb-dlg [data-fclose]')||e.target===fdlg){ fdlg.close(); return; }
   if(e.target.closest('#ul-dlg [data-uinfo]')){ dlg.close(); $('infoBtn').click(); return; }
   if(e.target===dlg){ dlg.close(); return; }
-  if(e.target.closest('#vw-dlg [data-vclose]')||e.target===vdlg){ vdlg.close(); }
 });
 // taalwissel en wisselen vanuit het startscherm volgen
 const sync=UH.sync; UH.sync=(...a)=>{ sync(...a); render(); refreshPages(); };

@@ -78,14 +78,7 @@ h1 em{font-style:italic;font-weight:300;color:var(--text2)}
 .seg button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;border-radius:18px;padding:6px 14px;font-size:13px;color:var(--text2);cursor:pointer;white-space:nowrap}
 .seg button:hover{color:var(--text)}
 .seg button.on{background:var(--text);color:#fff}
-.fn-btns{display:flex;flex-wrap:wrap;gap:8px}
-.fnb{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border2);background:var(--white);border-radius:22px;padding:7px 16px 7px 12px;font-size:13.5px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s}
-.fnb .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--fs);color:var(--fc)}
-.fnb:hover{border-color:var(--fc);color:var(--text)}
-.fnb.on{background:var(--fc);border-color:var(--fc);color:#fff}
-.fnb.on .dot{background:rgba(255,255,255,.2);color:#fff}
 .f-heating{--fc:var(--heat);--fs:var(--heat-s)} .f-cooling{--fc:var(--cool);--fs:var(--cool-s)} .f-ventilation{--fc:var(--vent);--fs:var(--vent-s)}
-.fnb.pulse{animation:pulse 1.8s ease-in-out 2}
 @keyframes pulse{50%{box-shadow:0 0 0 6px var(--fs)}}
 .dd{position:relative}
 .ddb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);background:var(--white);border-radius:20px;padding:7px 12px 7px 15px;font-size:13px;color:var(--text2);cursor:pointer;line-height:1.3}
@@ -338,8 +331,6 @@ h1 em{font-style:normal;font-weight:700;color:var(--accent)}
 .seg{border-radius:4px;border-color:var(--border)}
 .seg button{border-radius:3px}
 .seg button.on{background:var(--accent);color:#fff}
-.fnb{border-radius:6px;border-width:1px}
-.fnb .dot{border-radius:4px}
 .ddb{border-radius:4px}
 .ddb.act{border-color:var(--accent);background:var(--accent-s);color:var(--accent)}
 .ddm{border-radius:6px}
@@ -757,7 +748,6 @@ sub{font-size:.72em;line-height:0;vertical-align:-.22em}
 
 /* BREEAM-NL: i-knop naast de paneeltitel met schakelaar (vervangt de BREEAM-knop) */
 .pop .ph{overflow:visible}
-.briw{display:inline-block;vertical-align:3px;margin-left:8px}
 .brinf{width:20px;height:20px;border-radius:50%;border:1px solid var(--accent);background:var(--white);color:var(--accent);font:700 11px/1 var(--sans);font-style:italic;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .brinf:hover,.brinf[aria-expanded="true"]{background:var(--accent-s)}
 .brinf.on{box-shadow:0 0 0 2px var(--accent-b)}

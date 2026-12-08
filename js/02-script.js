@@ -295,11 +295,6 @@ const brOf=(t,b)=>(BR&&BR.items[t]&&BR.items[t][b])||{};
 const brName=(b,s,k)=>brTx(BR&&BR.credits[b+s]&&BR.credits[b+s][k]);
 const brSch=(b,s)=>brTx(BR.schemas[b][s]);
 function brTypes(as){ const set=new Set(as); if(S.mode!=='table'&&S.b&&set.has(S.b)) return [S.b]; if(S.mode==='table'&&S.ta!=='all'&&set.has(S.ta)) return [S.ta]; return ['r','c'].filter(b=>set.has(b)); }
-// (oud) aanvinkoptie boven de lijst met interventies; staat nu in het filtervlak
-function brChk(){ if(!BR) return ''; const t=L(); return `<button type="button" class="brchk" role="checkbox" aria-checked="${!!S.br}" data-brtog="1"><span class="bx"></span><span>${esc(t.brTogL)}</span></button>`; }
-// (oud) i-knop naast de paneeltitel met uitleg en schakelaar voor BREEAM-NL
-function brI(){ if(!BR) return ''; const t=L();
-  return `<span class="briw"><button type="button" class="brinf${S.br?' on':''}" data-brinf="1" aria-expanded="${!!S.brPop}" title="${esc(t.brInf)}" aria-label="${esc(t.brInf)}">i</button>${S.brPop?`<div class="brpop" role="dialog" aria-label="${esc(t.brInf)}"><b class="brpt">BREEAM-NL</b><p>${esc(t.brPopP)}</p><button type="button" class="brsw" role="switch" aria-checked="${!!S.br}" data-brtog="1"><span class="sw"></span><span>${esc(t.brTog)}</span></button><p class="brnote">${esc(t.brNoteS)}</p></div>`:''}</span>`; }
 function brBtnUpd(){ const b=$('brBtn'); if(!b) return; const t=L(); b.setAttribute('aria-pressed',String(!!S.br)); b.title=S.br?t.brOff:t.brOn; b.setAttribute('aria-label',b.title); }
 // creditcodes onder een interventie, altijd met de naam van de credit erachter
 function brCodes(t,b){ if(!BR) return ''; const o=brOf(t,b), m=new Map(); ['nb','iu'].forEach(s=>(o[s]||[]).forEach(x=>{ if(!m.has(x.k)) m.set(x.k,brName(b,s,x.k)); }));

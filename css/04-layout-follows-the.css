@@ -322,9 +322,6 @@ button.sqb:hover{background:var(--accent-s)}
 .othin input{flex:1;min-width:0;border:1px solid var(--border2);border-radius:4px;padding:6px 9px;font-size:13.5px}
 .othin input:focus{outline:0;border-color:var(--accent)}
 .ipact{justify-content:flex-end;padding:10px 16px 16px;border-top:1px solid var(--border)}
-.fnp{margin:0 0 12px}
-.fnp .pill small{margin-left:5px;font-size:10.5px;opacity:.75;font-variant-numeric:tabular-nums}
-.fnp .pill small:empty{display:none}
 .kp small{color:var(--text3)}
 /* installations per concept: title as dropdown */
 .icsel{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:0 0 0 2px}
@@ -766,7 +763,6 @@ svg.ar{flex:none}
 .lnk svg.ar{vertical-align:-3px;margin-left:4px}
 /* Milieu-indicatie: MKI-indicatie in een inklapbaar blad links, zoals Instellingen */
 .milay .bicard{max-width:none;margin:0}
-.miside .mibox{border:0;background:none;padding:0}
 /* Milieu-indicatie in dezelfde opbouw als Vergelijken: links de uitkomst, rechts één rustig werkvlak */
 .mistage{position:relative;background:linear-gradient(#fdfcf9,#f4f1ea);border:1px solid var(--border);border-radius:8px;padding:18px 20px 16px}
 .mistage.milist{margin-top:14px;background:#fdfcf9}
@@ -791,31 +787,9 @@ svg.ar{flex:none}
 .mrow b{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .mrow small{grid-column:1/3;grid-row:2;padding-left:18px;font-size:11.5px;color:var(--text3)}
 .mdisc{margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--text3)}
-.miside section{padding:0 0 18px}
-.miside .mil{font-size:12.5px;letter-spacing:0;color:var(--text2)}
-.miside .mil i{background:var(--cc)}
-.miside .miv{font-size:30px}
-.miside .mwarn{display:flex;align-items:center;gap:6px;width:100%;margin-top:8px;padding:0;border:0;background:none;color:var(--text2);font-size:12.5px;font-weight:500;cursor:pointer}
-.miside .mwarn:hover{color:var(--text);filter:none}
-.miside .mwarn>svg:first-child{flex:none;color:var(--neg)}
-.miside .mwarn .cv{margin-left:auto}
-.miside .bar .bt i{background:var(--cc)}
-.minotes p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--text2)}
-.minotes b{color:var(--text);font-weight:600}
 .mimeth summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text2)}
 .mimeth summary:hover{color:var(--accent)}
 .mimeth p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--text3)}
-.milist .mfs{gap:0;margin-top:16px}
-.milist .mfh{margin:0 0 6px;font-size:12.5px;letter-spacing:0;color:var(--text2)}
-.milist .mfl{display:flex;flex-direction:column;gap:0;background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.milist .mec,.milist .mec.ok,.milist .mec.missing,.milist .mec.noqty,.milist .mec.open,.milist .mec.skip,.milist .mec.none{border:0;border-radius:0;box-shadow:none;background:none}
-.milist .mec+.mec{border-top:1px solid var(--border)}
-.milist .mec.open{background:#fdfcf9}
-.milist .mec.skip h4,.milist .mec.none h4{color:var(--text3);font-weight:500}
-.milist .mech{padding:10px 14px}
-.milist .mecb{padding:0 14px 12px 44px}
-.miside .mwl{background:none;padding:0 0 0 21px}
-.milist .mpill.ok{background:none;color:var(--text3);font-weight:500;padding:0}
 .minotes .lnk.inl{display:inline;padding:0;font:inherit;line-height:inherit;text-align:left}
 /* één veld: concepten als chips bovenaan, zoals bij het radardiagram */
 .mistage{padding:14px 16px 16px}
@@ -876,15 +850,6 @@ svg.ar{flex:none}
 .bistage .bigrid{margin-top:4px}
 .bistage .bifoot{border-top-color:var(--border)}
 .howp .mb p{margin:0 0 10px}.howp .mb p:last-child{margin:0}
-/* Verwarmen, Koelen, Ventileren: knoppen zoals Mijn selectie */
-.fnp{display:flex;gap:8px;margin:0 0 12px}
-.fnb{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:31px;padding:0 12px;border:1px solid var(--border);border-radius:4px;background:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.06);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap}
-.fnb span{overflow:hidden;text-overflow:ellipsis}
-.fnb b{font-weight:700;font-variant-numeric:tabular-nums}
-.fnb b:empty{display:none}
-.fnb:hover{border-color:var(--accent)}
-.fnb.on{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 2px 8px rgba(0,0,0,.06)}
-.fnb.on b{color:var(--text)}
 /* met het paneel open staan passieve maatregelen en installaties onder elkaar */
 .bistage.po:not(.pc) .bigrid{grid-template-columns:minmax(0,1fr);gap:18px}
 .bistage.po:not(.pc) .bicol+.bicol{border-left:0;padding-left:0}
@@ -908,8 +873,6 @@ svg.ar{flex:none}
 /* Proef: 3D-gebouw bij Huidige installaties (functieknoppen bovenin het gebouwvlak) */
 .b3w{margin:4px 0 22px;background:linear-gradient(#fdfcf9,#f4f1ea);border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .b3f{padding:12px 12px 0}
-.b3f .fnp{margin:0;max-width:420px}
-.bistage.po:not(.pc) .b3f .fnp{max-width:none}
 .b3d{position:relative;height:clamp(360px,52vh,540px)}
 .b3d canvas{position:absolute;inset:0}
 .b3m{position:absolute;inset:0;pointer-events:none;z-index:2}
@@ -1031,45 +994,21 @@ svg.ar{flex:none}
 .gd.f-heating{background:#c0392b}.gd.f-cooling{background:#2a6fc0}.gd.f-ventilation{background:#4bae8a}
 /* overzicht: kopregel per groep als er meer dan één gekozen is */
 .bistage .biov tr.gh th{background:var(--white);border-right:0;padding:12px 14px 6px;font-size:12.5px;font-weight:600;color:var(--text)}
-/* linkerblad: gekozen onderdelen */
-.bsum .bfield>span{margin-bottom:2px}
-.bsn{margin:0;font-size:12.5px;line-height:1.5;color:var(--text3)}
-.bsl{display:flex;flex-direction:column;gap:12px}
-.bsg{display:flex;flex-direction:column;gap:2px}
-.bsg>b{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:2px}
-.bsi{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;background:none;text-align:left;padding:5px 8px;margin:0 -8px;border-radius:4px;font:inherit;cursor:pointer}
-.bsi span{font-size:13px;font-weight:500;color:var(--text)}
-.bsi small{font-size:11.5px;color:var(--text3)}
-.bsi:hover{background:rgba(255,255,255,.7)}
 .bistage.b3on .bichips{pointer-events:none}.bistage.b3on .bichips>*,.bistage.b3on .bisel>*{pointer-events:auto}.bistage.b3on .bisel{pointer-events:none}
 
 /* Huidige installaties: beide keuzelijsten met vaste tekst */
 .bisel .bdb{min-width:0}
 .bichips{flex-wrap:wrap}.bisel{min-width:0}
-.bsl{gap:4px}
-.bsh{display:flex;align-items:center;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:7px 8px;border:0;background:none;border-radius:4px;font:600 13px/1.2 var(--sans);color:var(--text);cursor:pointer;text-align:left}
-.bsh:hover{background:var(--accent-s)}
-.bsh .gd{margin-right:0}
-.bsh .bst{flex:1}
-.bsh .bsc{font-weight:500;font-size:12px;color:var(--text3)}
-.bsh .cv{color:var(--accent);transition:transform .18s}
-.bsg.open .bsh .cv{transform:rotate(180deg)}
-.bsg.open{padding-bottom:6px}
 /* Huidige installaties: oude vrije regels onder het overzicht */
 .birest{margin-top:18px}
 .birest h4{margin:0 0 8px;font:600 13px/1.3 var(--sans);color:var(--text)}
-.bsh.bso{cursor:default}.bsh.bso:hover{background:none}
-div.bsi{cursor:default}
-/* Vergelijken: functienamen (Verwarmen, Ventileren) niet afkappen; knoppen zo breed als de tekst, zo nodig naar een volgende regel */
-.fnp{flex-wrap:wrap}
-.fnp{gap:5px}
-.fnb{flex:1 0 auto;min-width:max-content;padding:0 6px;gap:5px}
-.fnb span{overflow:visible;text-overflow:clip}
 /* Huidige installaties zonder linkerbalk (08-12-2026): naam gebouw en Nieuw project bovenaan */
 /* 08-12-2026: geen zijbalk; volle breedte zoals een ingeklapte zijbalk, met op de plek van de Filter-knop een lege knop die niets doet */
 .bilay.bnos,.bilay.bnos.sc{grid-template-columns:minmax(0,1fr);column-gap:0}
 .bilay .mhead>.bph{cursor:default!important;pointer-events:none}
 .bilay .mhead>.bph::after{display:none!important}
+@media (max-width:760px){.layout.bilay.sc>.main>.mhead:has(>.bph){display:none!important}.layout.bilay.sc>.main{grid-template-columns:minmax(0,1fr)!important}.layout.bilay.sc>.main>.sc-row{grid-column:1/-1!important}}
+@media (max-width:760px){.bistage .tw{overflow-x:auto}.bistage table.biov{min-width:560px}}
 .bnm{height:31px;box-sizing:border-box;width:190px;padding:0 11px;border:1px solid var(--border);border-radius:4px;background:var(--white);font:500 12.5px/1 var(--sans);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .bnm::placeholder{color:var(--text3);font-weight:400}
 .bnm:focus{outline:none;border-color:var(--accent)}
@@ -1131,20 +1070,10 @@ div.bsi{cursor:default}
 #bipop .bihave+.bipick{margin-top:14px}
 #bipop .bipick .opt .bx{border-radius:50%;color:var(--accent);border-color:var(--accent)}
 /* Milieu-indicatie (08-12-2026): concepten naast elkaar bovenaan, geen rechterkolom */
-.layout.mi2{grid-template-columns:minmax(0,1fr)}
 .mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
 .mtl{font-size:13px;color:var(--text2)}
-.mcmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0 0 22px}
-.mcc{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;border:1px solid var(--border2);border-radius:10px;background:var(--white);padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--text)}
-.mcc:hover{border-color:var(--cc)}
-.mcc.on{border-color:var(--cc);box-shadow:0 0 0 1px var(--cc) inset}
 .mcl1{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text2)}
 .mcl1 i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
-.mcc>b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
-.mcb{height:6px;border-radius:3px;background:#efebe3;overflow:hidden}
-.mcb i{display:block;height:100%;background:var(--cc);border-radius:3px}
-.mcc small{font-size:11.5px;color:var(--text3)}
-.mcc small.q{color:var(--accent)}
 .mvb{flex:none;width:90px;height:6px;border-radius:3px;background:#efebe3;overflow:hidden;margin-left:auto}
 .mvb i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .mvb+.mval{margin-left:0}
