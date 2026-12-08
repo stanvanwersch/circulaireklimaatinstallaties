@@ -35,7 +35,7 @@ button{cursor:pointer}
 .pname{grid-column:2;margin:0 0 4px;font-size:12.5px;color:var(--text3);font-weight:500}
 h1{grid-column:2;margin:0;font-size:30px;font-weight:400;line-height:1.2;letter-spacing:-.2px;text-wrap:balance}
 h1 em{font-style:normal;font-weight:700;color:var(--accent)}
-@media (max-width:1000px){.phead{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.plogos img{height:30px}h1{font-size:26px}}
+@media (max-width:760px){.phead{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.plogos img{height:30px}h1{font-size:26px}}
 
 /* settings column folds up and away; the grid track eases to zero so the diagram widens gradually */
 .layout{--ease:cubic-bezier(.45,0,.2,1);display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:28px;row-gap:28px;align-items:stretch;transition:grid-template-columns .6s var(--ease),column-gap .6s var(--ease)}
@@ -87,7 +87,7 @@ h1 em{font-style:normal;font-weight:700;color:var(--accent)}
 .invl span:last-child{color:var(--text3);font-size:12px;white-space:nowrap}
 .invl .z{color:var(--pos)!important}
 .shint{margin-top:auto!important;border-top:1px solid var(--border2);padding-top:14px;font-size:12.5px;color:var(--text2);line-height:1.55;margin:0}
-@media (max-width:1000px){
+@media (max-width:760px){
   .layout,.layout.sc{grid-template-columns:minmax(0,1fr);gap:16px}
   .layout.sc .side{display:none}
   .side{position:static;height:auto;min-height:0;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
@@ -638,7 +638,7 @@ button.sqb:hover{background:var(--accent-s)}
 .cmp tfoot td{border-top:2px solid var(--border2);font-weight:600;padding-top:10px;font-variant-numeric:tabular-nums}
 
 .src{font-size:12px;color:var(--text3);margin:22px 0 0 328px;max-width:95ch;line-height:1.6}
-@media (max-width:1000px){.src{margin-left:0}}
+@media (max-width:760px){.src{margin-left:0}}
 @media (max-width:700px){
   .stage{aspect-ratio:auto;height:auto;min-height:0;max-height:none}
   .rwrap{position:relative;top:auto;bottom:auto;padding:4px 0 8px;aspect-ratio:760/640;height:auto}
@@ -1066,8 +1066,10 @@ div.bsi{cursor:default}
 .fnb{flex:1 0 auto;min-width:max-content;padding:0 6px;gap:5px}
 .fnb span{overflow:visible;text-overflow:clip}
 /* Huidige installaties zonder linkerbalk (08-12-2026): naam gebouw en Nieuw project bovenaan */
-.bilay.bnos{grid-template-columns:minmax(0,1fr)}
-.bilay.bnos .main{grid-column:1/-1}
+/* 08-12-2026: geen zijbalk; volle breedte zoals een ingeklapte zijbalk, met op de plek van de Filter-knop een lege knop die niets doet */
+.bilay.bnos,.bilay.bnos.sc{grid-template-columns:minmax(0,1fr);column-gap:0}
+.bilay .mhead>.bph{cursor:default!important;pointer-events:none}
+.bilay .mhead>.bph::after{display:none!important}
 .bnm{height:31px;box-sizing:border-box;width:190px;padding:0 11px;border:1px solid var(--border);border-radius:4px;background:var(--white);font:500 12.5px/1 var(--sans);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .bnm::placeholder{color:var(--text3);font-weight:400}
 .bnm:focus{outline:none;border-color:var(--accent)}
@@ -1083,7 +1085,7 @@ div.bsi{cursor:default}
 .layout.mir.sc{grid-template-columns:minmax(0,1fr) 0px}
 .layout.mir>.side{grid-column:2;grid-row:1}
 .layout.mir>.main{grid-column:1;grid-row:1}
-@media (max-width:1000px){.layout.mir,.layout.mir.sc{grid-template-columns:minmax(0,1fr)}.layout.mir>.side{grid-column:1;grid-row:2}}
+@media (max-width:760px){.layout.mir,.layout.mir.sc{grid-template-columns:minmax(0,1fr)}.layout.mir>.side{grid-column:1;grid-row:2}}
 /* Huidige installaties: link naar passende circulaire interventies per onderdeel (08-12-2026) */
 .biov th.okh{white-space:nowrap}
 .biov td.okc{white-space:nowrap}
@@ -1187,7 +1189,7 @@ div.bsi{cursor:default}
 .mleg span{display:inline-flex;align-items:center;gap:6px}
 .mleg i{width:9px;height:9px;border-radius:2px}
 /* NMD-kaarten als linkermenu */
-@media (min-width:761px){.layout.mi3{grid-template-columns:280px minmax(0,1fr);column-gap:20px}.layout.mi3.sc{grid-template-columns:0px minmax(0,1fr);column-gap:0}.layout.mi3>.side.miside2{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media (min-width:761px){.layout.mi3>.side.miside2{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 .side.miside2{display:flex;flex-direction:column;align-items:stretch}
 .side.miside2>.mback{align-self:flex-start}
 .mi3 .mhead{display:none}
@@ -1259,3 +1261,4 @@ div.bsi{cursor:default}
 .layout .side.miside2>*{min-width:0}
 .side.miside2{overflow-x:hidden}
 .side.miside2 .nzsel,.side.miside2 .nq{max-width:100%}
+.bipage{padding-top:0}

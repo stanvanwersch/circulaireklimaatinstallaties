@@ -557,7 +557,7 @@ function renderBI(){
   const sc=pg.querySelector('.bistage'), y=scrollY, biDD=!!(S.dd&&S.ddc==='bi'), pst=pg.querySelector('#bipop')?.scrollTop||0;
   // Sinds 08-12-2026 (Sasja) geen linkerbalk meer: naam gebouw, type, functies en Nieuw project staan bovenaan het werkvlak.
   const npw=`<span class="bnpw"><button type="button" class="tbb bnp" data-newp="1" aria-expanded="${!!S.newAsk}">${I.plus||''}<span>${t.newP}</span></button>${S.newAsk?`<div class="npask" role="alertdialog" aria-labelledby="npT" aria-describedby="npS"><div class="npx"><b id="npT">${t.newPT}</b><span id="npS">${t.newPS}</span></div><div class="npa"><button type="button" class="cbtn" data-newp="0">${t.no}</button><button type="button" class="cbtn pri warn" data-newp="go">${t.newPGo}</button></div></div>`:''}</span>`;
-  pg.innerHTML=`<div class="layout milay bilay bnos"><div class="main">
+  pg.innerHTML=`<div class="layout milay bilay bnos sc"><div class="main"><div class="mhead"><span class="oksb bph" aria-hidden="true"></span></div>
     <div class="mistage bistage${tab?'':' b3on'}${biDD?' po':''}${biDD&&S.ddMin?' pc':''}">
       <div class="bichips"><div class="bisel"><input id="bname" class="bnm" data-pf="name" maxlength="60" autocomplete="off" value="${esc(p.name||'')}" placeholder="${esc(t.bname)}" aria-label="${esc(t.bname)}" title="${esc(t.bname)}">${btDrop()}${bifDrop()}</div><button type="button" class="tbb" data-bview="${tab?'3d':'tab'}">${tab?I.house3:I.table}<span>${tab?t.bv3d:t.bvtab}</span></button>${npw}<button type="button" class="tbb ic" data-binote="1" aria-haspopup="dialog" aria-label="${esc(L().mi.howT2)}" title="${esc(L().mi.howT2)}">${BUB}</button></div>
       ${tab?biTable():`<div class="b3d" id="b3d"><div class="b3m" id="b3m"></div></div>`}
@@ -880,7 +880,7 @@ function renderPop(){
   const gr=$('pgrip');
   if(!S.sel){ pop.hidden=true; gr.hidden=true; S.min=false; $('stage').classList.remove('po','pc'); return; }
   pop.hidden=false; $('stage').classList.add('po'); $('stage').classList.toggle('pc',S.min);
-  gr.hidden=false; const gc=S.sel.t==='c'?C(S.sel.i):'transparent'; gr.innerHTML='<svg class="gl" width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 2v14M7 2v14"/></svg>'+I.chev+`<i style="background:${gc}"></i>`; gr.title=(S.min?t.showP:t.hideP)+(S.sideMin&&!S.min&&innerWidth>1000?(S.lang==='nl'?'. Sleep om breder te maken':'. Drag to widen'):''); gr.setAttribute('aria-label',gr.title); gr.setAttribute('aria-expanded',String(!S.min));
+  gr.hidden=false; const gc=S.sel.t==='c'?C(S.sel.i):'transparent'; gr.innerHTML='<svg class="gl" width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 2v14M7 2v14"/></svg>'+I.chev+`<i style="background:${gc}"></i>`; gr.title=(S.min?t.showP:t.hideP)+(S.sideMin&&!S.min&&innerWidth>760?(S.lang==='nl'?'. Sleep om breder te maken':'. Drag to widen'):''); gr.setAttribute('aria-label',gr.title); gr.setAttribute('aria-expanded',String(!S.min));
   const x=`<button type="button" class="px" data-close="1" aria-label="${t.close}">${I.x}</button>`;
   let h='';
   if(S.sel.t==='c'){
@@ -987,7 +987,7 @@ let PW=340, gDrag=null, gMoved=false;
 function setPW(w){ PW=w; $('stage').style.setProperty('--pw',w+'px'); }
 function pwMax(){ return Math.max(340,Math.min(760,Math.round($('stage').getBoundingClientRect().width*0.62))); }
 const GRP=$('pgrip');
-GRP.addEventListener('pointerdown',e=>{ gMoved=false; if(!(S.sideMin&&S.sel&&!S.min&&innerWidth>1000)) return; gDrag={x:e.clientX,w:PW}; GRP.setPointerCapture(e.pointerId); });
+GRP.addEventListener('pointerdown',e=>{ gMoved=false; if(!(S.sideMin&&S.sel&&!S.min&&innerWidth>760)) return; gDrag={x:e.clientX,w:PW}; GRP.setPointerCapture(e.pointerId); });
 GRP.addEventListener('pointermove',e=>{ if(!gDrag) return; const dx=gDrag.x-e.clientX; if(!gMoved&&Math.abs(dx)<4) return; if(!gMoved){ gMoved=true; $('stage').classList.add('rzing'); } setPW(Math.max(340,Math.min(pwMax(),gDrag.w+dx))); });
 const gEnd=()=>{ if(gDrag&&gMoved) $('stage').classList.remove('rzing'); gDrag=null; };
 GRP.addEventListener('pointerup',gEnd); GRP.addEventListener('pointercancel',gEnd);

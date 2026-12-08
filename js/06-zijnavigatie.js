@@ -77,8 +77,7 @@ function uitleg(){
     body=`<h3>${esc(u.verant)}</h3>${N.verant[l].map(([h,p])=>`<section class="vw-s"><h4>${esc(h)}</h4><p>${p}</p></section>`).join('')}`;
   } else if(utab==='fb'){
     body=`<h3>${esc(U.fb.h)}</h3>${U.fb.p.map(x=>`<p>${esc(x)}</p>`).join('')}
-      <p><button type="button" class="ul-b pri" data-ufb="1">${esc(U.fb.btn)}</button></p>
-      <p class="ul-fbm">${esc(U.fb.mail)}</p><div class="ul-fb">${[['Stan Vanwersch','DGBC','s.vanwersch@dgbc.nl'],['Sasja van Andel','TU Delft','S.M.vanAndel-1@tudelft.nl']].map(([n,o,m])=>`<a class="ul-fbc" href="mailto:${m}?subject=${encodeURIComponent(U.fb.subj)}"><span class="ic">${ic('chat',20)}</span><span><b>${n}</b> (${o})<small>${m}</small></span></a>`).join('')}</div>`;
+      <p><button type="button" class="ul-b pri" data-ufb="1">${esc(U.fb.btn)}</button></p>`;
   } else {
     const it=N.items.find(x=>x.k===utab), T=U[utab];
     body=`<h3>${esc(it[l][0])}</h3>${T.p.map(x=>`<p>${esc(x)}</p>`).join('')}
@@ -126,7 +125,7 @@ rail.addEventListener('click',e=>{
   if(r==='home'){ const h=document.querySelector('#tsw [data-tool="home"]'); if(h) h.click(); else if(window.OK&&OK.home) OK.home(); return; }
   if(r==='lang'){ $('lang').click(); render(); refreshPages(); return; }
   if(r==='uitleg'){ openUitleg(); return; }
-  if(r==='verant'){ openVerant(); return; }
+  if(r==='verant'){ openUitleg('vw'); return; }   // 08-12-2026: Verantwoording opent het Uitleg-venster op die tab
   if(r==='fb'){ openFb(); return; }
   if(N.items.some(it=>it.k===r)){ if(mini) setMini(false); go(r); }
 });
@@ -207,7 +206,7 @@ const CARDCSS=`.sc-row{display:grid;grid-template-columns:minmax(0,1.35fr) minma
 .layout.sc>.main>.mhead>#sideB::after,.layout.sc>.main>.mhead>.oksb::after{content:"";flex:none;width:30px;height:30px;box-sizing:border-box;border:1px solid #cfc8bc;border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234f4b45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;margin-right:-6px}
 .layout.sc>.main>.mhead>#sideB>span,.layout.sc>.main>.mhead>.oksb>span{flex:1;text-align:left}
 .layout.sc>.main>.mhead>#sideB:hover::after,.layout.sc>.main>.mhead>.oksb:hover::after{border-color:#eb5e28}
-@media (max-width:1000px){.layout.sc>.main{grid-template-columns:150px minmax(0,1fr)}.layout.sc>.main>.mhead{align-self:start!important}.layout.sc>.main>.mhead>#sideB,.layout.sc>.main>.mhead>.oksb{height:52px!important;align-self:auto}}
+@media (max-width:760px){.layout.sc>.main{grid-template-columns:150px minmax(0,1fr)}.layout.sc>.main>.mhead{align-self:start!important}.layout.sc>.main>.mhead>#sideB,.layout.sc>.main>.mhead>.oksb{height:52px!important;align-self:auto}}
 @media (max-width:900px){.sc-row{grid-template-columns:minmax(0,1fr) auto}.sc-grp{grid-column:1/-1;grid-row:2}.sc-d{display:none}}`;
 function cardsHTML(){ const l=lang(), u=N.ui[l];
   // Interventies is de kern: een grote kaart in de accentkleur; de andere stappen kleiner als groep ernaast (08-12-2026).

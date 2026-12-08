@@ -265,7 +265,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 /* langere titel: letter schaalt mee met de schermbreedte */
 @media (min-width:701px){.has-tb .tb-title{font-size:clamp(15px,1.5vw,24px)}}
 /* smal scherm (tot 1000px): ingeklapt filter blijft een kleine tab naast de onderdelen, het filterblok zelf verdwijnt */
-@media (max-width:1000px){
+@media (max-width:760px){
   .has-tb #app .layout.sc>.side{display:none!important}
   .has-tb #app .layout:not(.sc) .sfold{display:flex!important}
   .has-tb #app .layout.sc>.main{display:grid!important;grid-template-columns:150px minmax(0,1fr)!important}
@@ -273,7 +273,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 }
 /* titel begint op dezelfde lijn als de tabs (filterkolom 300px + tussenruimte) */
 /* titel gecentreerd in de bovenbalk (brede schermen) */
-@media (min-width:1001px){
+@media (min-width:761px){
   .has-tb .rail{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(max-content,1fr);column-gap:24px}
   .has-tb .rl-sp{display:none}
   .has-tb .tb-home{justify-self:start}
@@ -336,7 +336,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 @media (min-width:701px){.has-tb .tb-title{font-size:clamp(24px,2.6vw,36px)}}
 @media (max-width:700px){.has-tb .tb-title{font-size:26px}}
 /* bovenbalk volgt de breedte van het werkvlak (max 1440px), ook bij uitzoomen */
-@media (min-width:1001px){.has-tb .rail{padding-left:max(28px,calc(50% - 692px));padding-right:max(28px,calc(50% - 692px))}}
+@media (min-width:761px){.has-tb .rail{padding-left:max(28px,calc(50% - 692px));padding-right:max(28px,calc(50% - 692px))}}
 /* tabelbalk: knoppen 3D-gebouw en Mijn selectie naar een nieuwe regel als het niet past */
 .has-tb #ptabs{flex-wrap:wrap;overflow:visible;row-gap:8px}
 .has-tb #ptabs .tb-t3{margin-left:auto}
@@ -417,3 +417,6 @@ body.has-rail.has-tb{padding:0 28px 28px}
 .has-tb .rl-ut .rl-u.tb-ul svg{width:21px!important;height:21px!important;color:#6b6762!important;stroke-width:2.1}
 .has-tb .rl-ut .rl-u.tb-ul:hover svg{color:var(--accent)!important}
 #app .brtip{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#fdf0e8;font-size:12px;line-height:1.45;color:var(--text2)}
+
+/* 08-12-2026: geen strepen tussen de alinea's van Verantwoording */
+.vw-s+.vw-s{border-top:0!important;padding-top:0!important;margin-top:12px!important}

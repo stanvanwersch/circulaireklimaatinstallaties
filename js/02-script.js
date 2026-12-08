@@ -387,14 +387,14 @@ function panel(){
 function place(){ const p=$('pop'); if(!p) return; const dock=!p.hidden&&!S.popMin&&window.innerWidth>700; S3.setShift(dock?p.offsetWidth/2:0); okGrip(); }
 const OKG={d:null,moved:false};
 function okDrag(g){
-  g.addEventListener('pointerdown',e=>{ OKG.moved=false; if(!(S.sideMin&&!S.popMin&&window.innerWidth>1000)) return; OKG.d={x:e.clientX,w:S.opw||340}; g.setPointerCapture(e.pointerId); });
+  g.addEventListener('pointerdown',e=>{ OKG.moved=false; if(!(S.sideMin&&!S.popMin&&window.innerWidth>760)) return; OKG.d={x:e.clientX,w:S.opw||340}; g.setPointerCapture(e.pointerId); });
   g.addEventListener('pointermove',e=>{ if(!OKG.d) return; const dx=OKG.d.x-e.clientX; if(!OKG.moved&&Math.abs(dx)<4) return; const st=$('stage'); if(!OKG.moved){ OKG.moved=true; st.classList.add('rzing'); }
     const mx=Math.max(340,Math.min(760,Math.round(st.getBoundingClientRect().width*0.62))); S.opw=Math.max(340,Math.min(mx,OKG.d.w+dx)); st.style.setProperty('--opw',S.opw+'px'); place(); });
   const end=()=>{ if(OKG.d&&OKG.moved){ const st=$('stage'); if(st) st.classList.remove('rzing'); } OKG.d=null; };
   g.addEventListener('pointerup',end); g.addEventListener('pointercancel',end); }
 function okGrip(){ const st=$('stage'), p=$('pop'); if(!st||!p) return; let g=$('okgrip');
   if(!g){ g=document.createElement('button'); g.type='button'; g.id='okgrip'; g.className='pgrip'; okDrag(g); g.innerHTML='<svg class="gl" width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 2v14M7 2v14"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'; st.appendChild(g); }
-  const on=!p.hidden; g.hidden=!on; st.classList.toggle('pc',on&&!!S.popMin); st.classList.toggle('rz',!!S.sideMin&&window.innerWidth>1000); st.style.setProperty('--opw',(S.opw||340)+'px'); const t=L(); g.title=(S.popMin?t.showP:t.hideP)+(!S.popMin&&S.sideMin&&window.innerWidth>1000?(S.lang==='en'?'. Drag to widen':'. Sleep om breder te maken'):''); g.setAttribute('aria-label',g.title); }
+  const on=!p.hidden; g.hidden=!on; st.classList.toggle('pc',on&&!!S.popMin); st.classList.toggle('rz',!!S.sideMin&&window.innerWidth>760); st.style.setProperty('--opw',(S.opw||340)+'px'); const t=L(); g.title=(S.popMin?t.showP:t.hideP)+(!S.popMin&&S.sideMin&&window.innerWidth>760?(S.lang==='en'?'. Drag to widen':'. Sleep om breder te maken'):''); g.setAttribute('aria-label',g.title); }
 let CAPTXT=''; function cap(s){ CAPTXT=s; const c=$('cap'); if(c) c.textContent=s; }
 
 /* events */
@@ -408,7 +408,7 @@ document.addEventListener('click',e=>{
   if(S.brPop&&!el.closest('.brpop')){ S.brPop=false; panel(); }
   if(el.closest('#okgrip')){ if(OKG.moved){ OKG.moved=false; return; } S.popMin=!S.popMin; place(); return; }
   if(el.closest('[data-okfold]')){ S.sideMin=true; okSide(); return; }
-  if(el.closest('.fnote')){ const unf=S.sideMin&&window.innerWidth>1000; if(unf){ S.sideMin=false; okSide(); } setTimeout(()=>{ const ps=[...document.querySelectorAll('#app .side .pill[data-f]')]; if(ps[0]&&window.innerWidth<=1000) ps[0].scrollIntoView({behavior:'smooth',block:'center'}); ps.forEach(p=>{ p.classList.remove('fflash'); void p.offsetWidth; p.classList.add('fflash'); p.addEventListener('animationend',()=>p.classList.remove('fflash'),{once:true}); }); },unf?450:0); return; }
+  if(el.closest('.fnote')){ const unf=S.sideMin&&window.innerWidth>760; if(unf){ S.sideMin=false; okSide(); } setTimeout(()=>{ const ps=[...document.querySelectorAll('#app .side .pill[data-f]')]; if(ps[0]&&window.innerWidth<=760) ps[0].scrollIntoView({behavior:'smooth',block:'center'}); ps.forEach(p=>{ p.classList.remove('fflash'); void p.offsetWidth; p.classList.add('fflash'); p.addEventListener('animationend',()=>p.classList.remove('fflash'),{once:true}); }); },unf?450:0); return; }
   if(el.closest('[data-okunfold]')){ S.sideMin=false; okSide(); return; }
   if(el.closest('[data-home]')){ $('home').click(); return; }
   const db=el.closest('.ddb');
@@ -590,7 +590,7 @@ try{COVER=S3.thumbFx('r',960,600,['sedum','shade','trees','pipeins'],'heating');
 let COVERS=[]; try{const K=['sedum','shade','trees','pipeins']; COVERS=K.map((k,i)=>S3.thumbFx('r',960,600,K.slice(0,i+1),'heating').u); COVERS.unshift(S3.thumbFx('r',960,600,[],'heating').u);}catch(e){}
 // Koppeling vanuit Huidige installaties (08-12-2026): hoeveel circulaire interventies passen bij een onderdeel
 // (gebouwtype b, functie f, onderdeel c), en Interventies openen met dat onderdeel al gekozen in het 3D-gebouw.
-function placeFnote(){ const fn=$('fnote'), st=$('stage'); if(!fn||fn.hidden||!st) return; const p=document.querySelector('#app .side .pill[data-f]'); const sec=p&&p.closest('section'); if(!sec||window.innerWidth<=1000||!sec.offsetParent){ fn.style.top=''; return; }
+function placeFnote(){ const fn=$('fnote'), st=$('stage'); if(!fn||fn.hidden||!st) return; const p=document.querySelector('#app .side .pill[data-f]'); const sec=p&&p.closest('section'); if(!sec||window.innerWidth<=760||!sec.offsetParent){ fn.style.top=''; return; }
   const op=fn.offsetParent||st, y=sec.getBoundingClientRect().top-op.getBoundingClientRect().top; fn.style.top=Math.max(16,Math.min(y,op.clientHeight-fn.offsetHeight-16))+'px'; }
 setTimeout(placeFnote,500);
 window.addEventListener('resize',()=>requestAnimationFrame(placeFnote));

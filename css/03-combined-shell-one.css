@@ -55,12 +55,12 @@
 @media (prefers-reduced-motion:reduce){#app .side .pill.pulse{animation:none}}
 
 /* both tools: stage at the same height, side column ends level with it */
-@media (min-width:1001px){
+@media (min-width:761px){
   #app .layout.l3d .stage{height:clamp(600px,calc(100vh - 230px),760px)!important;flex:none!important;min-height:0!important;max-height:none!important}
   #app .layout.l3d .side{height:0;min-height:100%;overflow:auto}
 }
 #app .layout.sc .fnote .ar,#app .layout:not(.sc) .fnote .fic{display:none}
-@media (max-width:1000px){#app .layout .fnote .fic{display:none}#app .layout .fnote .ar{display:block}}
+@media (max-width:760px){#app .layout .fnote .fic{display:none}#app .layout .fnote .ar{display:block}}
 *{scrollbar-width:thin;scrollbar-color:#cfc8bc transparent} *::-webkit-scrollbar{width:8px;height:8px} *::-webkit-scrollbar-thumb{background:#cfc8bc;border-radius:4px} *::-webkit-scrollbar-track{background:transparent} *::-webkit-scrollbar-button{display:none} 
 /* both switches slide instead of jumping */
 .vseg{position:relative}
@@ -147,8 +147,8 @@ body.cv-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.cv-card,.cv-b{transition:none}}
 
 @media (min-width:1181px) and (max-width:1340px){.uhead h1{font-size:21px}}
-@media (min-width:1001px) and (max-width:1180px){.uhead h1{white-space:normal;font-size:22px}}
-@media (max-width:1000px){
+@media (min-width:761px) and (max-width:1180px){.uhead h1{white-space:normal;font-size:22px}}
+@media (max-width:760px){
   .uhead{grid-template-columns:minmax(0,1fr) auto;row-gap:16px;padding-top:18px}
   .uhead h1{grid-column:1/-1;grid-row:2;white-space:normal;font-size:26px}
   .ulogos img{height:28px}.ulogos{gap:14px}
