@@ -1114,3 +1114,148 @@ div.bsi{cursor:default}
 .miok .kp .dot{margin-left:0}
 .miok0{margin:8px 0 0;font-size:12.5px;color:var(--text3)}
 .miok0 .lnk{font-size:12.5px}
+/* Huidige installaties (08-12-2026): lijst met wat er in het gebouw zit en een aparte knop om toe te voegen */
+#bipop .bihh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+#bipop .bihh h3{margin:0;font-size:14px;font-weight:600;color:var(--text)}
+#bipop .bihh span{font-size:11.5px;color:var(--text3)}
+#bipop .bil{list-style:none;margin:0;padding:0;border:1px solid var(--border2);border-radius:8px;background:var(--white)}
+#bipop .birow{display:flex;align-items:center;gap:8px;padding:6px 4px 6px 12px;border-top:1px solid var(--border)}
+#bipop .birow:first-child{border-top:0}
+#bipop .birow .nm{flex:1;min-width:0;font-size:14px;color:var(--text)}
+#bipop .biadd{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0}
+#bipop .biadd svg{width:12px;height:12px}
+#bipop .biadd[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+#bipop .bipick{margin:12px 0 0}
+#bipop .bihave+.bipick{margin-top:14px}
+#bipop .bipick .opt .bx{border-radius:50%;color:var(--accent);border-color:var(--accent)}
+/* Milieu-indicatie (08-12-2026): concepten naast elkaar bovenaan, geen rechterkolom */
+.layout.mi2{grid-template-columns:minmax(0,1fr)}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.mtl{font-size:13px;color:var(--text2)}
+.mcmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0 0 22px}
+.mcc{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;border:1px solid var(--border2);border-radius:10px;background:var(--white);padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--text)}
+.mcc:hover{border-color:var(--cc)}
+.mcc.on{border-color:var(--cc);box-shadow:0 0 0 1px var(--cc) inset}
+.mcl1{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text2)}
+.mcl1 i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.mcc>b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.mcb{height:6px;border-radius:3px;background:#efebe3;overflow:hidden}
+.mcb i{display:block;height:100%;background:var(--cc);border-radius:3px}
+.mcc small{font-size:11.5px;color:var(--text3)}
+.mcc small.q{color:var(--accent)}
+.mvb{flex:none;width:90px;height:6px;border-radius:3px;background:#efebe3;overflow:hidden;margin-left:auto}
+.mvb i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.mvb+.mval{margin-left:0}
+.mifoot{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font-size:12.5px;line-height:1.5;color:var(--text3)}
+.mifoot p{margin:0 0 6px}
+.mifoot .mimeth summary{cursor:pointer;color:var(--text2)}
+.mifoot .mimeth p{margin:6px 0 0}
+/* Instellingen bij Vergelijken (08-12-2026): uitklapregels voor Project, Interventies en de installaties per functie */
+.acr{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:9px 2px;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.acr:hover .acl>span{color:var(--accent)}
+.acl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.acl>span{font-size:14px;font-weight:500}
+.acl small{font-size:12px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acr>b{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#efebe3;font-size:11.5px;font-weight:600;display:grid;place-items:center;color:var(--text2)}
+.acr>svg{flex:none;color:var(--text3);transition:transform .2s}
+.acr[aria-expanded="true"]>svg{transform:rotate(180deg)}
+.eps{border-bottom:1px solid var(--border2);margin:0 0 12px;padding:0 0 4px}
+.epsb{padding:2px 0 10px}
+.epsb[hidden]{display:none}
+.epsb #evpt{margin:0 0 12px}
+.invs .acc{border-top:1px solid var(--border)}
+.invs .acc:last-child{border-bottom:1px solid var(--border)}
+.invs .acb{padding:2px 0 12px}
+.invs .ach{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 2px}
+.invs .ach h3{margin:0}
+.invs .ach span{font-size:11.5px;color:var(--text3)}
+.invs .sh .fil{margin-left:6px}
+/* Milieu-indicatie (08-12-2026, optie C): gestapelde balk per functie */
+.mstk{--fh:#d0452f;--fc:#2a6fc0;--fv:#2f9468;--fp:#b3a993;display:flex;flex-direction:column;gap:4px;margin:0 0 22px}
+.msr{display:flex;flex-direction:column;gap:5px;width:100%;border:1px solid transparent;border-radius:8px;background:none;padding:7px 10px;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.msr:hover{background:var(--white)}
+.msr.on{background:var(--white);border-color:var(--border2)}
+.msh2{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.msr .mcl1{font-size:13.5px;color:var(--text)}
+.msr.on .mcl1{font-weight:600}
+.msh2 b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.msh2 small{font-size:12px;color:var(--text3)}
+.msb{display:flex;gap:2px;height:10px;border-radius:5px;background:#efebe3;overflow:hidden}
+.msb i{display:block;height:100%}
+.msr small.q{font-size:11.5px;color:var(--accent)}
+.mleg{display:flex;flex-wrap:wrap;gap:14px;padding:6px 10px 0;font-size:12px;color:var(--text2)}
+.mleg span{display:inline-flex;align-items:center;gap:6px}
+.mleg i{width:9px;height:9px;border-radius:2px}
+/* NMD-kaarten als linkermenu */
+@media (min-width:761px){.layout.mi3{grid-template-columns:280px minmax(0,1fr);column-gap:20px}.layout.mi3.sc{grid-template-columns:0px minmax(0,1fr);column-gap:0}.layout.mi3>.side.miside2{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.side.miside2{display:flex;flex-direction:column;align-items:stretch}
+.side.miside2>.mback{align-self:flex-start}
+.mi3 .mhead{display:none}
+.mi3.sc .mhead{display:flex;margin:0 0 10px}
+.miside2 .ihint{margin:0 0 12px}
+.miside2 .mcon{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:0 0 6px}
+.miside2 .mcon i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.miside2 .msg{padding:8px 0 4px;border-top:1px solid var(--border2)}
+.miside2 .msg h3{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--text2)}
+.msi{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:6px;background:none;padding:6px 6px;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.msi:hover{background:var(--white)}
+.msi>span{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px}
+.msi>span small{font-size:11.5px;color:var(--text3)}
+.msi em{flex:none;font-style:normal;font-size:12px;color:var(--text2);font-variant-numeric:tabular-nums}
+.msi.missing em,.msi.noqty em{color:var(--accent)}
+.msi>svg{flex:none;color:var(--text3)}
+.miside2 .mback{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:0}
+.miside2 .mback svg{transform:rotate(180deg)}
+.miside2 .mipan .ph{display:flex;justify-content:space-between;gap:8px;padding:0 0 8px}
+.miside2 .mipan .ph h2{margin:2px 0 0;font-size:16px}
+.miside2 .mipan .ph .eb{font-size:12px;color:var(--text3)}
+.miside2 .mipan .pb{padding:0}
+.miside2 .mec.mpan{border:0;background:none;border-radius:0;overflow:visible}
+.miside2 .npick{margin-top:0;border-top:0;padding-top:0}
+.miside2 .npick .ncl{max-height:none}
+.miside2 .mcm{flex-wrap:wrap}
+/* NMD-paneel links (08-12-2026): kop, kaart in een kader, keuzelijst in de kaartkiezer */
+.miside2 .mph{margin:0 0 12px}
+.miside2 .mph h3{margin:0;font-size:17px;font-weight:600;color:var(--text)}
+.miside2 .mph p{margin:2px 0 0;font-size:12.5px;color:var(--text3)}
+.mkc{background:var(--white);border:1px solid var(--border2);border-radius:10px;padding:12px}
+.mkt{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--text)}
+.mks{margin:3px 0 12px;font-size:11.5px;line-height:1.4;color:var(--text3)}
+.mkf{display:grid;grid-template-columns:minmax(0,1fr) 72px 36px;gap:8px;align-items:center;font-size:13px;color:var(--text2)}
+.mkf label{display:flex;align-items:center;gap:4px}
+.mkf input{width:100%;box-sizing:border-box;border:1px solid var(--border2);border-radius:5px;padding:5px 7px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.mkf input::-webkit-inner-spin-button,.mkf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.mkf input:focus{outline:0;border-color:var(--accent)}
+.mkf input.sug{color:var(--text3)}
+.mkf span{font-size:12px;color:var(--text3)}
+.mkc .msug{margin:8px 0 0;font-size:12px}
+.mkc .mcm.msc{margin-top:10px}
+.mkr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.mkr span{font-size:12.5px;color:var(--text2)}
+.mkr b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.mkr b.q{font-size:13px;font-weight:500;color:var(--accent)}
+.mka{display:flex;align-items:center;gap:14px;margin-top:12px}
+.mka .cbtn{padding:6px 12px;font-size:13px}
+.lnk.mut{color:var(--text2)}
+.lnk.mut:hover{color:var(--text)}
+.mcap{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--text)}
+.nzsel{position:relative;display:flex;align-items:center}
+.nzsel select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid var(--border2);border-radius:6px;background:var(--white);padding:7px 30px 7px 10px;font:13px/1.3 var(--sans);color:var(--text);cursor:pointer}
+.nzsel select:focus{outline:0;border-color:var(--accent)}
+.nzsel svg{position:absolute;right:10px;pointer-events:none;color:var(--text3)}
+.miside2 .npick .nq{width:100%;box-sizing:border-box}
+/* kaartlijst in het smalle linkerpaneel: geen kaders in kaders, rustige regels */
+.miside2 .ncl{gap:0}
+.miside2 .ng{border:0;border-radius:0;background:none;border-top:1px solid var(--border2)}
+.miside2 .ng>summary{padding:9px 0;font-size:12.5px;line-height:1.35;color:var(--text2)}
+.miside2 .ng>summary .ngc{flex:none}
+.miside2 .npt{margin:2px 0 2px;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text3)}
+.miside2 .ng .nc{padding:7px 6px;margin:0}
+.miside2 .nc{gap:10px;border-radius:6px}
+.miside2 .nc:hover{background:var(--white)}
+.miside2 .nc .nt{font-size:13px;overflow-wrap:break-word}
+.miside2 .nc b{font-size:12.5px}
+.miside2 .npick{gap:8px}
+.layout .side.miside2>*{min-width:0}
+.side.miside2{overflow-x:hidden}
+.side.miside2 .nzsel,.side.miside2 .nq{max-width:100%}

@@ -22,8 +22,8 @@ const I={
  ev:'<path d="M12 3l8.5 6.2-3.2 10H6.7L3.5 9.2z"/><path d="M12 8.5l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z"/>',
  mki:'<path d="M5 19c0-8 5-13.5 14-14 0 9-5 14-13 14z"/><path d="M5 19l8-8"/>',
  fold:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
- verant:'<path d="M14.5 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7.5z"/><path d="M14.5 3.5v4h4"/><path d="M9 14l2 2 4-4"/>',
- chat:'<path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 20l1-3.6C4.5 15 3.5 13.1 3.5 11c0-3.9 3.8-7 8.5-7z"/><circle cx="8.6" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11" r=".9" fill="currentColor" stroke="none"/>',
+ verant:'<rect x="4" y="3" width="11" height="14" rx="2.5" fill="#fff"/><circle cx="16" cy="16" r="5" fill="#fff"/>',
+ chat:'<path d="M5.5 3h8A2.5 2.5 0 0 1 16 5.5v4.5a2.5 2.5 0 0 1-2.5 2.5H9.2l-3.7 3v-3A2.5 2.5 0 0 1 3 10V5.5A2.5 2.5 0 0 1 5.5 3z" fill="#fff"/><path d="M16.5 11a5 5 0 1 0 2.6 9.3l2.4.9-.8-2.4A5 5 0 0 0 16.5 11z" fill="#fff"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/>'
 };
 const ic=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
@@ -248,9 +248,10 @@ function placeEvTools(){
   if(pn&&!evTools.contains(pn)) evTools.append(pn);
   // Bestand als icoon in het titelvak, rechts naast het potlood
   const box=evTools.querySelector('.ss-box'), d2=dd||evTools.querySelector('.dd'); if(box&&d2&&d2.parentNode!==box) box.appendChild(d2);
-  const sc=R.querySelector('.layout.sc'), side=R.getElementById('side'), mh=R.querySelector('.mhead');
+  const side=R.getElementById('side'), sc=side&&side.closest('.layout.sc'), mh=R.querySelector('.mhead');
   const target=sc?mh:side; if(!target) return;
   if(sc){ if(evTools.parentNode!==mh) mh.appendChild(evTools); }
+  else if(side.querySelector('#evpt')){ const pt=side.querySelector('#evpt'); if(evTools.parentNode!==pt) pt.appendChild(evTools); }
   else { const after=side.querySelector('.sideh'); if(after){ if(after.nextSibling!==evTools) after.after(evTools); } else if(side.firstChild!==evTools) side.prepend(evTools); }
 }
 function renderTB(){
@@ -298,7 +299,7 @@ if(TB()){
     if(st){
       const hasF=/\bf-(heating|cooling|ventilation)\b/.test(st.className), pop=st.querySelector('#pop'), open=pop&&!pop.hidden&&pop.dataset.mode!=='search';
       let ins=st.querySelector('.tb-ins'); if(!ins){ ins=document.createElement('div'); ins.className='tb-ins'; st.appendChild(ins); }
-      const html=!hasF?'':open?`${BUB(18)}<span><span>${esc(u.insP)}</span><span class="br">${BUB(18)}${esc(u.insBr)}</span></span>`:`${BUB(18)}<span>${esc(u.insH)}</span>`;
+      const html=!hasF?'':open?`${BUB(18)}<span>${esc(u.insP)}</span>`:`${BUB(18)}<span>${esc(u.insH)}</span>`;
       const sig=(hasF?1:0)+'|'+(open?1:0)+'|'+l; if(ins.dataset.sig!==sig){ ins.dataset.sig=sig; ins.innerHTML=html+(html?`<button type="button" class="tb-ins-x" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''); }
       const show=hasF&&!insOff; if(ins.hidden!==!show) ins.hidden=!show; const ih=show?(ins.offsetHeight+10)+'px':'0px'; if(st.style.getPropertyValue('--insh')!==ih) st.style.setProperty('--insh',ih);
       let act=st.querySelector('.tb-act'); if(!act){ act=document.createElement('div'); act.className='tb-act'; st.appendChild(act); }

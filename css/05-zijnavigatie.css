@@ -224,7 +224,7 @@ body.has-rail.has-tb{padding:0 28px 28px}
 /* bovenbalk rechts: Uitleg nadrukkelijker, scheidingslijnen, taal als uitklapmenu */
 .has-tb .rl-u.tb-ul{font:500 15px/1 var(--sans);color:var(--text);gap:8px;padding:9px 12px}
 .has-tb .rl-u.tb-ul span{display:inline!important}
-.has-tb .rl-u.tb-ul svg{width:19px;height:19px;color:var(--text)}
+.has-tb .rl-u.tb-ul svg{width:21px;height:21px;color:#6b6762;stroke-width:2.2}
 .has-tb .rl-u.tb-ul:hover,.has-tb .rl-u.tb-ul:hover svg{color:var(--accent)}
 .has-tb .rl-u:not(.rl-it) svg{width:19px;height:19px;color:var(--text)}
 .has-tb .rl-u:not(.rl-it):hover svg{color:var(--accent)}
@@ -406,3 +406,14 @@ body.has-rail.has-tb{padding:0 28px 28px}
 #app .tb-tt,#app .tb-t3{display:none!important}
 /* Interventies is de kern: ook in de simulatie de grootste tegel, in de accentkleur (08-12-2026) */
 .cv-sim .st.k-ok{flex:1.5;background:#eb5e28}
+/* 3D-gebouw / Tabel onder Filter, met uitleg bij aanwijzen (zoals bij de tabs) */
+#app .sview{margin:0 0 14px}
+#app .sview button{position:relative}
+#app .sview .sv-d{position:absolute;left:0;top:calc(100% + 8px);width:240px;box-sizing:border-box;background:#fff;color:#4f4b45;border:1px solid #e4dfd6;border-radius:8px;box-shadow:0 8px 22px rgba(28,26,23,.14);padding:10px 12px;font:400 12.5px/1.45 Poppins,sans-serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility 0s .15s;pointer-events:none;z-index:30}
+#app .sview button+button .sv-d{left:auto;right:0}
+#app .sview .sv-d b{display:block;font:600 13px/1.3 Poppins,sans-serif;color:#252422;margin-bottom:3px}
+#app .sview button:hover .sv-d,#app .sview button:focus-visible .sv-d{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
+/* Bovenbalk: Verantwoording en Feedback als eenvoudige vormen in een grijze lijn (08-12-2026) */
+.has-tb .rl-ut .rl-u.tb-ul svg{width:21px!important;height:21px!important;color:#6b6762!important;stroke-width:2.1}
+.has-tb .rl-ut .rl-u.tb-ul:hover svg{color:var(--accent)!important}
+#app .brtip{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#fdf0e8;font-size:12px;line-height:1.45;color:var(--text2)}

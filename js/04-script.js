@@ -58,10 +58,10 @@ const T={
   biName:'Bestaande installaties',biH1:'Breng de <em>bestaande installaties</em> in kaart',
   biS:'Breng in het geval van renovatie eerst in kaart wat er in het huidige gebouw aan installaties aanwezig is en hoelang onderdelen naar schatting nog mee kunnen. Klik op het plusje om onderdelen toe te voegen en klik op een onderdeel om de resterende levensduur in te vullen. Bij ‘Vergelijken’ wordt hiermee per concept berekend hoe vaak onderdelen geplaatst of vervangen moeten worden. Ga in het geval van nieuwbouw meteen door naar <button type="button" class="lnk inl" data-tool2="ok">ontwerpen</button>.',
   lifeL:'Levensduur',remL:'Resterende levensduur',remQ:'restlevensduur',remS:n=>'nog '+n+' jaar',chipR:'Klik om de resterende levensduur in te vullen',
-  noInt:'Geen ingreep',defC:'Concepten definiëren',icL:'Installaties per concept',icS:h=>'Vul per concept de installatie en de levensduur van onderdelen in. Aantallen gelden voor het tijdsframe van '+h+' jaar.',
+  noInt:'Geen ingreep',defC:'Concepten definiëren',projH:'Project',conH:'Concept',instsH:'Installaties',instN:n=>n?n+' ingevuld':'nog niets ingevuld',okH2:'Interventies',okNo2:'Nog geen interventies gekozen',icL:'Installaties per concept',icS:h=>'Vul per concept de installatie en de levensduur van onderdelen in. Aantallen gelden voor het tijdsframe van '+h+' jaar.',
   copyBI:'+ Bestaande installaties overnemen',biNone:'Nog geen bestaande installaties ingevuld.',toBI:'Bestaande installaties invullen',toOK2:'Verder naar Ontwerpen',toEV:'Naar Vergelijken',
   bname:'Naam gebouw',bnamePh:'Bijv. Kantoor Stationsplein',btype:'Type gebouw',BT:{app:'Meergezinswoning',rij:'Eensgezinswoning',kan:'Kantoor'},bside:'Gebouw',bfold:'Gebouw inklappen',
-  popSb:'Vink een of meer opties aan en vul direct de resterende levensduur in.',popSc:'Vink een of meer opties aan en vul direct de levensduur in.',
+  popSb:'Vink een of meer opties aan en vul direct de resterende levensduur in.',biHave:'In het gebouw',biNone:'Nog niets toegevoegd.',biAdd:'Installatie toevoegen',biAddP:'Maatregel toevoegen',biPickP:'Kies de maatregel.',biPick:'Kies het type. Zit er al een van hetzelfde type in het gebouw, dan komt er een bij.',biN:n=>n+' aanwezig',biRem:'Resterende levensduur',popSc:'Vink een of meer opties aan en vul direct de levensduur in.',
   mi:{name:'Milieu-indicatie',noCard:'Nog geen kaart',stays:'Blijft aanwezig',collapse:'Inklappen',card:'NMD-kaart',
    zRel:n=>'Passend: '+n,zHvac:'Klimaatinstallaties',zAll:'Alle NMD-kaarten',zoomL:'Zoom in of uit',
    noRel:n=>'Er zijn geen NMD-kaarten specifiek voor ‘'+n+'’. Hieronder een bredere selectie; zoom verder uit voor meer kaarten.',
@@ -81,7 +81,7 @@ const T={
      :'Suggestie: ('+s.hz+' jaar tijdsframe'+(s.rem?' − '+s.rem+' jaar restlevensduur bestaande installatie':'')+') / '+s.Lc+' jaar levensduur NMD-kaart = '+(+s.raw.toFixed(2)).toLocaleString('nl-NL')+', naar boven afgerond '+s.v+'. Je kunt dit aanpassen.',noNew:'Geen nieuwe plaatsing, geen kaart nodig',
    nUnk:'aantal plaatsingen onbekend, 1 keer gerekend',times:n=>n+' keer geplaatst',
    empty:'Dit concept heeft nog geen installatie. Vul die in bij ‘Vergelijken’.',toEV:'Naar Vergelijken',
-   total:'MKI-indicatie',cardH:'NMD-kaart',skipS:'Dit onderdeel is al aanwezig en gaat het hele tijdsframe mee. Het telt niet mee in de MKI-indicatie.',noneS:'Je hebt aangegeven dat voor dit onderdeel geen kaart nodig is. Het telt niet mee in de MKI-indicatie.',foldT:'MKI-indicatie inklappen',chartT:'MKI per concept',howT:'Hoe wordt dit berekend?',howT2:'Hoe werkt dit?',noteH:'Let op',noParts:'nog geen onderdelen',perYear:h=>'per jaar over '+h+' jaar',excl:'indicatief',byFn:'Per functie',cmp:'Vergelijking concepten',
+   total:'MKI-indicatie',cardH:'NMD-kaart',skipS:'Dit onderdeel is al aanwezig en gaat het hele tijdsframe mee. Het telt niet mee in de MKI-indicatie.',noneS:'Je hebt aangegeven dat voor dit onderdeel geen kaart nodig is. Het telt niet mee in de MKI-indicatie.',foldT:'MKI-indicatie inklappen',chartT:'MKI per concept',howT:'Hoe wordt dit berekend?',howT2:'Hoe werkt dit?',noteH:'Let op',noParts:'nog geen onderdelen',perYear:h=>'per jaar over '+h+' jaar',cmpH:h=>'MKI-indicatie per jaar, over '+h+' jaar',notYet:'nog niet berekend',openN:n=>n===1?'1 onderdeel nog zonder kaart':n+' onderdelen nog zonder kaart',sideH:'NMD-kaarten',sideP:'Kies per onderdeel een kaart uit de Nationale Milieudatabase. Klik op een onderdeel.',allEl:'Alle onderdelen',perU:'per',rep2:'Plaatsingen',resL:h=>'MKI over '+h+' jaar',other:'Andere kaart kiezen',rmShort:'Verwijderen',cancel:'Annuleren',noEl:'Nog geen installaties',excl:'indicatief',byFn:'Per functie',cmp:'Vergelijking concepten',
    linked:(a,b)=>a+' van '+b+' onderdelen gekoppeld',warnB:'Onvolledig',
    warnT:'Nog niet alle onderdelen hebben een NMD-kaart',warnS:'De MKI-indicatie is daardoor onvolledig en lager dan in werkelijkheid. Kies een kaart, of geef aan dat er geen kaart nodig is.',
    warnQ:'Kaart gekozen, maar nog zonder aantal:',warnOk:'Begrepen',
@@ -132,10 +132,10 @@ const T={
   biName:'Existing installations',biH1:'Map the <em>existing installations</em>',
   biS:'In the case of renovation, first map which installations are present in the current building and how long elements are expected to last. Click the plus to add elements and click an element to enter its remaining lifespan. Under ‘Compare’ this is used to calculate per concept how often elements have to be installed or replaced. In the case of new construction, continue straight to <button type="button" class="lnk inl" data-tool2="ok">design</button>.',
   lifeL:'Lifespan',remL:'Remaining lifespan',remQ:'remaining lifespan',remS:n=>n+' years left',chipR:'Click to enter the remaining lifespan',
-  noInt:'No intervention',defC:'Define concepts',icL:'Installations per concept',icS:h=>'Enter the installation of each concept and the lifespan of its elements. Counts apply to the time frame of '+h+' years.',
+  noInt:'No intervention',defC:'Define concepts',projH:'Project',conH:'Concept',instsH:'Installations',instN:n=>n?n+' filled in':'nothing filled in yet',okH2:'Interventions',okNo2:'No interventions chosen yet',icL:'Installations per concept',icS:h=>'Enter the installation of each concept and the lifespan of its elements. Counts apply to the time frame of '+h+' years.',
   copyBI:'+ Copy existing installations',biNone:'No existing installations entered yet.',toBI:'Enter existing installations',toOK2:'Continue to Design',toEV:'To Compare',
   bname:'Building name',bnamePh:'E.g. Station Square office',btype:'Building type',BT:{app:'Multi-family home',rij:'Single-family home',kan:'Office'},bside:'Building',bfold:'Collapse building',
-  popSb:'Tick one or more options and enter the remaining lifespan right away.',popSc:'Tick one or more options and enter the lifespan right away.',
+  popSb:'Tick one or more options and enter the remaining lifespan right away.',biHave:'In the building',biNone:'Nothing added yet.',biAdd:'Add installation',biAddP:'Add measure',biPickP:'Choose the measure.',biPick:'Choose the type. If the building already has one of the same type, another one is added.',biN:n=>n+' existing',biRem:'Remaining lifespan',popSc:'Tick one or more options and enter the lifespan right away.',
   mi:{name:'Environmental impact estimate',noCard:'No card yet',stays:'Stays in place',collapse:'Collapse',card:'NMD card',
    zRel:n=>'Matching: '+n,zHvac:'HVAC installations',zAll:'All NMD cards',zoomL:'Zoom in or out',
    noRel:n=>'There are no NMD cards specific to ‘'+n+'’. Below is a broader selection; zoom out further for more cards.',
@@ -155,7 +155,7 @@ const T={
      :'Suggestion: ('+s.hz+' years time frame'+(s.rem?' − '+s.rem+' years remaining lifespan of the existing installation':'')+') / '+s.Lc+' years lifespan of the NMD card = '+(+s.raw.toFixed(2)).toLocaleString('en-GB')+', rounded up '+s.v+'. You can change this.',noNew:'Not newly installed, no card needed',
    nUnk:'number of installations unknown, counted once',times:n=>'installed '+n+(n==1?' time':' times'),
    empty:'This concept has no installation yet. Enter it under ‘Compare’.',toEV:'To Compare',
-   total:'MKI indication',cardH:'NMD card',skipS:'This part is already present and lasts the whole time frame. It does not count towards the MKI indication.',noneS:'You indicated that this part needs no card. It does not count towards the MKI indication.',foldT:'Collapse MKI indication',chartT:'MKI per concept',howT:'How is this calculated?',howT2:'How does this work?',noteH:'Note',noParts:'no parts yet',perYear:h=>'per year over '+h+' years',excl:'indicative',byFn:'By function',cmp:'Concepts compared',
+   total:'MKI indication',cardH:'NMD card',skipS:'This part is already present and lasts the whole time frame. It does not count towards the MKI indication.',noneS:'You indicated that this part needs no card. It does not count towards the MKI indication.',foldT:'Collapse MKI indication',chartT:'MKI per concept',howT:'How is this calculated?',howT2:'How does this work?',noteH:'Note',noParts:'no parts yet',perYear:h=>'per year over '+h+' years',cmpH:h=>'MKI indication per year, over '+h+' years',notYet:'not calculated yet',openN:n=>n===1?'1 element without a card':n+' elements without a card',sideH:'NMD cards',sideP:'Choose a card from the Dutch environmental database for each element. Click an element.',allEl:'All elements',perU:'per',rep2:'Placements',resL:h=>'MKI over '+h+' years',other:'Choose another card',rmShort:'Remove',cancel:'Cancel',noEl:'No installations yet',excl:'indicative',byFn:'By function',cmp:'Concepts compared',
    linked:(a,b)=>a+' of '+b+' elements linked',warnB:'Incomplete',
    warnT:'Not every element has an NMD card yet',warnS:'The MKI indication is therefore incomplete and lower than in reality. Choose a card, or mark that no card is needed.',
    warnQ:'Card chosen, but no quantity yet:',warnOk:'Understood',
@@ -252,7 +252,7 @@ function example(){
 function blank(){ const t=L(); return {example:false,name:'',horizon:30,inv:[],notes:{},concepts:[
   {id:nid(),name:t.refName,desc:'',inst:[],vis:true,s:Array(N).fill(null)},{id:nid(),name:t.altName(1),desc:'',inst:[],vis:true,s:Array(N).fill(null)}]}; }
 const newConcept=(name,desc,extra)=>Object.assign({id:nid(),name,desc,inst:[],vis:true,s:Array(N).fill(null)},extra||{});
-const S={mic:0,pick:null,miq:'',zoom:null,miWarnOpen:false,mode:'ev',ic:0,ddc:null,fn:'h',dd:null,oth:null,editC:false,invOpen:new Set(),aspOpen:false,sideMin:false,lang:'nl',min:false,view:'radar',cats:new Set(),sel:null,hl:null,P:example()};
+const S={icf:'h',projOpen:false,okx:false,mic:0,pick:null,miq:'',zoom:null,miWarnOpen:false,mode:'ev',ic:0,ddc:null,fn:'h',dd:null,oth:null,editC:false,invOpen:new Set(),aspOpen:false,sideMin:false,lang:'nl',min:false,view:'radar',cats:new Set(),sel:null,hl:null,P:example()};
 const KEY='chvac-eval-v1';
 const valid=p=>p&&Array.isArray(p.concepts)&&p.concepts.length&&p.concepts.every(c=>Array.isArray(c.s)&&c.s.length===N)&&Array.isArray(p.inv);
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){ if(valid(r.P)) S.P=r.P; if(r.lang==='en'&&window.TAALKEUZE!==false)S.lang='en'; if(Array.isArray(r.cats)) r.cats.filter(k=>CATS.includes(k)).forEach(k=>S.cats.add(k)); if(r.view==='table')S.view='table'; if(r.sideMin)S.sideMin=true; if(r.miMin)S.miMin=true; if(r.biMin)S.biMin=true; if(r.ejMin)S.ejMin=true; if(FN.includes(r.fn))S.fn=r.fn; }}catch(e){}
@@ -410,7 +410,7 @@ function renderStatic(){
   $('cats').innerHTML=catBtns();
 }
 function catBtns(){ const t=L(); return CATS.map(k=>`<button type="button" class="cf ${S.cats.size&&!S.cats.has(k)?'off':''} ${S.cats.has(k)?'on':''}" data-cat="${k}" aria-pressed="${S.cats.has(k)}"><i style="background:${CAT[k].hex}"></i>${CAT[k][S.lang]} <small>(${A.filter(a=>a.c===k).length})</small></button>`).join('')+(S.cats.size?`<button type="button" class="cf clr" data-catclr="1">${t.allA}</button>`:''); }
-function applySide(){ RT.querySelector('.layout').classList.toggle('sc',S.sideMin); if(!S.sideMin) setPW(340); $('stage').classList.toggle('rz',S.sideMin); $('sideBL').textContent=L().filter; }
+function applySide(){ $('side').closest('.layout').classList.toggle('sc',S.sideMin); if(!S.sideMin) setPW(340); $('stage').classList.toggle('rz',S.sideMin); $('sideBL').textContent=L().filter; }
 // One part of an installation list (ctx: 'bi' or concept index): title with a + button (opens the options popup,
 // see renderDD) and below it the list of what was added. Click a row for its (remaining) lifespan; × removes it.
 function fieldHTML(slot,label,sub,ctx){
@@ -451,7 +451,7 @@ function biTable(){ const t=L(), list=listOf('bi'), cur=S.dd&&S.ddc==='bi'?S.dd:
   let h=`<div class="tw"><table class="mx biov"><thead><tr><th>${t.partH}</th><th>${t.instH}</th><th>${t.rem}</th><th class="okh">${t.okH}</th><th class="ac"></th></tr></thead><tbody>`;
   grp.forEach(([f,g,slots])=>{ const rows=[]; if(fs.length>1) rows.push(`<tr class="gh"><th colspan="5"><span class="gd f-${f==='p'?'pas':B3F[f]}"></span>${g}</th></tr>`);
     slots.forEach(slot=>{ const lab=slot==='p'?t.pas:t.slotL[slot.split('-')[1]], it=list.filter(e=>e.slot===slot);
-      if(it.length) it.forEach((e,j)=>{ const st=statOf(e,'bi'); rows.push(`<tr class="bo${cur===slot?' cur':''}" data-dd="${slot}" data-ctx="bi"><td>${esc(lab)}</td><td class="in">${esc(optLbl(e.el))}</td><td class="rs ${st.k}">${esc(st.s)}</td><td class="okc">${j?'':okLink(slot)}</td><td class="ac"><button type="button" class="apb" data-dd="${slot}" data-ctx="bi" aria-label="${esc((lab||t.pas)+': '+optLbl(e.el))}">${I.chev}</button></td></tr>`); });
+      if(it.length) it.forEach((e,j)=>{ const st=statOf(e,'bi'); rows.push(`<tr class="bo${cur===slot?' cur':''}" data-dd="${slot}" data-ctx="bi"><td>${esc(lab)}</td><td class="in">${esc(optLbl(e.el)+biNth(e))}</td><td class="rs ${st.k}">${esc(st.s)}</td><td class="okc">${j?'':okLink(slot)}</td><td class="ac"><button type="button" class="apb" data-dd="${slot}" data-ctx="bi" aria-label="${esc((lab||t.pas)+': '+optLbl(e.el))}">${I.chev}</button></td></tr>`); });
       else rows.push(`<tr class="bo miss${cur===slot?' cur':''}" data-dd="${slot}" data-ctx="bi"><td>${esc(lab)}</td><td class="in" colspan="2">${t.missT}</td><td class="okc">${okLink(slot)}</td><td class="ac"><button type="button" class="apb" data-dd="${slot}" data-ctx="bi" aria-label="${esc((lab||t.pas)+' '+t.addT)}">${I.plus}</button></td></tr>`); });
     h+=rows.join(''); });
   return h+`</tbody></table></div>`; }
@@ -506,31 +506,41 @@ function miOkHTML(c){ const t=L(), a=Array.isArray(c.src)?c.src:[];
 function okConceptHTML(c){ const t=L(), have=Array.isArray(c.src)?c.src:[], cart=window.OK&&OK.cart?OK.cart():[];
   const chips=have.map(k=>`<div class="okit"><button type="button" class="okn" data-okit="${esc(k)}" title="${esc(t.okOpenT)}">${esc(okName(k))}</button><button type="button" class="px" data-okrm="${esc(k)}" aria-label="${esc(t.okRm)}" title="${esc(t.okRm)}">${I.x}</button></div>`).join('');
   const pick=S.okOpen?`<div class="olist okpick">${cart.length?cart.map(k=>`<button type="button" class="opt" data-okc="${esc(k)}" aria-pressed="${have.includes(k)}"><span class="bx"></span><span class="ol">${esc(okName(k))}</span></button>`).join(''):`<p class="ihint">${esc(t.okNone)}</p>`}</div>`:'';
-  return `<div class="okcon"><div class="sh"><h3>${t.okC}</h3>${have.length?`<span class="okcnt">${have.length}</span>`:''}</div>
+  return `<div class="okcon">
     ${have.length?`<div class="okits">${chips}</div>`:`<p class="ihint">${esc(t.okCS)}</p>`}
-    <div class="iacts"><button type="button" class="lnk" data-okadd="1" aria-expanded="${!!S.okOpen}">${I.plus||''}${t.okAdd}${cart.length?` (${cart.length})`:''}</button><button type="button" class="lnk" data-okto="1">${t.okGo}${I.arrow}</button></div>${pick}</div>
-    <div class="sep"></div>`; }
+    <div class="iacts"><button type="button" class="lnk" data-okadd="1" aria-expanded="${!!S.okOpen}">${I.plus||''}${t.okAdd}${cart.length?` (${cart.length})`:''}</button><button type="button" class="lnk" data-okto="1">${t.okGo}${I.arrow}</button></div>${pick}</div>`; }
+// Installaties uit Huidige installaties die nog niet in het concept zitten; telt per type, zodat twee cv-ketels er ook twee worden.
+function biMissing(c){ const out=[], inst=c.inst||[];
+  P().inv.filter(e=>e.slot).forEach(e=>{ const nB=P().inv.filter(x=>x.slot===e.slot&&same(x.el,e.el)), nC=inst.filter(x=>x.slot===e.slot&&same(x.el,e.el)).length;
+    if(nB.indexOf(e)>=nC) out.push(e); }); return out; }
+// Instellingen bij Vergelijken (08-12-2026): Project ingeklapt in een regel; daaronder het concept met zijn interventies en
+// installaties, per functie uit te klappen. De uitleg staat achter het lampje.
 function renderSide(){
   const t=L(), p=P();
   const hz=[20,30,35,50].map(y=>`<button type="button" class="pill ${+p.horizon===y?'on':''}" data-hz="${y}">${y}</button>`).join('');
-  // Installations per concept: the title is a dropdown (first option = reference concept 'Geen ingreep').
-  S.ic=Math.max(0,Math.min(S.ic,p.concepts.length-1)); const ic=S.ic, c=p.concepts[ic];
+  S.ic=Math.max(0,Math.min(S.ic,p.concepts.length-1)); const ic=S.ic, c=p.concepts[ic], inst=c.inst||[];
   const icOpts=p.concepts.map((x,i)=>`<option value="${i}" ${i===ic?'selected':''}>${esc(i===0?t.noInt:cname(x,i))}</option>`).join('');
-  const hasBI=p.inv.some(e=>e.slot), missing=p.inv.filter(e=>e.slot&&!findIn(c.inst,e.slot,e.el)).length;
-  const sd=$('side'), st=sd.scrollTop;
+  const hasBI=p.inv.some(e=>e.slot), miss=inst.length?[]:biMissing(c);
+  const po=!!S.projOpen, sd=$('side'), st=sd.scrollTop, keep=sd.querySelector('.ftools.evt'); if(keep) keep.remove();
+  const row=(k,v,lab,n,sub,open)=>`<button type="button" class="acr" data-${k}="${v}" aria-expanded="${open}"><span class="acl"><span>${lab}</span>${sub?`<small>${esc(sub)}</small>`:''}</span>${n?`<b>${n}</b>`:''}${I.chevd}</button>`;
+  const src=Array.isArray(c.src)?c.src:[];
+  const okRow=ic>0?`<div class="acc${S.okx?' open':''}">${row('okx',1,t.okH2,src.length,src.length?src.map(k=>okName(k)).join(', '):t.okNo2,!!S.okx)}${S.okx?`<div class="acb">${okConceptHTML(c)}</div>`:''}</div>`:'';
+  const FS=['p',...FN], nF=f=>f==='p'?inst.filter(e=>e.slot==='p').length:fnCount(f,ic);
+  const fnRows=FS.map(f=>{ const open=S.icf===f, lab=f==='p'?t.pas:t.fnL[f];
+    const body=open?`<div class="acb"><div class="slots">${f==='p'?fieldHTML('p',t.pas,true,ic):slotsFor(f).map(id=>fieldHTML(id,t.slotL[id.split('-')[1]],false,ic)).join('')}</div></div>`:'';
+    return `<div class="acc${open?' open':''}">${row('icf',f,lab,nF(f),'',open)}${body}</div>`; }).join('');
   sd.innerHTML=`<div class="sideh"><h2>${t.filter}</h2><button type="button" class="sfold" data-fold="1" title="${esc(t.foldS)}" aria-label="${esc(t.foldS)}" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
-    <section><div class="sh"><h3>${t.hz}</h3><span style="font-size:11.5px;color:var(--text3)">${t.years}</span></div><div class="pills sm">${hz}</div>
-      <label class="hzo">${t.other}: <input id="hz" type="number" min="1" max="200" step="1" value="${esc(p.horizon)}" aria-label="${esc(t.hz)}"> ${t.years}</label></section>
+    <section class="eps${po?' open':''}">${row('projx',1,t.projH,'',(p.name?p.name+', ':'')+p.horizon+' '+t.years,po)}
+      <div class="epsb"${po?'':' hidden'}><div id="evpt"></div><div class="sh"><h3>${t.hz}</h3><span style="font-size:11.5px;color:var(--text3)">${t.years}</span></div><div class="pills sm">${hz}</div>
+      <label class="hzo">${t.other}: <input id="hz" type="number" min="1" max="200" step="1" value="${esc(p.horizon)}" aria-label="${esc(t.hz)}"> ${t.years}</label></div></section>
     <section class="invs">
-      <div class="sh"><h3>${t.defC}</h3></div>
+      <div class="sh"><h3>${t.conH}</h3>${fiLamp(t.conH,t.icS(p.horizon))}</div>
       <label class="icsel" style="--cc:${C(ic)}"><i aria-hidden="true"></i><select id="icSel" aria-label="${esc(t.icL)}">${icOpts}</select>${I.chevd}</label>
-      <p class="ihint">${esc(t.icS(p.horizon))}</p>
-      <div class="iacts">${missing?`<button type="button" class="lnk" data-copybi="1">${t.copyBI}</button>`:''}${hasBI?'':`<button type="button" class="lnk" data-tool2="bi">${t.toBI}${I.arrow}</button>`}</div>
-      ${ic>0?okConceptHTML(c):''}
-      <div class="slots">${fieldHTML('p',t.pas,true,ic)}</div>
-      <div class="sep"></div>
-      ${fnPillsHTML(ic)}
-      <div class="slots">${partsHTML(ic)}</div></section>`;
+      <div class="iacts">${miss.length?`<button type="button" class="lnk" data-copybi="1">${t.copyBI}</button>`:''}${hasBI?'':`<button type="button" class="lnk" data-tool2="bi">${t.toBI}${I.arrow}</button>`}</div>
+      ${okRow}
+      <div class="ach"><h3>${t.instsH}</h3><span>${t.instN(inst.length)}</span></div>
+      ${fnRows}</section>`;
+  if(keep) $('evpt').appendChild(keep);
   sd.scrollTop=st;
 }
 // Tab 'Bestaande installaties': the same structure for what is in the building now, with remaining lifespans.
@@ -717,7 +727,7 @@ function pickList(){
 function pickerHTML(e){
   const m=L().mi, {lv,z}=curZoom(e);
   return `<div class="npick">
-    <div class="nzoom" role="group" aria-label="${esc(m.zoomL)}">${lv.slice().reverse().map((x,i,a)=>`<button type="button" class="nz ${x.id===z.id?'on':''}" data-mizoom="${x.id}" aria-pressed="${x.id===z.id}" ${x.cards.length?'':'disabled'}>${esc(x.lb)}<small>${x.cards.length}</small></button>${i<a.length-1?'<span class="nzs" aria-hidden="true">›</span>':''}`).join('')}</div>
+    <label class="nzsel"><select data-mizoomsel="1" aria-label="${esc(m.zoomL)}">${lv.map(x=>`<option value="${x.id}"${x.id===z.id?' selected':''}${x.cards.length?'':' disabled'}>${esc(x.lb)} (${x.cards.length})</option>`).join('')}</select>${I.chevd}</label>
     ${partOf(e).k==='p'?'':isManual(e)?`<p class="nnote">${I.warn} ${esc(m.manual(e.el))}</p>`:!lv[0].cards.length?`<p class="nnote">${I.warn} ${esc(m.noRel(optLbl(e.el)))}</p>`:''}
     <input type="search" id="miq" class="nq" value="${esc(S.miq||'')}" placeholder="${esc(m.search)}" aria-label="${esc(m.search)}" autocomplete="off">
     <div class="ncl" id="ncl">${pickList()}</div></div>`;
@@ -736,60 +746,76 @@ function renderMI(){
   const t=L(), m=t.mi, p=P(), pg=$('mipage');
   S.mic=Math.max(0,Math.min(S.mic,p.concepts.length-1)); const ci=S.mic, c=p.concepts[ci], inst=c.inst||[];
   if(S.pick&&(S.pick.ci!==ci||!pickEl())) S.pick=null;
-  const all=p.concepts.map(conceptMI), cur=all[ci], inc=cur.miss.length||cur.noq.length;
+  const all=p.concepts.map(conceptMI), cur=all[ci];
   // Een onderdeel is één regel. Klik je erop, dan schuift de kaart van rechts uit, zoals bij het radardiagram.
   if(S.miOpen&&!inst.some(e=>e.id===S.miOpen)) S.miOpen=null;
   const elCard=e=>{ const r=miOf(e), {k}=partOf(e), on=S.miOpen===e.id;
-    const tag=r.st==='skip'?`<span class="mpill ok">${m.stays}</span>`:r.st==='none'?`<span class="mpill">${m.noneOn}</span>`:!r.card?`<span class="mpill pk">${m.pick}</span>`:r.st==='ok'?`<b class="mval">${eur(r.v)}</b>`:`<span class="mpill warn">${m.qtyQ}</span>`;
+    const tag=r.st==='skip'?`<span class="mpill ok">${m.stays}</span>`:r.st==='none'?`<span class="mpill">${m.noneOn}</span>`:!r.card?`<span class="mpill pk">${m.pick}</span>`:r.st==='ok'?`<span class="mvb"><i style="width:${cur.tot>0?Math.max(3,r.v/cur.tot*100):0}%"></i></span><b class="mval">${eur(r.v)}</b>`:`<span class="mpill warn">${m.qtyQ}</span>`;
     return `<article class="mec ${r.st} ${on?'sel':''}" id="mec-${e.id}"><button type="button" class="mech" data-miopen="${e.id}" aria-expanded="${on}"><span class="mecn">${k==='p'?'':`<small>${m.ph[k]}</small>`}<span class="h4">${esc(optLbl(e.el))}</span></span>${tag}${I.chev}</button></article>`; };
   // Inhoud van het uitschuifpaneel: de gekozen kaart met aantallen, of de kaartkiezer.
-  const panel=e=>{ const r=miOf(e), card=r.card, {f,k}=partOf(e), open=!!(S.pick&&S.pick.id===e.id);
+  // 08-12-2026: het linkerpaneel van een onderdeel: een kop, de gekozen kaart in een kader met aantal, plaatsingen en
+  // uitkomst, of de kaartkiezer. Terug gaat via 'Alle onderdelen'.
+  const panel=e=>{ const r=miOf(e), card=r.card, {f,k}=partOf(e), open=!!(S.pick&&S.pick.id===e.id), hz=+p.horizon||0;
+    const sub=k==='p'?t.pas:t.fnL[f]+', '+String(m.ph[k]||'').toLowerCase();
     let body='';
     if(r.st==='skip') body=`<p class="msug">${m.skipS}</p>`;
-    else if(r.st==='none') body=`<p class="msug">${m.noneS}</p><div class="mca"><button type="button" class="lnk" data-minone="${e.id}">${m.undoNone}</button></div>`;
-    else if(card){ const sg=sugInfo(e,card); body=`<div class="mcard"><div class="mct">${esc(card.t)}<small>${esc((NMD.els&&NMD.els[card.el]?card.el+' '+NMD.els[card.el]+' › ':'')+(NMD.parts[card.pt]||''))}${card.L?', '+card.L+' '+m.yrs:''}</small></div>
-        <div class="mcm"><span>${r.uv!=null?eur(r.uv):'–'} / ${esc(card.u)}</span><label>${m.qty} <input type="number" min="0" step="any" data-miq="${e.id}" value="${esc(e.nmd.q??'')}" placeholder="–" aria-label="${esc(m.qty+' ('+card.u+'): '+optLbl(e.el))}"> ${esc(card.u)}</label><label>${m.rep} <input type="number" min="0" step="1" class="${ownRep(e)?'':'sug'}" data-mir="${e.id}" value="${esc(ownRep(e)?e.nmd.r:(sg.v??''))}" placeholder="–" aria-label="${esc(m.rep+': '+optLbl(e.el))}"></label><b class="${r.st==='ok'?'':'q'}">= ${r.st==='ok'?eur(r.v):(r.rN==null?m.repQ:m.qtyQ)}</b></div>
-        <div class="msug">${ownRep(e)?`${m.own} ${sg.v!=null?`<button type="button" class="lnk" data-mirs="${e.id}">${m.sugBack(sg.v)}</button>`:''}`:m.sugT(sg)}</div>
+    else if(r.st==='none') body=`<p class="msug">${m.noneS}</p><div class="mka"><button type="button" class="lnk" data-minone="${e.id}">${m.undoNone}</button></div>`;
+    else if(card&&!open){ const sg=sugInfo(e,card), meta=[NMD.els&&NMD.els[card.el]?card.el+' '+NMD.els[card.el]:'',card.L?card.L+' '+m.yrs:'',r.uv!=null?eur(r.uv)+' '+m.perU+' '+card.u:''].filter(Boolean).join(', ');
+      body=`<div class="mkc"><div class="mkt">${esc(card.t)}</div><div class="mks">${esc(meta)}</div>
+        <div class="mkf"><label for="mq-${e.id}">${m.qty}</label><input id="mq-${e.id}" type="number" min="0" step="any" data-miq="${e.id}" value="${esc(e.nmd.q??'')}" placeholder="–"><span>${esc(card.u)}</span>
+          <label for="mr-${e.id}">${m.rep2} ${fiLamp(m.rep,m.sugT(sg).replace(/<[^>]+>/g,''))}</label><input id="mr-${e.id}" type="number" min="0" step="1" class="${ownRep(e)?'':'sug'}" data-mir="${e.id}" value="${esc(ownRep(e)?e.nmd.r:(sg.v??''))}" placeholder="–"><span></span></div>
+        ${ownRep(e)&&sg.v!=null?`<div class="msug">${m.own} <button type="button" class="lnk" data-mirs="${e.id}">${m.sugBack(sg.v)}</button></div>`:''}
         ${scaleHTML(e,card,r)}${card.x?`<div class="msug mdeact">${I.warn} ${m.deactN}</div>`:''}
-        <div class="mca"><button type="button" class="lnk" data-mipick="${e.id}" aria-expanded="${open}">${open?m.collapse:m.change}</button><button type="button" class="lnk" data-mirm="${e.id}">${m.rmCard}</button>${open?'':`<button type="button" class="lnk" data-miclose="1">${m.ready}</button>`}</div></div>`; }
-    if(r.st!=='skip'&&r.st!=='none'&&(open||!card)) body+=pickerHTML(e)+(card?'':`<div class="mca"><button type="button" class="lnk" data-minone="${e.id}">${m.none}</button></div>`);
-    const pk=r.st!=='skip'&&r.st!=='none'&&(open||!card);
-    return `<div class="ph"><div><div class="eb">${esc(optLbl(e.el))}</div><h2${pk?' class="hh" tabindex="0"':''}>${pk?`${m.pickH}<span class="hpop" role="tooltip">${m.popS}</span>`:m.cardH}</h2></div><button type="button" class="px" data-miclose="1" aria-label="${esc(t.close)}">${I.x}</button></div><div class="pb"><article class="mec mpan">${body}</article></div>`; };
+        <div class="mkr"><span>${m.resL(hz)}</span><b class="${r.st==='ok'?'':'q'}">${r.st==='ok'?eur(r.v):(r.rN==null?m.repQ:m.qtyQ)}</b></div></div>
+        <div class="mka"><button type="button" class="cbtn" data-mipick="${e.id}">${m.other}</button><button type="button" class="lnk mut" data-mirm="${e.id}">${m.rmShort}</button></div>`; }
+    else body=`<p class="mcap">${m.pickH}</p>${pickerHTML(e)}<div class="mka">${card?`<button type="button" class="lnk mut" data-mipick="${e.id}">${m.cancel}</button>`:`<button type="button" class="lnk mut" data-minone="${e.id}">${m.none}</button>`}</div>`;
+    return `<div class="mph"><h3>${esc(optLbl(e.el))}</h3><p>${esc(sub)}</p></div><div class="mec mpan">${body}</div>`; };
   const ODR=['T','O','D','A','R'];
   const sec=(title,its)=>its.length?`<section class="mfs"><h4 class="mfh">${title}</h4><div class="mfl">${its.map(elCard).join('')}</div></section>`:'';
   const groups=FN.map(f=>sec(t.fnL[f],ODR.flatMap(k=>inst.filter(e=>{const q=partOf(e); return q.f===f&&q.k===k;})))).join('')+sec(m.ph.p,inst.filter(e=>partOf(e).k==='p'));
-  const pct=(a,b)=>b>0?Math.max(2,a/b*100):0, mx=Math.max(0,...all.map(r=>r.tot));
-  const fnBars=FN.filter(f=>cur.byF[f]>0).map(f=>`<div class="bar"><span>${t.fnL[f]}</span><span class="bt"><i style="width:${pct(cur.byF[f],cur.tot)}%"></i></span><b>${eur(cur.byF[f])}</b></div>`).join('');
-  // De opmerking onder de waarde somt op wat ontbreekt; elk item opent dat onderdeel.
-  const warnL=[...cur.miss.map(e=>[e,m.noCard]),...cur.noq.map(e=>[e,m.qtyQ])];
-  // Links, zoals Instellingen bij Vergelijken: alleen de uitkomst van het gekozen concept, rustig onder elkaar.
-  const aside=`<aside class="side miside" style="--cc:${C(ci)}"><div class="sideh"><h2>${m.total}</h2><button type="button" class="sfold" data-misd="1" title="${esc(m.foldT)}" aria-label="${esc(m.foldT)}" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
-      <section class="misum"><div class="mil"><i></i>${esc(cTitle(ci))}</div><div class="miv">${eur(cur.tot)}</div><div class="mis">${eur(cur.tot/(+p.horizon||1))} ${m.perYear(p.horizon)}</div>
-      ${inc?`<button type="button" class="mwarn" data-miwarn="1" aria-expanded="${!!S.miWarnOpen}">${I.warn}<span>${m.linked(cur.done,cur.need)}</span>${I.chevd}</button>
-        ${S.miWarnOpen?`<ul class="mwl">${warnL.map(([e,w])=>`<li><button type="button" class="lnk" data-mijump="${e.id}">${esc(optLbl(e.el))}</button><small>${esc(slotCtx(e))}, ${w}</small></li>`).join('')}</ul>`:''}`
-        :`<div class="mil2">${m.linked(cur.done,cur.need)}</div>`}</section>
-      ${fnBars?`<section><h3>${m.byFn}</h3>${fnBars}</section>`:''}
-      <section class="minotes"><h3>${m.noteH}</h3><p><b>${m.noteT}</b> ${m.noteS} <button type="button" class="lnk inl" data-tool2="ev">${m.noteEv}</button></p><p><b>${m.enT}</b> ${m.enS}</p></section>
-      <details class="mimeth"><summary>${m.howT}</summary><p>${m.method(p.horizon)}</p></details>
-    </aside>`;
-  // Concepten naast elkaar, zoals de chips bij het radardiagram; een klik kiest het concept.
-  const chips='<div class="mcl">'+p.concepts.map((x,i)=>{ const r=all[i];
-    return `<button type="button" class="gnl mchip ${i===ci?'on':''}" data-mic="${i}" aria-pressed="${i===ci}" style="--cc:${C(i)}"><span class="c">${I.poly}</span><span class="t">${esc(cTitle(i))}</span><b>${r.done?eur(r.tot):'–'}</b></button>`; }).join('')+'</div>'
-    +`<button type="button" class="gnl all" data-minote="1" aria-haspopup="dialog"><span class="c" style="background:var(--accent)">${I.bulb}</span><span class="t">${m.howT2}</span></button>`;
-  const oe=S.miOpen&&inst.find(e=>e.id===S.miOpen), y=scrollY, pst=pg.querySelector('#mipop')?.scrollTop||0;
+  // 08-12-2026 (optie C): per concept een gestapelde balk, verdeeld over de functies; een klik kiest het concept.
+  const hz=+p.horizon||1, mxy=Math.max(0,...all.map(r=>r.tot))/hz, FK=['h','c','v',''], fcol=f=>f?'var(--f'+f+')':'var(--fp)', flab=f=>f?t.fnL[f]:m.ph.p;
+  const used=FK.filter(f=>all.some(r=>r.byF[f]>0));
+  const cards='<div class="mstk">'+p.concepts.map((x,i)=>{ const r=all[i], y=r.tot/hz, open=r.need-r.done;
+    const segs=used.map(f=>r.byF[f]>0&&mxy>0?`<i style="width:${r.byF[f]/hz/mxy*100}%;background:${fcol(f)}" title="${esc(flab(f)+': '+eur(r.byF[f]/hz))}"></i>`:'').join('');
+    return `<button type="button" class="msr${i===ci?' on':''}" data-mic="${i}" aria-pressed="${i===ci}" style="--cc:${C(i)}"><span class="msh2"><span class="mcl1"><i></i>${esc(cTitle(i))}</span>${r.done?`<b>${eur(y)}</b>`:`<small>${m.notYet}</small>`}</span><span class="msb">${segs}</span>${open>0?`<small class="q">${m.openN(open)}</small>`:''}</button>`; }).join('')
+    +(used.length?`<div class="mleg">${used.map(f=>`<span><i style="background:${fcol(f)}"></i>${esc(flab(f).toLowerCase())}</span>`).join('')}</div>`:'')+'</div>';
+  const foot=`<div class="mifoot"><p><span>${esc(m.disc())} ${m.noteS} <button type="button" class="lnk inl" data-tool2="ev">${m.noteEv}</button></span></p>
+      <details class="mimeth"><summary>${m.howT}</summary><p>${m.method(p.horizon)}</p><p><b>${m.enT}</b> ${m.enS}</p></details></div>`;
+  const oe=S.miOpen&&inst.find(e=>e.id===S.miOpen), y=scrollY;
   // Sinds 08-12-2026 (Sasja): invoer links, de indicatie (uitkomst) rechts.
-  pg.innerHTML=`<div class="layout milay mir${S.miMin?' sc':''}">${aside}<div class="main"><div class="mhead"><button type="button" class="cartb oksb" data-misd="0" aria-expanded="false"><span>${m.total}</span></button></div>
-    <div class="mistage${oe?' po':''}${oe&&S.miPopMin?' pc':''}">
-      <div class="michips">${chips}</div>
+  // 08-12-2026: links een menu zoals bij Interventies en Vergelijken: de onderdelen van het concept, of de NMD-kaart van het gekozen onderdeel.
+  const stat=e=>{ const r=miOf(e); return r.st==='skip'?m.stays:r.st==='none'?m.noneOn:!r.card?m.pick:r.st==='ok'?eur(r.v):m.qtyQ; };
+  const sideList=FN.map(f=>[t.fnL[f],inst.filter(e=>partOf(e).f===f)]).concat([[m.ph.p,inst.filter(e=>partOf(e).k==='p')]]).filter(x=>x[1].length)
+    .map(([h,its])=>`<div class="msg"><h3>${h}</h3>${its.map(e=>{ const r=miOf(e); return `<button type="button" class="msi ${r.st}" data-miopen="${e.id}"><span>${esc(optLbl(e.el))}${partOf(e).k==='p'?'':`<small>${esc(m.ph[partOf(e).k]||'')}</small>`}</span><em>${esc(stat(e))}</em>${I.chev}</button>`; }).join('')}</div>`).join('');
+  const aside=`<aside class="side miside2" style="--cc:${C(ci)}"><div class="sideh"><h2>${m.sideH}</h2><button type="button" class="sfold" data-misd="1" title="${esc(t.foldS)}" aria-label="${esc(t.foldS)}" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
+    ${oe?`<button type="button" class="lnk mback" data-miclose="1">${I.chev}${m.allEl}</button><div class="mipan">${panel(oe)}</div>`:`<p class="ihint">${m.sideP}</p><div class="mcon"><i></i>${esc(cTitle(ci))}</div>${inst.length?sideList:`<p class="ihint">${m.empty}</p>`}`}</aside>`;
+  pg.innerHTML=`<div class="layout milay mi3${S.miMin?' sc':''}">${aside}<div class="main"><div class="mhead"><button type="button" class="cartb" data-misd="0" aria-expanded="false"><span>${m.sideH}</span></button></div>
+    <div class="mistage">
+      <div class="mtop"><span class="mtl">${esc(m.cmpH(p.horizon))}</span><button type="button" class="tbb" data-minote="1" aria-haspopup="dialog">${I.bulb}<span>${m.howT2}</span></button></div>
+      ${cards}
       <div class="mch" style="--cc:${C(ci)}"><i></i><div><h3>${esc(cTitle(ci))}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}${ci>0?miOkHTML(c):''}</div></div>
       ${inst.length?groups:`<p class="muted">${m.empty}</p><button type="button" class="cbtn" data-tool2="ev">${m.toEV}${I.arrow}</button>`}
-      <p class="mdisc">${esc(m.disc())}</p>
-      ${oe?`<button type="button" class="pgrip" data-mimin="1" title="${esc(S.miPopMin?t.showP:t.hideP)}" aria-label="${esc(S.miPopMin?t.showP:t.hideP)}">${I.chev}<i style="background:${C(ci)}"></i></button><aside class="pop" id="mipop">${panel(oe)}</aside>`:''}
+      ${foot}
     </div>
   </div></div>`;
-  scrollTo(0,y); const np=pg.querySelector('#mipop'); if(np) np.scrollTop=pst;
+  scrollTo(0,y);
 }
 // Options popup for one part (S.dd), shown in the shared modal.
+// Huidige installaties (08-12-2026): bovenaan wat er in het gebouw zit, met de resterende levensduur per installatie;
+// daaronder een aparte knop om toe te voegen. Zo kan hetzelfde type vaker voorkomen (bijvoorbeeld twee cv-ketels).
+// Volgnummer als hetzelfde type vaker in een onderdeel zit (Cv-ketel 1, Cv-ketel 2).
+function biNth(e){ const sm=listOf('bi').filter(x=>x.slot===e.slot&&same(x.el,e.el)); return sm.length>1?' '+(sm.indexOf(e)+1):''; }
+function biListHTML(slot){ const t=L(), pas=slot==='p', addL=pas?t.biAddP:t.biAdd, pickL=pas?t.biPickP:t.biPick, cur=listOf('bi').filter(e=>e.slot===slot), open=S.biAdd||!cur.length;
+  const nth=biNth;
+  const rows=cur.map((e,i)=>`<li class="birow"><span class="nm">${esc(optLbl(e.el))}${nth(e,i)}</span><label class="oyr"><input type="number" min="0" data-ddf="rem" data-id="${e.id}" value="${esc(e.rem??'')}" placeholder="–" aria-label="${esc(t.biRem+': '+optLbl(e.el)+nth(e,i))}"><span>${t.yr}</span></label><button type="button" class="cx" data-rm="${e.id}" data-ctx="bi" aria-label="${esc(t.rmEl)}" title="${esc(t.rmEl)}">${I.x}</button></li>`).join('');
+  const opts=optionsFor(slot,'bi').map(o=>{ const n=cur.filter(e=>same(e.el,o)).length;
+    return `<button type="button" class="opt" data-biopt="${esc(o)}" data-slot="${slot}"><span class="bx">${I.plus}</span><span class="ol">${esc(optLbl(o))}</span>${n?`<span class="otag">${esc(t.biN(n))}</span>`:''}</button>`; }).join('');
+  return `<div class="bihave"><div class="bihh"><h3>${t.biHave}</h3>${cur.length?`<span>${t.biRem}</span>`:''}</div>${cur.length?`<ul class="bil">${rows}</ul>`:`<p class="ihint">${t.biNone}</p>`}</div>
+    ${cur.length?`<button type="button" class="cbtn biadd" data-biadd="1" aria-expanded="${open}">${I.plus}${addL}</button>`:''}
+    ${open?`<div class="bipick">${cur.length?'':`<div class="bihh"><h3>${addL}</h3></div>`}<p class="ihint">${pickL}</p><div class="olist">${opts}
+      <button type="button" class="opt oth" data-othx="${slot}" aria-expanded="${S.oth===slot}"><span class="bx">${I.plus}</span>${t.oth}</button>
+      ${S.oth===slot?`<div class="othin"><input id="oth-in" data-oth="${slot}" maxlength="40" autocomplete="off" placeholder="${esc(t.othPh)}" aria-label="${esc(t.othPh)}"><button type="button" class="cbtn" data-othadd="${slot}">${t.othAdd}</button></div>`:''}</div></div>`:''}`; }
 function renderDD(){
   const m=$('modal'), slot=S.dd; if(!slot){ return; }
   const t=L(), p=P(), ctx=S.ddc, bi=ctx==='bi', list=listOf(ctx), [g,k]=slot.split('-'), title=slot==='p'?t.pas:t.slotL[k];
@@ -807,7 +833,7 @@ function renderDD(){
   if(bi){ const host=RT.getElementById('bipop'); if(!host){ renderBI(); return; }
     const st=host.scrollTop;
     host.innerHTML=`<div class="ph"><div><div class="eb">${esc(slot==='p'?t.biName:t.fnL[g])}</div><h2 class="hh" tabindex="0">${esc(title)}<span class="hpop" role="tooltip">${t.popSb}</span></h2></div><button type="button" class="px" data-mclose="1" aria-label="${t.close}">${I.x}</button></div>
-      <div class="pb">${okLink(slot)?`<div class="okbox"><b>${esc(t.okBoxH)}</b><span>${esc(t.okBoxP)}</span>${okLink(slot,true)}</div>`:''}${lst}<div class="mdone"><button type="button" class="cbtn pri" data-mclose="1">${t.addB}</button></div></div>`;
+      <div class="pb">${okLink(slot)?`<div class="okbox"><b>${esc(t.okBoxH)}</b><span>${esc(t.okBoxP)}</span>${okLink(slot,true)}</div>`:''}${biListHTML(slot)}<div class="mdone"><button type="button" class="cbtn pri" data-mclose="1">${t.ddDone}</button></div></div>`;
     host.scrollTop=st; return; }
   m.innerHTML=`<div class="mbox ipop" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="ph"><div><div class="eb">${esc(eb)}</div><h2 id="mT">${esc(title)}</h2><p>${bi?t.popSb:t.popSc}</p></div><button type="button" class="px" data-mclose="1" aria-label="${t.close}">${I.x}</button></div>
     <div class="mb"><div class="ohead"><span>${fl}</span></div><div class="olist">${opts}
@@ -955,7 +981,7 @@ function renderAll(){ if(S.sel&&S.sel.t==='c'&&S.sel.i>=P().concepts.length) S.s
 /* ---------- events ---------- */
 let pending=null;
 function ask(msg,fn){ pending=fn; const t=L(); $('confirm').innerHTML=`<div class="confirm" role="alert"><span>${esc(msg)}</span><button class="cbtn pri" type="button" data-ok="1">${t.yes}</button><button class="cbtn" type="button" data-ok="0">${t.no}</button></div>`; }
-function closeFile(){ $('fileM').hidden=true; $('fileB').setAttribute('aria-expanded','false'); }
+function closeFile(){ const m=$('fileM'), b=$('fileB'); if(m) m.hidden=true; if(b) b.setAttribute('aria-expanded','false'); }
 /* panel width: drag the grip to widen the panel, only while Instellingen is folded */
 let PW=340, gDrag=null, gMoved=false;
 function setPW(w){ PW=w; $('stage').style.setProperty('--pw',w+'px'); }
@@ -1019,11 +1045,11 @@ RT.addEventListener('click',e=>{
   if(d.mic!==undefined){ S.mic=+d.mic; renderMI(); RT.querySelector(`[data-mic="${S.mic}"]`)?.focus(); return; }
   if(d.miopen){ const id=d.miopen, ex=(p.concepts[S.mic].inst||[]).find(x=>x.id===id);
     if(S.miOpen===id&&!S.miPopMin){ S.miOpen=null; S.pick=null; } else { S.miOpen=id; S.miPopMin=false; S.pick=ex&&!(ex.nmd&&(ex.nmd.k||ex.nmd.none))?{ci:S.mic,id}:null; S.miq=''; S.zoom=null; }
-    renderMI(); RT.getElementById('mipop')?.scrollTo(0,0); return; }
+    if(S.miOpen) S.miMin=false; renderMI(); const sd=RT.querySelector('.miside2'); if(sd&&sd.getBoundingClientRect().top<0) sd.scrollIntoView({block:'start',behavior:'smooth'}); return; }
   if(d.miclose){ const id=S.miOpen; S.miOpen=null; S.pick=null; renderMI(); RT.querySelector(`[data-miopen="${CSS.escape(id||'')}"]`)?.focus(); return; }
   if(d.mimin){ S.miPopMin=!S.miPopMin; renderMI(); return; }
   if(d.mipick){ S.miOpen=d.mipick; const same=S.pick&&S.pick.id===d.mipick; S.pick=same?null:{ci:S.mic,id:d.mipick}; S.miq=''; S.zoom=null; renderMI();
-    if(!same){ RT.getElementById('mec-'+d.mipick)?.scrollIntoView({block:'nearest',behavior:'smooth'}); RT.querySelector('.npick .nz.on')?.focus(); } else RT.querySelector(`[data-mipick="${CSS.escape(d.mipick)}"]`)?.focus(); return; }
+    if(!same){ RT.getElementById('mec-'+d.mipick)?.scrollIntoView({block:'nearest',behavior:'smooth'}); RT.querySelector('.npick [data-mizoomsel]')?.focus(); } else RT.querySelector(`[data-mipick="${CSS.escape(d.mipick)}"]`)?.focus(); return; }
   if(d.mizoom){ S.zoom=d.mizoom; renderMI(); RT.querySelector(`[data-mizoom="${d.mizoom}"]`)?.focus(); return; }
   if(d.mipc){ const e=pickEl(), card=CARD.get(d.mipc); if(!e||!card) return;
     const keepQ=e.nmd&&e.nmd.k&&CARD.get(e.nmd.k)?.u===card.u?e.nmd.q:'';
@@ -1046,7 +1072,9 @@ RT.addEventListener('click',e=>{
   if(d.bsx){ const f=d.bsx, op=(S.bsOpen||{})[f]??bifs().includes(f); S.bsOpen={...(S.bsOpen||{}),[f]:!op}; renderBI(); return; }
   if(d.bifo){ S.bifOpen=S.bifOpen===d.bifo?false:d.bifo; renderBI(); return; }
   if(d.fn){ S.fn=d.fn; S.dd=null; S.oth=null; save(); reInv(); return; }
-  if(d.dd){ const same=S.dd===d.dd&&S.ddc===d.ctx&&d.ctx==='bi'&&!S.ddMin; S.dd=d.dd; S.ddc=d.ctx; S.oth=null; S.ddMin=false; if(same){ closeDD(); return; } if(d.ctx==='bi'){ renderBI(); RT.getElementById('bipop')?.scrollTo(0,0); RT.querySelector('#bipop .opt')?.focus(); } else { renderDD(); RT.querySelector('#modal .opt')?.focus(); } return; }
+  if(d.dd){ const same=S.dd===d.dd&&S.ddc===d.ctx&&d.ctx==='bi'&&!S.ddMin; S.dd=d.dd; S.ddc=d.ctx; S.oth=null; S.biAdd=false; S.ddMin=false; if(same){ closeDD(); return; } if(d.ctx==='bi'){ renderBI(); RT.getElementById('bipop')?.scrollTo(0,0); RT.querySelector('#bipop .bil input, #bipop .opt')?.focus(); } else { renderDD(); RT.querySelector('#modal .opt')?.focus(); } return; }
+  if(d.biadd){ S.biAdd=!S.biAdd; S.oth=null; renderDD(); RT.querySelector(S.biAdd?'#bipop .bipick .opt':'#bipop .biadd')?.focus(); return; }
+  if(d.biopt!==undefined){ const n=newEl('bi',d.slot,d.biopt); setList('bi',[...listOf('bi'),n]); S.biAdd=false; S.oth=null; touch(); reInv(); RT.querySelector(`#bipop input[data-id="${CSS.escape(n.id)}"]`)?.focus(); return; }
   if(d.ddmin){ S.ddMin=!S.ddMin; renderBI(); return; }
   if(d.opt!==undefined){ const ctx=S.ddc, list=listOf(ctx), ex=findIn(list,d.slot,d.opt);
     if(ex){ setList(ctx,list.filter(x=>x!==ex)); S.invOpen.delete(ex.id); }
@@ -1059,7 +1087,10 @@ RT.addEventListener('click',e=>{
   if(d.okit!==undefined){ if(window.OK&&OK.openItem) OK.openItem(d.okit); return; }
   if(d.okc!==undefined||d.okrm!==undefined){ const c=p.concepts[S.ic], k=d.okc!==undefined?d.okc:d.okrm, a=Array.isArray(c.src)?c.src:[];
     c.src=a.includes(k)?a.filter(x=>x!==k):[...a,k]; touch(); renderAll(); return; }
-  if(d.copybi){ const c=p.concepts[S.ic]; setList(S.ic,[...c.inst,...p.inv.filter(e=>e.slot&&!findIn(c.inst,e.slot,e.el)).map(e=>newEl(S.ic,e.slot,e.el))]); touch(); reInv(); return; }
+  if(d.copybi){ const c=p.concepts[S.ic]; setList(S.ic,[...c.inst,...biMissing(c).map(e=>newEl(S.ic,e.slot,e.el))]); touch(); reInv(); return; }
+  if(d.projx){ S.projOpen=!S.projOpen; renderSide(); return; }
+  if(d.okx){ S.okx=!S.okx; renderSide(); return; }
+  if(d.icf){ S.icf=S.icf===d.icf?null:d.icf; if(d.icf!=='p') S.fn=d.icf; S.dd=null; S.oth=null; renderSide(); return; }
   if(d.invx){ S.invOpen.has(d.invx)?S.invOpen.delete(d.invx):S.invOpen.add(d.invx); reInv(); RT.querySelector(`.lted[data-id="${CSS.escape(d.invx)}"] input`)?.focus(); return; }
   if(d.rm){ const ctx=d.ctx??'bi'; setList(ctx,listOf(ctx).filter(x=>x.id!==d.rm)); S.invOpen.delete(d.rm); touch(); reInv(); if(S.dd) RT.querySelector('#modal .oth')?.focus(); return; }
 });
@@ -1069,6 +1100,7 @@ function applyBType(){ const b=P().btype; if(b&&window.OK&&OK.setBuilding) OK.se
 const newEl=(ctx,slot,el)=>ctx==='bi'?{id:slot+'|'+nid(),slot,el,rem:''}:{id:slot+'|'+nid(),slot,el,life:''};
 // Own entry via 'Overig…': added as a separate element; the box stays open for a next entry.
 function addOther(slot){ const ctx=S.ddc, list=listOf(ctx), inp=$('oth-in'), v=(inp?.value||'').trim(); if(!v){ inp?.focus(); return; }
+  if(ctx==='bi'){ const n=newEl(ctx,slot,v); setList(ctx,[...list,n]); touch(); S.dd=slot; S.oth=null; S.biAdd=false; reInv(); RT.querySelector(`#bipop input[data-id="${CSS.escape(n.id)}"]`)?.focus(); return; }
   if(!findIn(list,slot,v)){ setList(ctx,[...list,newEl(ctx,slot,v)]); touch(); }
   S.dd=slot; S.oth=slot; reInv(); $('oth-in')?.focus(); }
 RT.addEventListener('keydown',e=>{
@@ -1076,7 +1108,8 @@ RT.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&S.dd){ closeDD(); return; }
   if(e.key==='Escape'&&S.mode==='mi'&&(S.pick||S.miOpen)&&$('modal').hidden){ const id=S.miOpen||S.pick.id; S.pick=null; S.miOpen=null; renderMI(); RT.querySelector(`[data-miopen="${CSS.escape(id)}"]`)?.focus(); return; }
   if(e.key==='Escape'){ if(!$('modal').hidden){$('modal').hidden=true;return;} closeFile(); if(S.view==='table'){S.view='radar'; save(); renderStatic(); renderTable(); drawRadar(); return;} closePop(); } });
-RT.addEventListener('change',e=>{ if(e.target.id==='icSel'){ S.ic=+e.target.value; renderSide(); RT.getElementById('icSel')?.focus(); }
+RT.addEventListener('change',e=>{ if(e.target.dataset&&e.target.dataset.mizoomsel){ S.zoom=e.target.value; renderMI(); RT.querySelector('[data-mizoomsel]')?.focus(); return; }
+  if(e.target.id==='icSel'){ S.ic=+e.target.value; renderSide(); RT.getElementById('icSel')?.focus(); }
   // Number of placements (Milieu-indicatie): saved when the field is left or Enter is pressed. Empty, or equal to
   // the suggestion, means: follow the suggestion (so it keeps updating when the time frame or lifespans change).
   const id=e.target.dataset&&e.target.dataset.mir; if(id){ const ex=(P().concepts[S.mic].inst||[]).find(x=>x.id===id); if(!ex||!ex.nmd) return;
