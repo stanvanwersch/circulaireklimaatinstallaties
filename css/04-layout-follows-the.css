@@ -1195,3 +1195,9 @@ svg.ar{flex:none}
 .layout,.layout.sc{transition:none!important}
 .layout .side,.layout.sc .side{transition:none!important}
 .layout.sc>.main>.mhead>#sideB,.layout.sc>.main>.mhead>.oksb,.layout.sc #sideB{transition:none!important}
+/* DGBC-groen voor vinkjes en tags, zoals bij Interventies (09-12-2026) */
+.ck[aria-pressed="true"] .bx{background:var(--bxc,var(--dgbc,#448072));border-color:var(--bxc,var(--dgbc,#448072))}
+.opt[aria-pressed="true"] .bx:not([style]){background:var(--dgbc,#448072);border-color:var(--dgbc,#448072)}
+.pill:not([class*="f-"]){background:transparent;border:1px solid var(--dgbc-rand,#dcd8d1);color:var(--text);border-radius:8px}
+.pill:not([class*="f-"]):hover{border-color:#bdb6ab}
+.pill:not([class*="f-"]).on{background:var(--dgbc-tag,#dcd8d1);border-color:var(--dgbc-tag,#dcd8d1);color:var(--text)}

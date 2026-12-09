@@ -424,3 +424,30 @@ body.has-rail.has-tb{padding:0 28px 28px}
 #app .layout,#app .layout.sc{transition:none!important}
 #app .layout .side,#app .layout.sc .side{transition:none!important}
 #app .layout.sc>.main>.mhead>.oksb,#app .layout.sc .oksb{transition:none!important}
+
+/* DGBC-groen voor knoppen, zoekknop, vinkjes en tags (09-12-2026, voorbeelden van de DGBC-site) */
+:root{--dgbc:#448072;--dgbc-rand:#dcd8d1;--dgbc-tag:#dcd8d1}
+/* startscherm: Start groen met pijl, Wat doet deze tool? wit met groene tekst en dunne rand */
+#cover .cv-b{border-radius:10px}
+#cover .cv-b.pri{background:var(--dgbc);border-color:var(--dgbc);color:#fff}
+#cover .cv-b.sec{background:#fff;border:1px solid var(--dgbc-rand);color:var(--dgbc)}
+#cover .cv-b.sec:hover{background:#fff;border-color:var(--dgbc)}
+/* Uitleg-venster: zelfde knoppen */
+.ul-b{display:inline-flex;align-items:center;gap:12px;border-radius:10px;padding:11px 18px;background:#fff;border:1px solid var(--dgbc-rand);color:var(--dgbc)}
+.ul-b:hover{background:#fff;border-color:var(--dgbc)}
+.ul-b.pri{background:var(--dgbc);border-color:var(--dgbc);color:#fff}
+.ul-b.pri:hover{background:var(--dgbc);filter:brightness(.95)}
+.ul-b svg{width:15px;height:15px;flex:none;transition:transform .15s}.ul-b:hover svg{transform:translate(2px,-2px)}
+/* zoekknop */
+#app .ss-go{background:var(--dgbc)}
+/* vinkjes */
+#app .ck .bx,#app .fi .bx{border-color:var(--dgbc-rand)}
+#app .ck[aria-pressed="true"] .bx,#app .fi[aria-pressed="true"] .bx{background:var(--dgbc);border-color:var(--dgbc)}
+/* tags (Toepasbaarheid en andere zonder functiekleur): dunne rand, gekozen = zachtgrijs vlak */
+#app .pill:not([class*="f-"]){background:transparent;border:1px solid var(--dgbc-rand);color:var(--text);border-radius:8px}
+#app .pill:not([class*="f-"]):hover{border-color:#bdb6ab}
+#app .pill:not([class*="f-"]).on{background:var(--dgbc-tag);border-color:var(--dgbc-tag);color:var(--text)}
+/* knoppen zoals op dgbc.nl ("De berekening achter Paris Proof"): ruim, medium letter, pijl op afstand (09-12-2026) */
+#cover .cv-b{font:500 17px/1.2 var(--sans);padding:21px 34px;gap:28px;border-radius:8px}
+#cover .cv-b svg{width:17px;height:17px}
+.ul-b{font:500 14px/1.2 var(--sans);padding:13px 22px;gap:20px;border-radius:8px}

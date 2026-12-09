@@ -83,7 +83,7 @@ function uitleg(){
     body=`<h3>${esc(it[l][0])}</h3>${T.p.map(x=>`<p>${esc(x)}</p>`).join('')}
       ${T.ol?`<ol>${T.ol.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
       ${T.note?`<p class="ul-note">${esc(T.note)}</p>`:''}
-      <div class="ul-act">${T.more?`<button type="button" class="ul-b" data-uinfo="1">${esc(T.more)}</button>`:''}${utab!==cur?`<button type="button" class="ul-b pri" data-ugo="${utab}">${esc(u.goto)}</button>`:''}</div>`;
+      <div class="ul-act">${T.more?`<button type="button" class="ul-b" data-uinfo="1">${esc(T.more)}</button>`:''}${utab!==cur?`<button type="button" class="ul-b pri" data-ugo="${utab}">${esc(u.goto)}<svg viewBox="17 11 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 27.6Q27 23.4 34 14.3M25.4 15.1C28.4 14.6 31.3 14.3 34.3 14.1C34.2 17.1 34 19.9 33.7 22.8"/></svg></button>`:''}</div>`;
   }
   dlg.setAttribute('aria-label',U.h);
   const st=dlg.querySelector('.uld-c')?dlg.querySelector('.uld-c').scrollTop:0;
