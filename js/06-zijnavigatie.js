@@ -168,7 +168,7 @@ window.CKI_ILL=ill; // ook voor de simulatie op het startscherm
 const cmin=false; // tabs zijn niet meer in- of uitklapbaar
 const CARDCSS=`.sc-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,3fr) minmax(0,.75fr);gap:14px;margin:0 0 16px;align-items:stretch;position:relative;z-index:20}
 .sc-card{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:10px;padding:6px 14px 6px 10px;cursor:pointer;text-align:left;font-family:Poppins,sans-serif;color:#252422;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
-.sc-grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:12px;background:#f6f3ec}
+.sc-grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:12px;background:none}
 .sc-grp .sc-card{min-height:44px;padding:4px 10px 4px 6px;gap:6px}
 .sc-grp .sc-card svg{width:36px;height:28px}
 .sc-grp .sc-card b{font-size:12px}
@@ -249,7 +249,7 @@ function renderTB(){
   const l=lang(), u=N.ui[l], logos=document.querySelector('.head .logos');
   // logo's linken naar de organisaties (nieuw tabblad); de titel CKI Studio brengt je naar het startscherm (09-12-2026)
   rail.innerHTML=`<div class="tb-home">${logos?logos.innerHTML:''}</div>
-    <h1 class="tb-title" id="tb-title"></h1>
+    <div class="tb-mid"><h1 class="tb-title" id="tb-title"></h1><span class="tb-prj" id="tb-prj"></span></div>
     <span class="rl-sp"></span>
     <div class="rl-ut">
       <button type="button" class="rl-u tb-ul tb-vw" data-r="verant" title="${esc(u.verant)}" aria-haspopup="dialog">${ic('verant',19)}<span>${esc(u.verant)}</span></button>
@@ -258,8 +258,39 @@ function renderTB(){
       <span class="tb-lw"><button type="button" class="tb-lang" data-ltog aria-haspopup="true" aria-expanded="false" title="${esc(u.lang)}">${l==='en'?'English':'Nederlands'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <span class="tb-lm" role="menu" hidden>${[['nl','Nederlands'],['en','English']].map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" ${k===l?'data-lclose':'data-r="lang"'}>${n}</button>`).join('')}</span></span>`}
     </div>`;
-  setTitle(); placeOkTools(); placeCards();
+  setTitle(); renderPrj(); placeOkTools(); placeCards();
 }
+// Projectmenu naast de titel (09-12-2026): naam van het project en opslaan, openen, downloaden en nieuw project,
+// voor alle tabs. De gegevens zitten in het Evaluatiekader (04, window.EV); Mijn selectie in het Ontwerpkader (02, window.OK).
+let prjOpen=false, prjAsk=false;
+const PCHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function prjName(){ const u=N.ui[lang()]; return (window.EV&&EV.pname&&EV.pname())||u.prjNoName; }
+function renderPrj(){ const w=$('tb-prj'); if(!w) return; const u=N.ui[lang()], nm=(window.EV&&EV.pname&&EV.pname())||'', sel=window.OK&&OK.cart?OK.cart().length:0;
+  const it=(k,a,b,x='')=>`<button type="button" role="menuitem" data-pa="${k}"${x}>${esc(a)}<small>${esc(b)}</small></button>`;
+  w.innerHTML=`<span class="tb-sl" aria-hidden="true">/</span><span class="tb-pw"><button type="button" class="tb-pb" data-prj aria-haspopup="true" aria-expanded="${prjOpen}" title="${esc(nm||u.prjNoName)}"><span>${esc(u.prj)}</span>${PCHEV}</button>
+    <div class="tb-pm" role="menu"${prjOpen?'':' hidden'}>
+      <label class="tb-pn"><span>${esc(u.prj)}</span><input type="text" data-prjname maxlength="60" autocomplete="off" value="${esc(nm)}" placeholder="${esc(u.prjPh)}"></label>
+      ${it('json',u.prjSave,u.prjSaveS)}${it('open',u.prjOpen,u.prjOpenS)}
+      <div class="tb-ph">${esc(u.prjDl)}</div>
+      ${it('csv',u.prjCsv,u.prjCsvS)}${it('mki',u.prjMki,u.prjMkiS)}${it('png',u.prjPng,u.prjPngS)}${it('pdf',u.prjPdf,sel?u.prjPdfS:u.prjPdfNo,sel?'':' disabled')}
+      <hr>
+      ${prjAsk?`<div class="tb-pask" role="alertdialog"><b>${esc(u.prjNewT)}</b><span>${esc(u.prjNewP)}</span><div><button type="button" class="cbtn" data-pa="no">${esc(u.prjNo)}</button><button type="button" class="cbtn pri warn" data-pa="go">${esc(u.prjNewGo)}</button></div></div>`:it('new',u.prjNew,u.prjNewS)}
+    </div></span>`; }
+function prjSet(o){ prjOpen=o; if(!o) prjAsk=false; renderPrj(); if(o) $('tb-prj')?.querySelector('[data-prjname]')?.focus(); }
+rail.addEventListener('click',e=>{ const w=e.target.closest('#tb-prj'); if(!w) return;
+  if(e.target.closest('[data-prj]')){ prjSet(!prjOpen); return; }
+  const b=e.target.closest('[data-pa]'); if(!b||b.disabled) return; const k=b.dataset.pa;
+  if(k==='new'){ prjAsk=true; renderPrj(); $('tb-prj')?.querySelector('[data-pa="no"]')?.focus(); return; }
+  if(k==='no'){ prjAsk=false; renderPrj(); return; }
+  if(k==='go'){ prjSet(false); if(window.EV&&EV.act) EV.act('new'); return; }
+  if(k==='pdf'){ prjSet(false); if(window.OK&&OK.pdf) OK.pdf(); return; }
+  prjSet(false); if(window.EV&&EV.act) EV.act(k); });
+rail.addEventListener('input',e=>{ const i=e.target.closest('[data-prjname]'); if(!i) return; if(window.EV&&EV.setPname) EV.setPname(i.value); });
+rail.addEventListener('keydown',e=>{ if(e.target.closest('[data-prjname]')&&e.key==='Enter'){ prjSet(false); $('tb-prj')?.querySelector('[data-prj]')?.focus(); } });
+document.addEventListener('pointerdown',e=>{ if(prjOpen&&!e.composedPath().some(x=>x.id==='tb-prj')) prjSet(false); },true);
+document.addEventListener('keydown',e=>{ if(prjOpen&&e.key==='Escape'){ prjSet(false); $('tb-prj')?.querySelector('[data-prj]')?.focus(); } });
+// naam of selectie veranderd in een ander onderdeel: label bijwerken (niet tijdens typen in het menu)
+document.addEventListener('cki-project',()=>{ const i=$('tb-prj')?.querySelector('[data-prjname]'); if(i&&document.activeElement===i) return; renderPrj(); });
 // titel in de bovenbalk: altijd dezelfde, voor alle onderdelen
 function setTitle(){ const t=$('tb-title'); if(!t) return; const h=`<button type="button" class="tb-tbtn" data-r="home" title="${esc(N.ui[lang()].home)}"><span class="ckis"><b>CKI</b> <i>Studio</i></span></button><sup class="ckiv" data-fh="ver" tabindex="0">v1</sup>`; if(t.innerHTML!==h) t.innerHTML=h; }
 if(TB()){
@@ -365,6 +396,9 @@ function showHint(){
     h.classList.remove('on'); setTimeout(()=>h.remove(),200);
     if(onHint) setTimeout(openUitleg,0); };
   document.addEventListener('pointerdown',off,true); addEventListener('resize',place);
+  // verdwijnt ook vanzelf na 6 seconden of bij scrollen, zodat hij niet over knoppen blijft liggen (09-12-2026)
+  const tm=setTimeout(()=>{ if(h.isConnected) off(); },6000);
+  addEventListener('scroll',()=>{ clearTimeout(tm); if(h.isConnected) off(); },{once:true,passive:true});
 }
 // tonen zodra het startscherm sluit (of meteen, als dat al dicht is)
 new MutationObserver(()=>{ if(!document.body.classList.contains('cv-open')) setTimeout(showHint,350); }).observe(document.body,{attributes:true,attributeFilter:['class']});
