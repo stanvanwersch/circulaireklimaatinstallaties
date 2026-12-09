@@ -458,9 +458,10 @@ body.cart-open{overflow:hidden}
 }
 #printv{display:none}
 .pvdoc{width:680px;background:#fff;color:var(--text);font-family:var(--sans);font-size:10pt;line-height:1.5}
-.pvdoc .pv-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.pvdoc .pv-name{font-size:10pt;font-weight:600;color:var(--text2);text-align:center;white-space:nowrap}
-.pvdoc .pv-logos{display:flex;gap:14px;align-items:center;justify-content:flex-end}
+.pvdoc .pv-top{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.pvdoc .pv-top>span:empty{display:none}
+.pvdoc .pv-name{font-size:10pt;font-weight:600;color:var(--text2);text-align:left;white-space:nowrap;min-width:0}
+.pvdoc .pv-logos{display:flex;gap:14px;align-items:center;justify-content:flex-end;flex:none}
 .pvdoc .pv-logos img{height:24px;width:auto}
 .pvdoc .pv-hero{background:#f6f3ec;border-radius:12px;padding:18px 22px;margin-bottom:22px}
 .pvdoc .pv-date{font-size:9pt;color:var(--accent);font-weight:500}
