@@ -510,3 +510,6 @@ input[type="checkbox"]:focus-visible{outline:2px solid var(--dgbc);outline-offse
   .tb-sl{display:none}
   .tb-pm{left:0;transform:none;width:min(300px,calc(100vw - 24px))}
 }
+/* v1-label hoger: in de bovenbalk is de titel een flex-rij (vertical-align werkt daar niet), dus verschuiven (10-12-2026) */
+#tb-title .ckiv{position:relative;top:-1.4em;margin-left:-8px}
+.cv-h .ckiv{position:relative;top:-.45em}
