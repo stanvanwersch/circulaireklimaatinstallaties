@@ -115,7 +115,7 @@ const refreshPages=()=>{ PAGES.forEach(x=>{ if(!$('sec-'+x).hidden) page(x); });
 rail.addEventListener('click',e=>{
   const b=e.target.closest('[data-r]'); if(!b) return; const r=b.dataset.r;
   if(r==='fold'){ setMini(!mini); return; }
-  if(r==='home'){ const h=document.querySelector('#tsw [data-tool="home"]'); if(h) h.click(); else if(window.OK&&OK.home) OK.home(); return; }
+  if(r==='home'){ if(window.CKI_HOME) CKI_HOME(); return; }   // startscherm (home() in 05-script.js)
   if(r==='lang'){ $('lang').click(); render(); refreshPages(); return; }
   if(r==='uitleg'){ openUitleg(); return; }
   if(r==='verant'){ openUitleg('vw'); return; }   // 08-12-2026: Verantwoording opent het Uitleg-venster op die tab
@@ -247,7 +247,8 @@ function placeEvTools(){
 }
 function renderTB(){
   const l=lang(), u=N.ui[l], logos=document.querySelector('.head .logos');
-  rail.innerHTML=`<button type="button" class="tb-home" data-r="home" title="${esc(u.home)}">${logos?logos.innerHTML.replace(/<a /g,'<span ').replace(/<\/a>/g,'</span>'):''}</button>
+  // logo's linken naar de organisaties (nieuw tabblad); de titel CKI Studio brengt je naar het startscherm (09-12-2026)
+  rail.innerHTML=`<div class="tb-home">${logos?logos.innerHTML:''}</div>
     <h1 class="tb-title" id="tb-title"></h1>
     <span class="rl-sp"></span>
     <div class="rl-ut">
@@ -260,7 +261,7 @@ function renderTB(){
   setTitle(); placeOkTools(); placeCards();
 }
 // titel in de bovenbalk: altijd dezelfde, voor alle onderdelen
-function setTitle(){ const t=$('tb-title'); if(!t) return; const h=`<span class="ckis"><b>CKI</b> <i>Studio</i><sup class="ckiv" data-fh="ver" tabindex="0">v1</sup></span>`; if(t.innerHTML!==h) t.innerHTML=h; }
+function setTitle(){ const t=$('tb-title'); if(!t) return; const h=`<button type="button" class="tb-tbtn" data-r="home" title="${esc(N.ui[lang()].home)}"><span class="ckis"><b>CKI</b> <i>Studio</i></span></button><sup class="ckiv" data-fh="ver" tabindex="0">v1</sup>`; if(t.innerHTML!==h) t.innerHTML=h; }
 if(TB()){
   const st=document.createElement('style'); st.textContent=CARDCSS; document.head.appendChild(st);
   const R=EVR(); if(R){ const s2=document.createElement('style'); s2.textContent=CARDCSS+`#seg{display:none!important}

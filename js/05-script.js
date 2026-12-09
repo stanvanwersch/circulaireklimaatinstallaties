@@ -35,6 +35,7 @@ function simGo(n){ simT.forEach(clearTimeout); simT=[]; const el=$('cv-sim'); if
   el.querySelectorAll('.st').forEach(b=>b.classList.toggle('on',+b.dataset.i===i)); el.querySelectorAll('.ss').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||$('cover').hidden) return;
   simT.push(setTimeout(()=>simGo((n+1)%4),SIMD[i])); }
+window.CKI_HOME=()=>home();   // voor de titel in de bovenbalk (06)
 function home(){ $('cover').hidden=false; document.body.classList.add('cv-open'); paintCover(); $('cover').scrollTop=0; document.title='CKI Studio'; }
 // Via UH.show (niet de lokale show), zodat de navigatie weet welk onderdeel open staat en de tabs daar komen.
 function enter(t){ simT.forEach(clearTimeout); $('cover').hidden=true; document.body.classList.remove('cv-open'); window.UH.show(t); window.scrollTo(0,0); }

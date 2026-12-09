@@ -451,3 +451,8 @@ body.has-rail.has-tb{padding:0 28px 28px}
 #cover .cv-b{font:500 17px/1.2 var(--sans);padding:21px 34px;gap:28px;border-radius:8px}
 #cover .cv-b svg{width:17px;height:17px}
 .ul-b{font:500 14px/1.2 var(--sans);padding:13px 22px;gap:20px;border-radius:8px}
+/* logo's in de bovenbalk zijn links naar de organisaties; de titel is de knop naar het startscherm (09-12-2026) */
+.has-tb .tb-home{cursor:default}
+.has-tb .tb-home a{display:block;line-height:0;border-radius:4px}
+.has-tb .tb-home a:focus-visible{outline:2px solid var(--dgbc,#448072);outline-offset:3px}
+.has-tb .tb-tbtn{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;line-height:inherit}
