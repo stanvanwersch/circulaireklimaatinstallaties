@@ -1361,3 +1361,110 @@ input[type="checkbox"]:focus-visible{outline:2px solid var(--dgbc,#448072);outli
 .term:hover .tpop,.term:focus-within .tpop{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s}
 .tgo{align-self:flex-end;display:inline-flex;align-items:center;gap:20px;margin-top:6px;border:0;background:none;padding:4px 0;font:600 14px/1.2 var(--display,Poppins,sans-serif);color:var(--text);cursor:pointer}
 .tgo:hover{text-decoration:underline}
+/* herstel 09-12-2026: kolom NMD-kaarten niet afkappen op de hoogte van het werkvlak */
+.layout.mi3>.side{height:auto!important;max-height:none!important;overflow:visible!important}
+/* Huidige installaties: geen lijn om de tabel; kolom interventies en de knop overlappen niet (09-12-2026) */
+.bistage .tw{border:0;border-radius:0}
+.bistage table.biov{table-layout:auto}
+.bistage .biov th.okh,.bistage .biov td.okc{width:1%;white-space:nowrap;padding-right:12px}
+.bistage .biov th.ac,.bistage .biov td.ac{width:1%;white-space:nowrap}
+/* Huidige installaties: vier losse tabellen (een per functie) in de opmaak van de tabel bij Interventies (09-12-2026) */
+.bistage .bfgs{display:flex;flex-direction:column;gap:14px}
+.bistage .bfgw{border:1px solid #e4dfd6;border-radius:8px;overflow:auto;background:#fff}
+.bistage table.bft{table-layout:fixed;width:100%;min-width:720px;border-collapse:collapse;border:0;margin:0}
+.bistage .bft col{display:table-column}.bistage .bft col.bk1{width:184px}.bistage .bft col.bk2{width:17%}.bistage .bft col.bk3{width:21%}.bistage .bft col.bk4{width:17%}.bistage .bft col.bk6{width:52px}
+.bistage .bft th,.bistage .bft td{width:auto!important}
+.bistage .bft thead th{background:#fdf3ee;border:0;border-bottom:1px solid rgba(235,94,40,.28);padding:10px 14px;font-size:11.5px;font-weight:600;color:#4f4b45;white-space:nowrap;text-align:left}
+.bistage .bft tbody tr>*{border:0;border-bottom:1px solid #e4dfd6;border-right:1px solid #e4dfd6}
+.bistage .bft tbody tr>*:last-child{border-right:0}
+.bistage .bft tbody tr:last-child>*,.bistage .bft th.fgl{border-bottom:0}
+.bistage .bft th.fgl{vertical-align:top;text-align:left;padding:12px 14px;background:#fff;font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap}
+.bistage .bft th.fgl .gd{margin-right:8px}
+.bistage .bft td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bistage .bft td.okc{overflow:visible}
+.bistage .bft tr.bo:hover th.fgl{background:#fff}
+.bistage .bfgs>.tw{margin:0}
+/* knop met het aantal interventies in het paneel: groen, zoals de andere hoofdknoppen (09-12-2026) */
+.okl.big{background:#448072;border-color:#448072;color:#fff}
+.okl.big:hover{background:#3a6e62;border-color:#3a6e62}
+/* Huidige installaties: smal (paneel open of klein scherm): functie in de kopregel, geen aparte functiekolom */
+.bistage .bfgs{container-type:inline-size}
+.bistage .bft caption.fcap{display:none}
+@container (max-width:760px){
+  .bistage table.bft{min-width:0}
+  .bistage .bft caption.fcap{display:table-caption;caption-side:top;text-align:left;padding:11px 12px;font-size:13px;font-weight:600;color:var(--text);background:#fff;border-bottom:1px solid #e4dfd6}
+  .bistage .bft caption.fcap .gd{margin-right:8px}
+  .bistage .bft col.bk1{width:0}
+  .bistage .bft th.fgh,.bistage .bft th.fgl{width:0!important;padding:0!important;font-size:0;border:0!important;overflow:hidden}
+  .bistage .bft th.fgl *{display:none}
+  .bistage .bft col.bk2{width:25%}.bistage .bft col.bk3{width:25%}.bistage .bft col.bk4{width:auto}.bistage .bft col.bk5{width:112px}.bistage .bft col.bk6{width:44px}
+  .bistage .bft thead th:nth-child(4),.bistage .bft thead th:nth-child(5){font-size:0}
+  .bistage .bft thead th:nth-child(4)::after{content:"Levensduur";font-size:11.5px}
+  .bistage .bft thead th:nth-child(5)::after{content:"Interventies";font-size:11.5px}
+  .bistage .bft thead th,.bistage .bft td{padding-left:10px;padding-right:8px}
+}
+/* Milieu-indicatie: filterkolom zoals bij Huidige installaties (09-12-2026) */
+.miside3 .bfp{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+.miside3 .bfp .pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;font-size:13px}
+.miside3 .bfp .pill i{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.miside3 .bvw button{height:32px}
+.miside3 .mprgs h3{margin-bottom:4px}
+.mprg{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-top:1px solid var(--border2)}
+.mprg:first-of-type{border-top:0}
+.mprg>span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--text)}
+.mprg>span i{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.mprg small{font-size:12px;color:var(--text2);padding-left:15px}
+.mprg .lnk{align-self:flex-start;margin:2px 0 0 15px;font-size:12px}
+.mistage .mch+.tls{margin:-6px 0 12px}
+/* uitklapbare installatie in de conceptkolom */
+.mib{display:grid;grid-template-columns:minmax(0,1fr) auto auto 14px;align-items:center;gap:8px;width:100%;border:0;border-radius:6px;background:none;padding:6px 6px;margin:0 -6px;text-align:left;font:inherit;color:var(--text);cursor:pointer;box-sizing:content-box}
+.mib:hover,.mib.open{background:#f6f3ec}
+.mib .cv{transition:transform .15s;color:var(--text3,#8a837a)}
+.mib.open .cv{transform:rotate(180deg)}
+.mib em{font-style:normal;font-size:12px;color:var(--text3,#8a837a)}
+.mib em.q{color:var(--accent)}
+.mexp{margin:6px 0 10px;padding:12px;border-radius:8px;background:#fbf9f4}
+.mexp .mph h3{font-size:14px;margin:0}
+.mexp .mph p{font-size:12px;margin:2px 0 8px;color:var(--text2)}
+/* Milieu-indicatie: NMD-kaart kiezen in het paneel rechts, zoals bij Interventies (09-12-2026) */
+.mistage .pop.mipop{overflow:visible;background:#fff;border-left:1px solid var(--border);padding:0}
+.mipin{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;padding:20px 20px 24px;box-sizing:border-box}
+.mistage.po .pgrip{top:clamp(140px,40vh,320px)}
+.mistage.po:not(.pc) .mcards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mipoph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.mipoph span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--text2)}
+.mipoph span i{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.mipx{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border2);border-radius:8px;background:#fff;color:var(--text2);cursor:pointer}
+.mipx:hover{color:var(--text);border-color:#bdb6ab}
+.mipin .mph h3{margin:0;font-size:20px}
+.mipin .mph p{margin:2px 0 12px;font-size:12.5px;color:var(--text2)}
+.mib .cv{transform:none}
+.mib.open{background:#f6f3ec}
+/* gekozen concept: zachte achtergrond zoals het filtervak, afgeronde hoeken */
+.mcard.on{background:#f6f3ec;border-radius:16px}
+.mcard{border-radius:16px}
+/* kop met de legenda rechtsboven */
+.mchw{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 12px}
+.mchw .mch{margin:0 0 4px}
+.mchw .tls{margin:0}
+.mchw .mleg{margin:0;flex:none;justify-content:flex-end}
+/* tijdlijn inklapbaar */
+.mtlw{margin:0 0 18px;padding:0 0 4px;border-bottom:1px solid var(--border)}
+.mtlw.open{padding-bottom:0}
+.mtlw .mtl2{border-bottom:0;margin:0;padding-top:4px}
+.mtlw .tlc>h3{display:none}
+.mtlw.open .mchr .cv{transform:rotate(180deg)}
+.mipin .npick .ncl{max-height:none;overflow:visible}
+.mipin{overflow-wrap:anywhere}
+.mchw{flex-wrap:wrap}
+.mchw>div:first-child{flex:1 1 320px;min-width:0}
+.mistage.po:not(.pc) .mchw .mleg{justify-content:flex-start}
+/* tijdlijn dicht: alleen de kop met de knop, zonder uitleg en zonder lijn eronder (09-12-2026) */
+.mtlw:not(.open){border-bottom:0;padding-bottom:0;margin-bottom:22px}
+.mtlw:not(.open) .mchb{align-items:center}
+/* knop Toon tijdlijn naast Hoe werkt dit? (09-12-2026) */
+.mtbs{display:inline-flex;gap:8px;align-items:center}
+.mtlb .cv{width:12px;height:12px;transition:transform .15s}
+.mtlb[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.mtlw.open{margin:0 0 18px;padding:0 0 4px;border-bottom:1px solid var(--border)}
+.mtlw>.tls{margin:0 0 4px}
