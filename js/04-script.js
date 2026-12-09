@@ -64,7 +64,7 @@ const T={
   bname:'Naam gebouw',bnamePh:'Bijv. Kantoor Stationsplein',btype:'Type gebouw',BT:{app:'Meergezinswoning',rij:'Eensgezinswoning',kan:'Kantoor'},bside:'Gebouw',bfold:'Gebouw inklappen',
   popSb:'Vink een of meer opties aan en vul direct de resterende levensduur in.',biHave:'In het gebouw',biNone:'Nog niets toegevoegd.',biAdd:'Installatie toevoegen',bnPick:'Kies een installatie',biAddP:'Maatregel toevoegen',biPickP:'Kies de maatregel.',biPick:'Kies het type. Zit er al een van hetzelfde type in het gebouw, dan komt er een bij.',biN:n=>n+' aanwezig',biRem:'Resterende levensduur',popSc:'Vink een of meer opties aan en vul direct de levensduur in.',
   mi:{name:'Milieu-indicatie',noCard:'Nog geen kaart',stays:'Blijft aanwezig',collapse:'Inklappen',card:'NMD-kaart',
-   zRel:n=>'Passend: '+n,zHvac:'Klimaatinstallaties',zAll:'Alle NMD-kaarten',zoomL:'Zoom in of uit',
+   zRel:n=>'Passend: '+n,zHvac:'Klimaatinstallaties',zAll:'Alle installatiekaarten',zoomL:'Zoom in of uit',
    noRel:n=>'Er zijn geen NMD-kaarten specifiek voor ‘'+n+'’. Hieronder een bredere selectie; zoom verder uit voor meer kaarten.',
    pickH:'Kies een NMD-kaart',warnList:'Nog niet compleet:',fold:'Inklappen',unfold:'Uitklappen',
    noteEb:'Let op',noteT:'Kijk verder dan alleen de MKI',
@@ -139,7 +139,7 @@ const T={
   bname:'Building name',bnamePh:'E.g. Station Square office',btype:'Building type',BT:{app:'Multi-family home',rij:'Single-family home',kan:'Office'},bside:'Building',bfold:'Collapse building',
   popSb:'Tick one or more options and enter the remaining lifespan right away.',biHave:'In the building',biNone:'Nothing added yet.',biAdd:'Add installation',bnPick:'Choose an installation',biAddP:'Add measure',biPickP:'Choose the measure.',biPick:'Choose the type. If the building already has one of the same type, another one is added.',biN:n=>n+' existing',biRem:'Remaining lifespan',popSc:'Tick one or more options and enter the lifespan right away.',
   mi:{name:'Environmental impact estimate',noCard:'No card yet',stays:'Stays in place',collapse:'Collapse',card:'NMD card',
-   zRel:n=>'Matching: '+n,zHvac:'HVAC installations',zAll:'All NMD cards',zoomL:'Zoom in or out',
+   zRel:n=>'Matching: '+n,zHvac:'HVAC installations',zAll:'All installation cards',zoomL:'Zoom in or out',
    noRel:n=>'There are no NMD cards specific to ‘'+n+'’. Below is a broader selection; zoom out further for more cards.',
    pickH:'Choose an NMD card',warnList:'Not complete yet:',fold:'Collapse',unfold:'Expand',
    noteEb:'Note',noteT:'Look beyond the MKI alone',
@@ -259,7 +259,7 @@ const KEY='chvac-eval-v1';
 const valid=p=>p&&Array.isArray(p.concepts)&&p.concepts.length&&p.concepts.every(c=>Array.isArray(c.s)&&c.s.length===N)&&Array.isArray(p.inv);
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r){ if(valid(r.P)) S.P=r.P; if(r.lang==='en'&&window.TAALKEUZE!==false)S.lang='en'; if(Array.isArray(r.cats)) r.cats.filter(k=>CATS.includes(k)).forEach(k=>S.cats.add(k)); if(r.view==='table')S.view='table'; if(r.sideMin)S.sideMin=true; if(r.miMin)S.miMin=true; if(r.biMin)S.biMin=true; if(r.miTot)S.miTot=true; if(r.miPW)S.miPW=+r.miPW; if(r.miTL)S.miTL=true; if(Array.isArray(r.miFs)) S.miFs=r.miFs; if(r.ejMin)S.ejMin=true; if(FN.includes(r.fn))S.fn=r.fn; }}catch(e){}
 norm(S.P);
-let saveT=0; const save=()=>{clearTimeout(saveT); saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({fn:S.fn,ejMin:!!S.ejMin,sideMin:S.sideMin,miMin:!!S.miMin,biMin:!!S.biMin,miTot:!!S.miTot,miPW:S.miPW||0,miTL:!!S.miTL,miFs:miFs(),biFs:bifs(),lang:S.lang,view:S.view,cats:[...S.cats],P:S.P}));}catch(e){}},250);};
+let saveT=0; const save=()=>{clearTimeout(saveT); saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({fn:S.fn,ejMin:!!S.ejMin,sideMin:S.sideMin,miMin:!!S.miMin,biMin:!!S.biMin,miTot:!!S.miTot,miPW:S.miPW||0,miTL:!!S.miTL,biFs:bifs(),lang:S.lang,view:S.view,cats:[...S.cats],P:S.P}));}catch(e){}},250);};
 const L=()=>T[S.lang], P=()=>S.P;
 const C=i=>COLORS[i%COLORS.length];
 const lbl=a=>(S.lang==='nl'?a.nl:a.en).replace('-|','-').replace('|',' ');
@@ -671,7 +671,7 @@ function evtsOf(e,lo){ const m=miOf(e); if(m.st!=='ok'||!(m.rN>0)) return []; co
 const wiKey=(ci,e)=>ci+'|'+e.id;
 // Filter Milieu-indicatie (09-12-2026): welke functies en concepten je ziet. Alleen weergave, de berekening blijft gelijk.
 const MIF=['p','h','c','v'];
-function miFs(){ if(!Array.isArray(S.miFs)||!S.miFs.length) S.miFs=[...MIF]; return MIF.filter(f=>S.miFs.includes(f)); }
+function miFs(){ return MIF; }   // 09-12-2026 (Stan): geen functiefilter meer, alles uit de concepten telt mee
 const miFOK=e=>miFs().includes(partOf(e).k==='p'?'p':partOf(e).f);
 const miVis=i=>!(S.miHide&&S.miHide.has(i));
 function cEvts(c,ci,wi){ return (c.inst||[]).filter(miFOK).flatMap(e=>evtsOf(e,wi&&S.miLife?S.miLife[wiKey(ci,e)]:0)).sort((a,b)=>a.y-b.y); }
@@ -856,7 +856,6 @@ function renderMI(){
   const aside=`<aside class="side biside2 miside3"><div class="sideh"><h2>${t.bxF}</h2><button type="button" class="sfold" data-misd="1" title="${esc(t.foldS)}" aria-label="${esc(t.foldS)}" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
     <div class="bsg"><h3>${m.vwH}</h3><div class="bvw" role="group" aria-label="${esc(m.vwH)}"><button type="button" data-mitot="0" aria-pressed="${!TOT}" class="${TOT?'':'on'}"><span>${m.vwY}</span></button><button type="button" data-mitot="1" aria-pressed="${TOT}" class="${TOT?'on':''}"><span>${m.vwT}</span></button></div></div>
     <div class="bsg"><h3>${m.csH}</h3><div class="pills bfp">${p.concepts.map((x,i)=>pillB('mihide',i,`<i></i>${esc(cTitle(i))}`,miVis(i),` style="--cc:${C(i)}"`)).join('')}</div></div>
-    <div class="bsg"><h3>${m.fsH}</h3><div class="pills bfp">${MIF.map(f=>pillB('mif',f,esc(f==='p'?t.pas:t.fnL[f]),miFs().includes(f))).join('')}</div></div>
     <div class="bsg"><h3>${m.hzH}</h3><div class="pills bfp">${[20,30,35,50].map(v=>pillB('hz',v,v+' '+t.years,+p.horizon===v)).join('')}</div></div>
     ${prg?`<div class="bsg mprgs"><h3>${m.prgH}</h3>${prg}</div>`:''}</aside>`;
   pg.innerHTML=`<div class="layout milay mi3${S.miMin?' sc':''}">${aside}<div class="main"><div class="mhead"><button type="button" class="cartb oksb" data-misd="0" aria-expanded="false"><span>${t.bxF}</span></button></div>
