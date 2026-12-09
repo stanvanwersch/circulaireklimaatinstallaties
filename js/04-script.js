@@ -901,7 +901,7 @@ const KW=[
  ['reuse','disassembl','detachable','dismantl','take-back','standardi'],
  ['energy','insulat','heat recovery','efficien','airtight'],
  ['robust','wear','failure','lifespan','premature'],
- ['disassembl','detachable','dismantl','compression connection','dry underfloor'],
+ ['disassembl','detachable','dismantl','compression connection','dry underfloor','dry-built underfloor'],
  ['modul','standardi','cascade','adaptive','adaptable'],
  ['critical raw','permanent magnet','three-phase','local control'],
  ['transport','take-back'],
