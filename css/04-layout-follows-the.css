@@ -1513,3 +1513,7 @@ input[type="checkbox"]:focus-visible{outline:2px solid var(--dgbc,#448072);outli
 /* greep NMD-paneel: twee streepjes zoals bij Interventies; ingeklapt het pijltje */
 .mistage.po:not(.pc) .mgrip .gl{display:block;transform:none}
 .mistage.po:not(.pc) .mgrip .gl+svg{display:none}
+/* niet-gekozen concepten bij MKI gewoon leesbaar (09-12-2026); alleen de achtergrond toont welk concept gekozen is */
+.mcard:not(.on){opacity:1}
+.mcard:not(.on) .mbig{color:var(--text)}
+.mcard:not(.on):hover{background:#faf8f3}
