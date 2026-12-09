@@ -1468,3 +1468,48 @@ input[type="checkbox"]:focus-visible{outline:2px solid var(--dgbc,#448072);outli
 .mtlb[aria-expanded="true"] .cv{transform:rotate(180deg)}
 .mtlw.open{margin:0 0 18px;padding:0 0 4px;border-bottom:1px solid var(--border)}
 .mtlw>.tls{margin:0 0 4px}
+/* Huidige installaties, tabel: het menu klapt open onder het onderdeel (09-12-2026) */
+.bistage .bft tr.bexp>td{padding:0;background:#fbf9f4;border-top:0}
+.bistage .bft tr.bexp>td:hover{background:#fbf9f4}
+.bistage #bipop.bipin{position:static;width:auto;max-width:640px;padding:6px 18px 18px;background:none;border:0;animation:none;overflow:visible}
+.bistage #bipop.bipin .ph{padding:12px 0 6px}
+.bistage #bipop.bipin .ph .px{display:none}
+.bistage #bipop.bipin .pb{padding:0}
+.bistage #bipop.bipin .mdone{justify-content:flex-start}
+.bistage .bft tr.bo.cur>td{border-bottom-color:transparent}
+.bistage .bft tr.bo.cur .apb svg{transform:rotate(90deg)}
+/* NMD-paneel: greep om te slepen (09-12-2026) */
+.mistage.po:not(.pc) .mgrip{cursor:ew-resize;touch-action:none}
+.mistage.rzing,.mistage.rzing *{transition:none!important;user-select:none}
+/* NMD-paneel: greep om te slepen (09-12-2026) */
+.mistage.po:not(.pc) .mgrip{cursor:ew-resize;touch-action:none}
+.mistage.rzing,.mistage.rzing *{transition:none!important;user-select:none}
+/* uitklapmenu onder het onderdeel: één vlak, geen eigen kop (de rij erboven noemt het onderdeel al) */
+.bistage #bipop.bipin{max-width:none;padding:14px 18px 16px}
+.bistage #bipop.bipin .ph{display:none}
+.bistage #bipop.bipin .bihh,.bistage #bipop.bipin .bil,.bistage #bipop.bipin .okbox{max-width:620px}
+.bistage #bipop.bipin .okbox{margin:0 0 14px}
+.bistage #bipop.bipin .mdone{margin-top:12px}
+.bistage .bft tr.bexp>td{border-bottom:1px solid var(--border)}
+/* Huidige installaties: bewerken in de tabel zelf (09-12-2026) */
+.bistage .bft td.rs{padding-top:6px;padding-bottom:6px}
+.bistage .byr{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text2)}
+.bistage .byr input{width:58px;height:30px;box-sizing:border-box;padding:0 8px;border:1px solid var(--border2);border-radius:6px;background:#fff;font:inherit;font-size:13px;color:var(--text);text-align:right}
+.bistage .byr input:focus,.bistage tr.bnew select:focus,.bistage tr.bnew input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.bistage .bxr{display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:6px;background:none;color:var(--text3,#8a837a);cursor:pointer}
+.bistage .bxr:hover{color:var(--accent);border-color:var(--border2);background:#fff}
+.bistage .bft tr.bo{cursor:default}
+.bistage .bft tr.bo:hover>td{background:inherit}
+.bistage .bmis{color:var(--text3,#8a837a);text-decoration:none;font-size:inherit}
+.bistage .bmis:hover{color:var(--accent);text-decoration:underline}
+.bistage tr.baddr>td{padding:8px 12px}
+.bistage .badd{display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;color:var(--accent)}
+.bistage .badd svg{width:12px;height:12px}
+.bistage .badd:hover span{text-decoration:underline}
+.bistage tr.bnew>td{background:#fbf9f4;padding-top:8px;padding-bottom:8px;vertical-align:middle}
+.bistage tr.bnew select,.bistage tr.bnew input[type=text]{width:100%;height:32px;box-sizing:border-box;padding:0 8px;border:1px solid var(--border2);border-radius:6px;background:#fff;font:inherit;font-size:13px;color:var(--text)}
+.bistage tr.bnew input[type=text]{margin-top:6px}
+.bistage tr.bnew .bnadd{height:32px;padding:0 14px}
+/* greep NMD-paneel: twee streepjes zoals bij Interventies; ingeklapt het pijltje */
+.mistage.po:not(.pc) .mgrip .gl{display:block;transform:none}
+.mistage.po:not(.pc) .mgrip .gl+svg{display:none}
