@@ -8,18 +8,18 @@ function paintCover(){ const l=lang(), c=CV[l]||CV.nl;
   if($('cv-info')&&c.info) $('cv-info').innerHTML=c.info.map(([h,p])=>`<div><b>${h}</b><span>${p}</span></div>`).join('');
   simBuild(c);
   const lb=$('cv-lang'); lb.textContent=l==='nl'?'en':'nl'; lb.title=l==='nl'?'English':'Nederlands'; lb.setAttribute('aria-label',lb.title); lb.style.display=window.TAALKEUZE===false?'none':''; }
-// Startscherm: rechts een vlak met een simulatie van de tool. Een nagebootste tool loopt zelf door de vier onderdelen,
+// Startscherm: rechts een vlak met een simulatie van de tool. Een nagebootste tool loopt zelf door drie onderdelen,
 // met echte beelden: bij Interventies komen de interventies een voor een in het 3D-huis. Bij 'minder beweging' blijft één beeld staan.
 let simT=[];
 const SIMD=[4600,7400,4600,4600];
-// Volgorde in de simulatie: eerst Interventies (de kern), dan Huidige installaties, Vergelijken en Milieu-indicatie.
-const SEQ=[1,0,2,3];
+// Volgorde in de simulatie: eerst Interventies (de kern), dan Vergelijken en Milieu-indicatie.
+// Huidige installaties staat wel als tab in de balk, maar de simulatie slaat die stap over (09-12-2026, op verzoek van Stan).
+const TABS=[1,0,2,3], SEQ=[1,2,3];
 function simBuild(c){ const el=$('cv-sim'); if(!el) return; const S=c.sim, cv=window.OK&&OK.cover?OK.cover():null, st=window.OK&&OK.covers?OK.covers():[];
   el.setAttribute('aria-label',S.lbl);
   const pts=cv?Object.entries(cv.pts):[], n=st.length;
   const ok=n?`<div class="sim3">${st.map((u,i)=>`<img src="${u}" alt="" style="--d:${(i?.6+(i-1)*1.4:0).toFixed(1)}s"${i?'':' class="b"'}>`).join('')}${pts.map(([k,[x,y]],j)=>`<span class="cvm" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;--d:${(.75+j*1.4).toFixed(2)}s"><i>+</i><b>${c.fx[k]||k}</b></span>`).join('')}</div>`:(cv?`<div class="sim3"><img class="b" src="${cv.u}" alt=""></div>`:'');
-  el.innerHTML=`<div class="sw"><div class="sbar">${SEQ.map(i=>{ const t=S.tabs[i], k=['inv','ok','ev','mki'][i]; return `<span class="st k-${k}" data-i="${i}" title="${t}"></span>`; }).join('')}</div><div class="sstage">
-    <div class="ss sbi" data-i="0">${S.bi.map(([k,v,l],j)=>`<div class="sr" style="--d:${(.4+j*.45).toFixed(2)}s"><small>${k}</small><b>${v}</b><em>${l}</em></div>`).join('')}</div>
+  el.innerHTML=`<div class="sw"><div class="sbar">${TABS.map(i=>{ const t=S.tabs[i], k=['inv','ok','ev','mki'][i]; return `<span class="st k-${k}" data-i="${i}" title="${t}"></span>`; }).join('')}</div><div class="sstage">
     <div class="ss sok" data-i="1">${ok}</div>
     <div class="ss sev" data-i="2"><div class="srad">${window.EV?EV.radar():''}</div></div>
     <div class="ss smi" data-i="3">${S.mi.map(([nm,e,w],j)=>`<div class="sm" style="--d:${(.4+j*.35).toFixed(2)}s;--w:${w}%"><span>${nm}</span><i><u></u></i><b>${e}</b></div>`).join('')}</div>
@@ -34,7 +34,7 @@ function simGo(n){ simT.forEach(clearTimeout); simT=[]; const el=$('cv-sim'); if
   simIc();
   el.querySelectorAll('.st').forEach(b=>b.classList.toggle('on',+b.dataset.i===i)); el.querySelectorAll('.ss').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||$('cover').hidden) return;
-  simT.push(setTimeout(()=>simGo((n+1)%4),SIMD[i])); }
+  simT.push(setTimeout(()=>simGo((n+1)%SEQ.length),SIMD[i])); }
 window.CKI_HOME=()=>home();   // voor de titel in de bovenbalk (06)
 function home(){ $('cover').hidden=false; document.body.classList.add('cv-open'); paintCover(); $('cover').scrollTop=0; document.title='CKI Studio'; }
 // Via UH.show (niet de lokale show), zodat de navigatie weet welk onderdeel open staat en de tabs daar komen.
