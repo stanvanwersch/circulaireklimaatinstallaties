@@ -162,3 +162,6 @@ body.cv-open{overflow:hidden}
 /* golf onderaan het startscherm: inhoud blijft erboven, ook op lage schermen */
 .cover{padding-bottom:calc(clamp(80px,11vw,170px) + 16px)}
 .cover .cv-in{position:relative;z-index:1}
+/* beta-knop in het groen, zoals "Wat doet deze tool?" (10-12-2026) */
+.cv-sq{color:#448072;border-color:#dcd8d1}
+button.cv-sq:hover,button.cv-sq[aria-expanded="true"]{background:#fff;border-color:#448072}

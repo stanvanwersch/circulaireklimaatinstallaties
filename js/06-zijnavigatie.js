@@ -93,6 +93,7 @@ function uitleg(){
 }
 // Feedback: venster met het feedbackformulier (Jotform); het formulier laadt pas als je het opent
 const fdlg=document.createElement('dialog'); fdlg.id='fb-dlg'; fdlg.className='uld fbd'; document.body.appendChild(fdlg);
+window.CKI_FB=()=>openFb();   // ook vanuit de beta-toelichting (10-12-2026)
 function openFb(){ const u=N.ui[lang()];
   fdlg.setAttribute('aria-label',u.beta);
   if(!fdlg.querySelector('iframe')) fdlg.innerHTML=`<div class="uld-h"><h2>${esc(u.beta)}</h2><button type="button" class="uld-x" data-fclose="1" aria-label="${esc(u.close)}" title="${esc(u.close)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="fb-intro">${esc(u.fbIntro)}</p><iframe src="${N.fbForm}" title="${esc(u.beta)}" allow="fullscreen" loading="lazy"></iframe>`;
