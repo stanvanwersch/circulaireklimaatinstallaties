@@ -357,7 +357,7 @@ if(TB()){
   let fiT=0;
   const fiShow=b=>{ clearTimeout(fiT); fiT=setTimeout(()=>{ const k=b.dataset.fi||b.dataset.fh, [h,p]=N.filterInfo[lang()][k];
     fiPop.dataset.k=k; fiPop.innerHTML=`<b>${esc(h)}</b><p>${esc(p)}</p>`; fiPop.hidden=false;
-    const r=b.getBoundingClientRect(); fiPop.style.left=Math.max(8,Math.min(innerWidth-300,r.left-(b.dataset.fh?0:8)))+'px'; fiPop.style.top=(r.bottom+8)+'px'; },250); };
+    const r=b.getBoundingClientRect(); fiPop.style.left=Math.max(8,Math.min(innerWidth-300,r.left-(b.dataset.fh?0:8)))+'px'; const hh=fiPop.offsetHeight; fiPop.style.top=((k==='br'||r.bottom+8+hh>innerHeight-8)?Math.max(8,r.top-8-hh):r.bottom+8)+'px'; },250); };
   const fiHide=()=>{ clearTimeout(fiT); fiPop.hidden=true; };
   document.addEventListener('mouseover',e=>{ const b=e.target.closest('[data-fi],[data-fh]'); if(b) fiShow(b); });
   document.addEventListener('mouseout',e=>{ const b=e.target.closest('[data-fi],[data-fh]'); if(b&&!b.contains(e.relatedTarget)) fiHide(); });

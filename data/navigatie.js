@@ -25,7 +25,7 @@ window.CHVAC_NAV = {
     nl: {
       ver: ['Versie 1', 'Dit is een beta-versie. De tool is nog in ontwikkeling: inhoud en werking kunnen veranderen. Bij Uitleg lees je meer over het doel en de werking.'],
       u: ['Gebruiker', 'Kies voor wie je kijkt: architecten, installatieadviseurs, installateurs, installatiefabrikanten of vastgoedeigenaren. Je ziet dan de interventies die voor die groep het meest relevant zijn.'],
-      b: ['Toepasbaarheid', 'Woningbouw en utiliteitsbouw (kantoren) hebben deels andere interventies. Kies het gebouwtype dat bij jouw project past.'],
+      b: ['Type gebouw', 'Woningbouw en utiliteitsbouw (kantoren) hebben deels andere interventies. Kies het type gebouw dat bij jouw project past.'],
       f: ['Functie', 'Kies of je kijkt naar verwarming, koeling of ventilatie. In het 3D-gebouw zie je dan de punten van die installatie.'],
       l: ['Schaalniveau', 'Interventies spelen op verschillende schaalniveaus: de omgeving (I), het gebouw (II), het systeem (III), het product (IV) en de component (V). Hoe hoger het niveau, hoe groter de invloed op het hele ontwerp.'],
       st_reconsider: ['Heroverwegen', 'Heroverweeg of een installatie of product wel nodig is, of dat het op een slimmere en efficiëntere manier kan.'],
@@ -34,12 +34,12 @@ window.CHVAC_NAV = {
       st_repair_off: ['Repareren, reviseren of herfabriceren elders', 'Demonteer installaties, producten of componenten bij de gebouwlocatie en breng of stuur ze terug naar een fabriek om ze daar op te laten knappen.'],
       st_repurpose: ['Herbestemmen', 'Zet installaties, producten of componenten opnieuw in op een andere locatie of voor een ander doeleinde.'],
       rs: ['R-strategieën', 'De R-strategieën zijn oorspronkelijk ontwikkeld door Potting e.a. (2017), in Circulaire economie: innovatie meten in de keten (PBL). In dit model zijn enkele strategieën samengevoegd of weggelaten om het model compact te houden.'],
-      br: ['BREEAM-NL', 'Vink dit aan om bij elke interventie te zien aan welke BREEAM-NL-credits ze kan bijdragen. Klik je op een interventie, dan zie je de credits per schema. Dit is indicatief: of een credit wordt toegekend, bepaalt de assessor.']
+      br: ['BREEAM-NL', 'Vink dit aan om te zien aan welke BREEAM-NL-credits een interventie kan bijdragen. De credits staan als groene labels (zoals ENE 01) onder elke interventie in het paneel rechts, dat opent als je in het 3D-gebouw op een punt klikt. Klik je op een interventie, dan zie je de credits per schema met uitleg; ook in het venster Meer details. Dit is indicatief: of een credit wordt toegekend, bepaalt de assessor.']
     },
     en: {
       ver: ['Version 1', 'This is a beta version. The tool is still in development: content and features may change. See Explanation for more about its purpose and how it works.'],
       u: ['User', 'Choose who you are looking for: architects, installation consultants, installers, HVAC manufacturers or real estate owners. You then see the interventions that are most relevant to that group.'],
-      b: ['Applicability', 'Residential and commercial buildings (offices) partly have different interventions. Choose the building type that fits your project.'],
+      b: ['Building type', 'Residential and commercial buildings (offices) partly have different interventions. Choose the building type that fits your project.'],
       f: ['Function', 'Choose whether you look at heating, cooling or ventilation. The 3D building then shows the points of that installation.'],
       l: ['Scale level', 'Interventions play out at different scale levels: the context (I), the building (II), the system (III), the product (IV) and the component (V). The higher the level, the larger the influence on the whole design.'],
       st_reconsider: ['Reconsider', 'Reconsider whether an installation or product is needed at all, or whether it can be done in a smarter and more efficient way.'],
@@ -48,7 +48,7 @@ window.CHVAC_NAV = {
       st_repair_off: ['Repair, refurbish or remanufacture off-site', 'Dismantle installations, products or components at the building location and take or send them back to a factory to be restored there.'],
       st_repurpose: ['Repurpose', 'Use installations, products or components again at another location or for another purpose.'],
       rs: ['R-strategies', 'The R-strategies were originally developed by Potting et al. (2017), in Circular economy: measuring innovation in the product chain (PBL). In this model some strategies have been merged or left out to keep the model compact.'],
-      br: ['BREEAM-NL', 'Tick this to see for each intervention which BREEAM-NL credits it can contribute to. Click an intervention to see the credits per scheme. This is indicative: whether a credit is awarded is up to the assessor.']
+      br: ['BREEAM-NL', 'Tick this to see which BREEAM-NL credits an intervention can contribute to. The credits appear as green labels (such as ENE 01) below each intervention in the panel on the right, which opens when you click a point in the 3D building. Click an intervention to see the credits per scheme with an explanation; also in the More details window. This is indicative: whether a credit is awarded is up to the assessor.']
     }
   },
   /* Verantwoording: herkomst van de inhoud en disclaimer */

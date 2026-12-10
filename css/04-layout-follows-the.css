@@ -1517,3 +1517,44 @@ input[type="checkbox"]:focus-visible{outline:2px solid var(--dgbc,#448072);outli
 .mcard:not(.on){opacity:1}
 .mcard:not(.on) .mbig{color:var(--text)}
 .mcard:not(.on):hover{background:#faf8f3}
+/* 10-12-2026: filtervak bij Huidige installaties en Milieu-indicatie zo hoog als de inhoud */
+.layout.bilay>.side,.layout.mi3>.side{min-height:0!important;height:auto!important}
+/* lampjes in de filterkoppen */
+.biside2 .bsg h3{display:flex;align-items:center}
+.biside2 .bsg h3 .fil{vertical-align:0}
+.biside2 .bsg h3 .fil .hpop{text-transform:none;letter-spacing:0}
+/* doel van de pagina: pop-up en Hoe werkt dit? */
+.inpop{max-width:560px}
+.howp .inp{font-size:15px;line-height:1.6;color:var(--text)}
+.howp ol.ins{margin:6px 0 14px;padding-left:22px}
+.howp ol.ins li{margin:0 0 6px;line-height:1.55}
+.inpop .inok{display:flex;justify-content:flex-end;margin-top:8px}
+/* tooltip MKI in de kop en NMD-kaart in de uitleg en het paneel */
+.mch .term{font-weight:inherit}
+.mch .tpop,.tls .tpop{font-size:13.5px;font-weight:400;line-height:1.55;text-align:left}
+.mipin .tpop{left:-4px;width:300px;padding:18px 18px 14px}
+.mipin .tpop b{font-size:18px}
+
+/* 10-12-2026: Vergelijken, linkerkolom: concepten als kaartjes, uitleg, voortgang en statuslabels */
+.invs .cpp{margin:2px 0 10px;font-size:12.5px;line-height:1.5;color:var(--text2)}
+.icps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.icp{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;background:var(--white);font:500 13px/1.2 var(--sans);color:var(--text);cursor:pointer}
+.icp i{width:9px;height:9px;border-radius:50%;background:var(--cc);flex:none}
+.icp:hover{border-color:var(--cc)}
+.icp.on{border-color:var(--cc);box-shadow:inset 0 0 0 1px var(--cc);background:color-mix(in srgb,var(--cc) 9%,#fff)}
+.icp.add{border-style:dashed;color:var(--text2)}
+.icp.add svg{width:12px;height:12px}
+.icp.add:hover{border-color:#448072;color:#448072}
+.cpe{margin:0 0 12px;padding:12px;border:1px dashed var(--border2);border-radius:8px;background:var(--white)}
+.cpe p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--text2)}
+.cpe .cbtn{display:block;width:100%}
+.cpe .lnk{margin-top:8px}
+.irow .stg{font-style:normal;font:600 10.5px/1 var(--sans);padding:3px 6px;border-radius:4px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.irow .stg.sz{background:#e3efe9;color:#2f6b5c}
+.irow .stg.sr{background:#fde4d8;color:#b4471d}
+.irow .stg.sn{background:#e6ecf7;color:#3b5b92}
+/* uitleg bij een lampje in het filtervak valt over het werkvlak heen, niet erachter */
+.layout>.side.biside2{z-index:40}
+.fil .hpop[style]{z-index:700}
+/* open filtervak: knip niet meer op de rand, zodat de uitleg bij een lampje er overheen valt (inklappen blijft animeren) */
+.layout:not(.sc)>.side{clip-path:inset(-20px -800px -800px -20px)}
